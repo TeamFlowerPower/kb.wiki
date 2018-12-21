@@ -26,8 +26,9 @@ git commit -m "reconverting done to git lfs" .
 Edit and/or create a `.gitattributes` files (works similar to `.gitignore`). For `.pptx` and `.ppt` files it might look like:
 
 ```bash
-	*.ppt* lockable
-	
+*.ppt* lockable
+```
+
 After that you can manually lock files via:
 
 ```bash
