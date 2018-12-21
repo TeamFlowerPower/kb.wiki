@@ -1,0 +1,237 @@
+//////////////////////////////////////////////////
+
+**This snipped needs clear rework. This does not suit our quality standards.**
+
+//////////////////////////////////////////////////
+
+# Commands
+* `blame` : who has change what
+* `git rm --cached mylogfile.log` or for directories `git rm --cached -r mydirectory` : Remove file wihtout deleting local copy
+* `git push origin branchname` : push to origin repository. **No requirement to name the remote repository origin**: in fact the same repository **could have a different alias for another developer**
+
+# Remotes
+`remote`s are simply an **alias storing the url of repositories**. `Origin` (widely used) is just a name (the alias).
+
+Show available remotes:
+
+```bash
+git remote -v
+
+origin	git@github.com:holzkohlengrill/blahblub.git (fetch)
+origin	git@github.com:holzkohlengrill/blahblub.git (push)
+```
+
+Push to an origin: `git push ` **origin** `master`
+
+## [HTTPS > SSH](https://help.github.com/articles/changing-a-remote-s-url/) or vice versa
+If you want to switch from https to ssh you need to change your origin/remote (or add a new one). Basically you modify an existing origin
+
+```bash
+git remote set-url origin https://github.com/USERNAME/REPOSITORY.git
+```
+
+Adds a remote named `origin`: `git remote add origin https://github.com/user/repo.git`.
+
+Removes/deletes a remote named `origin`: git remote remove origin
+
+
+# Repo
+## New
+### No local data
+#### Cloning via https
+
+```bash
+git clone https://holzkohlengrill@bitbucket.org/holzkohlengrill/yourRepo.git myMightyFolderNameForMyProject
+```
+    
+#### Cloning via ssh:
+
+```bash
+git clone git@github.com:WHOEVER/WHATEVER.git PROJECTNAME
+```
+
+### Existing local data
+
+```bash
+    cd existing_folder
+    git init                # Initialise git "env"
+    git remote add origin https://github.com/TeamFlowerPower/kb.wiki.git   # Add repo URL to remotes
+    git add .               # Add all files
+    git commit              # Commit files to repo
+    git push -u origin master   # Push and set upstream (-> `-u`)
+```
+
+-------------------------------------
+
+
+# Contribute
+## Basic Workflow
+1. **add**    >> wildcards work as well: e.g. `git add mypath/VL*/*yaml` (>>  note, if you put single quotes, it prevents the shell from expanding the wildcard and might produce unexpected results, also depends on how or whether or not your shell is expanding wildcards)
+2. **commit**
+    * partial commit: `git commit -m "<message> #-> dot after this message is important!!" .`
+3. **push**    >> apply changes
+```bash
+git add contributors.txt    # add a file or folder
+git commit -m 'Initial commit with contributors'   # -m : message; -a : all (Tell the command to automatically stage files that have been modified and deleted, but new files you have not told Git about are not affected.)
+git push origin master    # origin: default remote by git clone, master: default branch; push either by remote(origin master) or url(git@github.com:git/git.git master)
+```
+
+## Review changes before commit (show uncommitted changes)
+
+```bash
+git diff
+```
+
+## Staying up-to-date
+
+| Command | Description |
+| ------- | ----------- |
+| `git log` | shows last commit**s** (+metadata) |
+| `git log --name-status`  | Show changed files and their status per commit |
+| `git whatchanged -p` or `git log -p` | Show textual diffs of **last** commit |
+| `git whatchanged` | shows **changed files** + commit messages |
+
+## Damn! I forgot something in my commit message
+For unpushed commits you can **edit** your **commit message** as follows:
+
+```bash
+git commit --amend                 # Opens the default editor for editing
+git commit --amend -m "message"    # Overwrites last commit message
+```
+
+* `git reset --soft HEAD~1`: Throws your last (local) commit away (make sure you're on HEAD)
+    * Regarding the `~1` see https://stackoverflow.com/a/2222920/4773274
+* `git reset --hard HEAD~1`: Throws your last (local) commit away and **reverts all your local changes to the last commit** (make sure you're on HEAD)
+* `git add ./blah && git commit --amend` : Include a file to your last commit (i.e. if you have committed only for one file but forgot another which matches you commit message)
+
+## Undo a reset
+See history:
+
+```bash
+$ git reflog
+07540e8 HEAD@{0}: checkout: moving from gen4-1 to master
+cdc974c HEAD@{1}: reset: moving to HEAD
+cdc974c HEAD@{2}: reset: moving to HEAD@{5}
+b15c929 HEAD@{3}: reset: moving to HEAD~1
+cdc974c HEAD@{4}: reset: moving to HEAD~1
+185ac8a HEAD@{5}: reset: moving to HEAD~1
+46c49ef HEAD@{6}: revert: Revert "Added Smart Algo for UDP client"
+185ac8a HEAD@{7}: pull origin master: Merge made by the 'recursive' strategy.
+cdc974c HEAD@{8}: cherry-pick: Map: added json output/conversion to duplicate finder
+b15c929 HEAD@{9}: checkout: moving from master to gen4-1
+```
+
+Go to specific point in time:
+
+```bash
+git reset 'HEAD@{1}'
+```
+
+## Mark files back as unstaged (undos last commit message!)
+See [here](https://stackoverflow.com/a/15321456/4773274)
+
+## Push and Rebase (use this if merging is not allowed on you repository)
+1. `git fetch` (geht auch nach `commit`)
+2. `git commit -m "blahMessage" .`
+3. `git rebase origin/master` (put my changes ontop of current status/changes (on server))
+4. `git push`
+
+
+# Branches
+
+```bash
+git branch                    # all available branches
+git branch <newBranchName>    # Creates new branch >> Note: This does NOT enter the branch
+git branch -a                 # all available & deleted branches
+git branch -r                 # all removed branches
+```
+
+Output example of `git branch -a`:
+
+```bash
+    * master
+      dev
+      remotes/origin/HEAD -> origin/master
+      remotes/origin/master
+```
+
+> `*` inidcates current branch
+
+## Clone one single branch
+Maybe helpful (not checked/tried)
+    http://stackoverflow.com/questions/1778088/how-to-clone-a-single-branch-in-git
+
+## *Enter/change/switch* to *branch* or to a specific *commit*
+
+```bash
+git checkout <branchName>
+git checkout <commit-hash>                                # Switch to the state after that specific commit
+# e.g.
+git checkout e442f37a10291a7d93fd9c5068b4e10f554738ed
+```
+    
+Works also for individual files (**`checkout` is only applied to the current path**, so, be aware of this):
+
+**Revert by checking out *latest commit* or *master*.**
+
+## Merge branches
+```bash
+git merge <branchName>
+```
+
+Combines the specified branch’s history into the current branch
+
+## Delete branch
+```bash
+git branch -d <branchName>
+```
+
+-------------------------------------
+# Merging
+## Fast-Forward
+Scenario:
+
+![ff-no-ff](https://web.archive.org/web/20170705055225im_/https://ariya.io/images/2013/09/gitbranch.png)
+
+FF / no-FF:
+
+![ff-no-ff](https://web.archive.org/web/20170705055225im_/https://ariya.io/images/2013/09/merging.png)
+
+* Left: Fast-Forward (no changes on master (grey circle) until merge) >> Linear result (default in git)
+* Right: No-Fast-Forward >> Merge is visible
+
+## Resolve merge conficts
+**Not shure if everything here is correct**
+
+When a merge conflict come up your file(s) will be edited by git (some markers and the conflicts will be inserted):
+
+### What you have *locally*
+```markdown
+<<<<<<< HEAD:file.txt
+Hello world
+=======
+```
+
+### What was introduced by the *other commit*
+```markdown
+=======
+Goodbye
+>>>>>>> 77976da35a11db4580b80ae27e8d65caf5208086:file.txt
+```
+
+Where `77976da35a11db4580b80ae27e8d65caf5208086` is the commits hash you tried to merge from.
+
+## What to do in case of a merge conflict
+1. Fix merge conflict in stated files by git (see markers).
+2. `git add <filename>`
+3. `git commit -m "blah, fixed merge conflict"` (NO DOT at the end!)
+4. `git push origin master`
+
+
+# SSH
+Cloning using ssh and private keys is also possible, you only need to add your public ssh-key `cat ~.ssh/id_rsa.pub` (implied that you ever run `ssh-keygen` otherwise id_rsa.pub does not exist) to bitbucket/github in your profile section.
+
+## SSH on Windows
+* Use git bash (no cygwin, Msys2, ... since the paths might be different)
+* `ssh-keygen -t rsa -C "your_email@example.com"`
+* Add key on github/bitbucket/... (show key with `cat cat ~/.ssh/id_rsa.pub`)
