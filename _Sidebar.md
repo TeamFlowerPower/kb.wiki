@@ -5,3 +5,10 @@
 * [`.gitconfig`](https://github.com/TeamFlowerPower/kb/wiki/gitconfig)
 * [Git lfs](https://github.com/TeamFlowerPower/kb/wiki/gitlfs)
 * [Local git repo](https://github.com/TeamFlowerPower/kb/wiki/localRepo)
+
+# SW recommendations
+* [Dev](https://github.com/TeamFlowerPower/kb/wiki/dev)
+* [Edu](https://github.com/TeamFlowerPower/kb/wiki/edu)
+* [Multimedia](https://github.com/TeamFlowerPower/kb/wiki/multimedia)
+* [System](https://github.com/TeamFlowerPower/kb/wiki/system)
+* [Windows specific](https://github.com/TeamFlowerPower/kb/wiki/windows-specific)
