@@ -12,3 +12,9 @@
 * [Multimedia](https://github.com/TeamFlowerPower/kb/wiki/multimedia)
 * [System](https://github.com/TeamFlowerPower/kb/wiki/system)
 * [Windows specific](https://github.com/TeamFlowerPower/kb/wiki/windows-specific)
+
+# (Angular) Dart
+* [Quickstart](https://github.com/TeamFlowerPower/kb/wiki/angularDart-quickstart)
+* [Dart programming lang](https://github.com/TeamFlowerPower/kb/wiki/dart)
+* [Stagehand](https://github.com/TeamFlowerPower/kb/wiki/stagehand)
+* [Help resources](https://github.com/TeamFlowerPower/kb/wiki/angular-help)
