@@ -5,7 +5,7 @@ first you need to have a git-lfs client (follow guide: https://github.com/git-lf
 ## Init setup
 Assume you have already a cloned repository and you just need to add lfs support:
 
-```bash
+```git
 git lfs install
 git add .gitattributes
 git commit -m "Added gitattributes for to git-lfs" .
