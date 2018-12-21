@@ -6,6 +6,15 @@
 * [Git lfs](https://github.com/TeamFlowerPower/kb/wiki/gitlfs)
 * [Local git repo](https://github.com/TeamFlowerPower/kb/wiki/localRepo)
 
+# Python
+* **TODO**
+
+# Linux & Bash (**Guides & scripts**)
+* **TODO**
+
+# Linux & Bash (**Useful commands**)
+* **TODO**
+
 # SW recommendations
 * [Dev](https://github.com/TeamFlowerPower/kb/wiki/dev)
 * [Edu](https://github.com/TeamFlowerPower/kb/wiki/edu)
