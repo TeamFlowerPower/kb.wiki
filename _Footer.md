@@ -1,0 +1,1 @@
+*This wiki is licensed unter the [GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html) license.*
