@@ -1,34 +1,30 @@
 # Summary
-1. [Commands](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-1. [Remotes](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [[HTTPS > SSH]((https://help.github.com/articles/changing-a-remote-s-url/) or vice versa](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-1. [Repo](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [New](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-        1. [No local data](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-            1. [Cloning via (https](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-            1. [Cloning via ssh](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-        1. [Existing local data](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-1. [Contribute](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Basic Workflow](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Review changes before commit (show uncommitted changes)](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Pull request workflow](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Staying up-to-date](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Damn! I forgot something in my commit message](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Undo a reset](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Mark files back as unstaged (undos last commit message!)](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Push and Rebase (use this if merging is not allowed on you repository)](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-1. [Branches](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Clone one single branch](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [*Enter/change/switch* to *branch* or to a specific *commit*](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-1. [e.g.](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Merge branches](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Delete branch1. Merging](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [Fast-Forward    1. Resolve merge conficts](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-        1. [What you have *locally*](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-        1. [What was introduced by the *other commit*](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [What to do in case of a merge conflict](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-1. [SSH](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
-    1. [SSH on Windows](https://github.com/TeamFlowerPower/kb/wiki/gitBook#)
+1. [Commands](https://github.com/TeamFlowerPower/kb/wiki/gitBook#commands)
+1. [Remotes](https://github.com/TeamFlowerPower/kb/wiki/gitBook#remotes)
+    1. [[HTTPS > SSH]((https://help.github.com/articles/changing-a-remote-s-url/) or vice versa](https://github.com/TeamFlowerPower/kb/wiki/gitBook#https--ssh-or-vice-versa)
+1. [Repo](https://github.com/TeamFlowerPower/kb/wiki/gitBook#repo)
+    1. [New](https://github.com/TeamFlowerPower/kb/wiki/gitBook#new)
+        1. [No local data](https://github.com/TeamFlowerPower/kb/wiki/gitBook#no-local-data)
+        1. [Existing local data](https://github.com/TeamFlowerPower/kb/wiki/gitBook#existing-local-data)
+1. [Contribute](https://github.com/TeamFlowerPower/kb/wiki/gitBook#contribute)
+    1. [Basic Workflow](https://github.com/TeamFlowerPower/kb/wiki/gitBook#basic-workflow)
+    1. [Review changes before commit (show uncommitted changes)](https://github.com/TeamFlowerPower/kb/wiki/gitBook#review-changes-before-commit-show-uncommitted-changes)
+    1. [Pull request workflow](https://github.com/TeamFlowerPower/kb/wiki/gitBook#pull-request-workflow)
+    1. [Staying up-to-date](https://github.com/TeamFlowerPower/kb/wiki/gitBook#staying-up-to-date)
+    1. [Damn! I forgot something in my commit message](https://github.com/TeamFlowerPower/kb/wiki/gitBook#damn-i-forgot-something-in-my-commit-message)
+    1. [Undo a reset](https://github.com/TeamFlowerPower/kb/wiki/gitBook#undo-a-reset)
+    1. [Mark files back as unstaged (undos last commit message!)](https://github.com/TeamFlowerPower/kb/wiki/gitBook#mark-files-back-as-unstaged-undos-last-commit-message)
+    1. [Push and Rebase (use this if merging is not allowed on you repository)](https://github.com/TeamFlowerPower/kb/wiki/gitBook#push-and-rebase-use-this-if-merging-is-not-allowed-on-you-repository)
+1. [Branches](https://github.com/TeamFlowerPower/kb/wiki/gitBook#branches)
+    1. [Clone one single branch](https://github.com/TeamFlowerPower/kb/wiki/gitBook#clone-one-single-branch)
+    1. [*Enter/change/switch* to *branch* or to a specific *commit*](https://github.com/TeamFlowerPower/kb/wiki/gitBook#enterchangeswitch-to-branch-or-to-a-specific-commit)
+1. [Merge branches](https://github.com/TeamFlowerPower/kb/wiki/gitBook#merge-branches)
+1. [Delete branch](https://github.com/TeamFlowerPower/kb/wiki/gitBook#delete-branch)
+1. [Merging](https://github.com/TeamFlowerPower/kb/wiki/gitBook#merging)
+1. [Fast-Forward](https://github.com/TeamFlowerPower/kb/wiki/gitBook#fast-forward)
+1. [Resolve merge conficts](https://github.com/TeamFlowerPower/kb/wiki/gitBook#resolve-merge-conflicts)
+1. [SSH](https://github.com/TeamFlowerPower/kb/wiki/gitBook#ssh)
+    1. [SSH on Windows](https://github.com/TeamFlowerPower/kb/wiki/gitBook#ssh-on-windows)
 
 //////////////////////////////////////////////////
 
@@ -242,8 +238,6 @@ FF / no-FF:
 * Right: No-Fast-Forward >> Merge is visible
 
 ## Resolve merge conficts
-**Not shure if everything here is correct**
-
 When a merge conflict come up your file(s) will be edited by git (some markers and the conflicts will be inserted):
 
 ### What you have *locally*
@@ -262,7 +256,7 @@ Goodbye
 
 Where `77976da35a11db4580b80ae27e8d65caf5208086` is the commits hash you tried to merge from.
 
-## What to do in case of a merge conflict
+### Merge conflict workflow
 1. Fix merge conflict in stated files by git (see markers).
 2. `git add <filename>`
 3. `git commit -m "blah, fixed merge conflict"` (NO DOT at the end!)
