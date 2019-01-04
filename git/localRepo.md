@@ -30,7 +30,7 @@ git clone localhost:/home/kirk/git/enterprise  # or :  git clone /home/kirk/git/
 
 **Windows**
 * For me it seems that only the second one works under Windows
-* Pay attention: *backslashes have to be escaped*; f.ex.: `git clone C:\\Users\\marcel\\git\\MapfileAnalyzer`
+* Pay attention: *backslashes have to be escaped*; f.ex.: `git clone C:\\Users\\marcel\\git\\blah`
 
 Now you have cloned an empty repositry, try adding something:
 
