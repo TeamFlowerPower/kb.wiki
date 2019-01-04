@@ -6,7 +6,7 @@ The `.gitconfig` file**s** provide options in order to configure the `git` toolc
 
 There are three ways of how to set `git` configurations. See it as different scopes. Types are:
 
-1. System config (`--system`; applies to entire machine and all users)
+1. System config (`--system`); applies to entire machine and all users)
 2. User config (`--global`)
 3. Repo-specific config (in local repo (in `.git/config`))
 
