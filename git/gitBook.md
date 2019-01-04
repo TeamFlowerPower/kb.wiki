@@ -228,16 +228,11 @@ git branch -d <branchName>
 -------------------------------------
 # Merging
 ## Fast-Forward
-Scenario:
-
-![ff-no-ff](https://web.archive.org/web/20170705055225im_/https://ariya.io/images/2013/09/gitbranch.png)
-
-FF / no-FF:
 
 ![ff-no-ff](https://github.com/TeamFlowerPower/kb/blob/master/images/merge-vs-ffw.png)
 
-* Left: Fast-Forward (no changes on master (grey circle) until merge) >> Linear result (default in git)
-* Right: No-Fast-Forward >> Merge is visible
+* Left: Fast-Forward (no changes on master until merge) >> Linear result (default in git)
+* Right: No-Fast-Forward >> Merge is visible (as a commit)
 
 ## Resolve merge conficts
 When a merge conflict come up your file(s) will be edited by git (some markers and the conflicts will be inserted):
