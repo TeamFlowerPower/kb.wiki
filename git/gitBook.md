@@ -234,7 +234,7 @@ Scenario:
 
 FF / no-FF:
 
-![ff-no-ff](https://web.archive.org/web/20170705055225im_/https://ariya.io/images/2013/09/merging.png)
+![ff-no-ff](https://github.com/TeamFlowerPower/kb/blob/master/images/merge-vs-ffw.png)
 
 * Left: Fast-Forward (no changes on master (grey circle) until merge) >> Linear result (default in git)
 * Right: No-Fast-Forward >> Merge is visible
