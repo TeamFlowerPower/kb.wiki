@@ -1,7 +1,7 @@
 # Summary
 1. [Commands](https://github.com/TeamFlowerPower/kb/wiki/gitBook#commands)
 1. [Remotes](https://github.com/TeamFlowerPower/kb/wiki/gitBook#remotes)
-    1. [[HTTPS > SSH]((https://help.github.com/articles/changing-a-remote-s-url/) or vice versa](https://github.com/TeamFlowerPower/kb/wiki/gitBook#https--ssh-or-vice-versa)
+    1. [HTTPS > SSH or vice versa](https://github.com/TeamFlowerPower/kb/wiki/gitBook#https--ssh-or-vice-versa)
 1. [Repo](https://github.com/TeamFlowerPower/kb/wiki/gitBook#repo)
     1. [New](https://github.com/TeamFlowerPower/kb/wiki/gitBook#new)
         1. [No local data](https://github.com/TeamFlowerPower/kb/wiki/gitBook#no-local-data)
