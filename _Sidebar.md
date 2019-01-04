@@ -9,11 +9,11 @@
 # Python
 * **TODO**
 
-# Linux & Bash (**Guides & scripts**)
-* **TODO**
-
-# Linux & Bash (**Useful commands**)
-* **TODO**
+# Linux/bash
+* Guides & scripts
+    * **TODO**
+* Useful commands
+    * **TODO**
 
 # SW recommendations
 * [Dev](https://github.com/TeamFlowerPower/kb/wiki/dev)
