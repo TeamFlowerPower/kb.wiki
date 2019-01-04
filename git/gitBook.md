@@ -1,5 +1,5 @@
 # Summary
-1. [Commands](https://github.com/TeamFlowerPower/kb/wiki/gitBook#commands)
+1. [Commands](#commands)
 1. [Remotes](https://github.com/TeamFlowerPower/kb/wiki/gitBook#remotes)
     1. [HTTPS > SSH or vice versa](https://github.com/TeamFlowerPower/kb/wiki/gitBook#https--ssh-or-vice-versa)
 1. [Repo](https://github.com/TeamFlowerPower/kb/wiki/gitBook#repo)
@@ -25,6 +25,8 @@
 1. [Resolve merge conficts](https://github.com/TeamFlowerPower/kb/wiki/gitBook#resolve-merge-conflicts)
 1. [SSH](https://github.com/TeamFlowerPower/kb/wiki/gitBook#ssh)
     1. [SSH on Windows](https://github.com/TeamFlowerPower/kb/wiki/gitBook#ssh-on-windows)
+
+-------------------
 
 //////////////////////////////////////////////////
 
