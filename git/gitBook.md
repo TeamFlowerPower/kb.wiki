@@ -82,6 +82,15 @@ git push origin master    # origin: default remote by git clone, master: default
 git diff
 ```
 
+## Pull request workflow
+1. **Fork and clone the repo** where you want to contribute
+2. **Create a** local **branch** for your changes
+3. Make, commit and push your changes to your local branch
+4. On the web page for the upstream repo go to the pull requests tab and **click on "New Pull Request"**
+5. Select the branch you want to submit to
+6. [Describe your changes](https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#describe-your-changes) (what problem does it solve, user-visible impact, how did you solve it)
+
+
 ## Staying up-to-date
 
 | Command | Description |
