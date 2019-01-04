@@ -5,7 +5,7 @@
     git config --global user.email "marcel@tfp.invalid"
 ```
 
-See also [gitconfig snippet](gitconfig.md)
+See also [gitconfig snippet](https://github.com/TeamFlowerPower/kb/wiki/gitconfig)
 
 # Add existing Project to new repo
 
