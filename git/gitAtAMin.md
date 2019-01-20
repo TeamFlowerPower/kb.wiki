@@ -13,10 +13,10 @@ See also [.gitconfig](https://github.com/TeamFlowerPower/kb/wiki/gitconfig)
 
 ```bash
     cd existing_folder
-    git init                # Initialise git "env"
+    git init                    # Initialise git "env"
     git remote add origin https://github.com/TeamFlowerPower/kb.wiki.git   # Add repo URL to remotes
-    git add .               # Add all files
-    git commit              # Commit files to repo
+    git add .                   # Add all files
+    git commit                  # Commit files to repo
     git push -u origin master   # Push and set upstream (-> `-u`)
 ```
 
