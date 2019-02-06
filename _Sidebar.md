@@ -7,7 +7,9 @@
 * [Local git repo](https://github.com/TeamFlowerPower/kb/wiki/localRepo)
 
 # Python
-* **TODO**
+* Snippest
+    * [stg7 python snippes](https://github.com/TeamFlowerPower/kb/wiki/Unsorted-List-of-Python-Snippets)
+
 
 # Linux/bash
 * Guides & scripts
