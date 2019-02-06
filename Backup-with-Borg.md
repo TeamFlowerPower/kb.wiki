@@ -1,0 +1,40 @@
+Borg is a software for backup creation under linux, see https://borgbackup.readthedocs.io.
+It uses deduplication and a similar "way" like git.
+This is just a minimal guide, i created seperate bash scripts for each process as automatisation.
+Installation see https://borgbackup.readthedocs.io/en/stable/installation.html .
+
+first step:
+```bash
+borg init --encryption=repokey /path/to/repo
+```
+
+initialize a backup repository with a repository key and a path.
+
+second step:
+
+```bash
+borg create /path/to/repo::'{hostname}-{now}' \
+    /home/$user \
+    --exclude '/home/*/.cache/*'    \
+    --exclude "/home/$user/.xsession-errors" \
+    --exclude-caches  \
+    --compression lz4 \
+    --progress \
+    --one-file-system
+```
+
+to create a backup of the current user's home folder, change username and /path/to/repo to your needs.
+
+Later its possible to list all created backups inside the repository via:
+```bash
+borg list /path/to/rep
+```
+
+For extraction you can use the following command: 
+```bash
+borg extract /path/to/rep::backupNAME --progress
+```
+where backupNAME is the name of the backup that should be extracted.
+
+
+ 
