@@ -1,6 +1,6 @@
-AV1 encoding with ffmpeg >=4.1 using libaoem reference encoder
+AV1 encoding with ffmpeg >=4.1 using libaom reference encoder, use e.g. a static build for ffmpeg (see https://johnvansickle.com/ffmpeg/)
 
-one pass:
+one pass fixed bitrate encoding:
 ```bash
 ffmpeg -y -i "$infile" -vf scale=-2:"$res" \
     -pix_fmt yuv420p \
@@ -13,7 +13,7 @@ ffmpeg -y -i "$infile" -vf scale=-2:"$res" \
 
 $infile=input file, $res=height of video, $bitrate=bitrate, e.g. 1M, $outfile=output file
 
-two pass:
+two pass fixed bitrate encoding:
 ```bash
 
 # first pass
@@ -38,3 +38,5 @@ two pass:
 ``` 
 
 similar input values like in one pass, outputfilename is automatically generated.
+
+To slow down or speed up calculations change the `-cpu-used 4` parameter, a low value means longer calculations with a higher quality and a 8 means ultra fast, this is similar to presets in HEVC/AVC.
