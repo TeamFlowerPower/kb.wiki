@@ -10,6 +10,8 @@
 * Snippest
     * [stg7 python snippes](https://github.com/TeamFlowerPower/kb/wiki/Unsorted-List-of-Python-Snippets)
 
+# Video
+* [FFmpeg AV1](https://github.com/TeamFlowerPower/kb/wiki/FFmpeg-AV1)
 
 # Linux/bash
 * Guides & scripts
