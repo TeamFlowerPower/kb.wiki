@@ -11,6 +11,7 @@
 
 # Linux/bash
 * Guides & scripts
+    * [Backup](https://github.com/TeamFlowerPower/kb/wiki/Backup-with-Borg)
     * **TODO**
 * Useful commands
     * **TODO**
