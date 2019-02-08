@@ -19,16 +19,20 @@
     * Kanji (Chinese letters; JIS X 0208)
 * Quiet Zone
     * “This is a region **4X wide which shall be free** of all other markings, surrounding the symbol on all four sides. Its nominal reflectance value shall be equal to that of the light modules.” (recommendation from ISO 18004, **X: width of a dark module**)
-* Types (prefixes)
-    * URL: Prefix protoclol like `https://` or `URLTO:google.com`
-    * E-mail: `mailto:`
-        * Add more: `mailto:holzkohlengrill@github.io?cc=users@gmail.com,guyCCed2@gmail.com&bcc=secretperson@gmail.com&subject=htmlencodedstring&body=htmlencodedbody`
-    * Phone number: `tel:`
-    * SMS: `sms:` or `sms:<phone-number>This:text`
-    * vCard: no prefix: see [here](https://en.wikipedia.org/wiki/VCard)
-    * iCal: no prefix: see [here](https://en.wikipedia.org/wiki/ICalendar#Core_object)
-    * WiFi: `WIFI:T:<WPA or WEP>;S:<network ssid>;P:<password>;;`, escape (`\`) special chars
-    * Geo location: `geo:lat,long,alt`
+
+**Types (prefixes)**
+
+| Type         | Tag                                                                                                                                                          |
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| URL          | Prefix protoclol like `https://` or `URLTO:google.com`                                                                                                       |
+| E-mail       | `mailto:`                                                                                                                                                    |
+|              | Add more: `mailto:holzkohlengrill@github.io?cc=users@gmail.com,guyCCed2@gmail.com&bcc=secretperson@gmail.com&subject=htmlencodedstring&body=htmlencodedbody` |
+| Phone number | `tel:`                                                                                                                                                       |
+| SMS          | `sms:` or `sms:<phone-number>This:text`                                                                                                                      |
+| vCard        | no prefix: see [here](https://en.wikipedia.org/wiki/VCard)                                                                                                   |
+| iCal         | no prefix: see [here](https://en.wikipedia.org/wiki/ICalendar#Core_object)                                                                                   |
+| Wifi         | `WIFI:T:<WPA or WEP>;S:<network ssid>;P:<password>;;`, escape (`\`) special chars                                                                            |
+| Geo location | `geo:lat,long,alt`                                                                                                                                           |
 
 ## Generation (encoding)
 Install (if you prefer a GUI use `qtqr`):
