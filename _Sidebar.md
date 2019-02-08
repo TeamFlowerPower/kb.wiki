@@ -7,8 +7,8 @@
 * [Local git repo](https://github.com/TeamFlowerPower/kb/wiki/localRepo)
 
 # Python
-* Snippest
-    * [stg7 python snippes](https://github.com/TeamFlowerPower/kb/wiki/Unsorted-List-of-Python-Snippets)
+* Snippets
+    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wiki/Unsorted-List-of-Python-Snippets)
 
 # Video
 * [FFmpeg AV1](https://github.com/TeamFlowerPower/kb/wiki/FFmpeg-AV1)
