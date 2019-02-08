@@ -20,6 +20,8 @@
 * Useful commands
     * **TODO**
 
+# [Misc](https://github.com/TeamFlowerPower/kb/wiki/misc)
+
 # SW recommendations
 * [Dev](https://github.com/TeamFlowerPower/kb/wiki/dev)
 * [Edu](https://github.com/TeamFlowerPower/kb/wiki/edu)
