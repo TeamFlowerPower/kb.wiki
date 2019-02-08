@@ -43,7 +43,11 @@ $ qrencode -o qrcode.png 'tel:'
 ```
 
 ## Readout (decoding)
+`james-qr.png`:
+
 <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/james.png" alt="james bond qr code" width="200">
+
+</br>
 
 ```bash
 $ zbarimg james-qr.png
