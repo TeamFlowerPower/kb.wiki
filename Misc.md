@@ -28,6 +28,7 @@
     * vCard: no prefix: see [here](https://en.wikipedia.org/wiki/VCard)
     * iCal: no prefix: see [here](https://en.wikipedia.org/wiki/ICalendar#Core_object)
     * WiFi: `WIFI:T:<WPA or WEP>;S:<network ssid>;P:<password>;;`, escape (`\`) special chars
+    * Geo location: `geo:lat,long,alt`
 
 ## Generation (encoding)
 Install (if you prefer a GUI use `qtqr`):
