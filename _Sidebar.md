@@ -8,7 +8,7 @@
 
 # Test
 * Snippets
-    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/test/README)
+    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/test/LICENSE)
 
 # Python
 * Snippets
