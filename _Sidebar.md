@@ -6,10 +6,6 @@
 * [Git lfs](https://github.com/TeamFlowerPower/kb/wiki/gitlfs)
 * [Local git repo](https://github.com/TeamFlowerPower/kb/wiki/localRepo)
 
-# Test
-* Snippets
-    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/test/LICENSE)
-
 # Python
 * Snippets
     * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/snippets/Unsorted-List-of-Python-Snippets)
