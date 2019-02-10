@@ -8,19 +8,19 @@
 
 # Python
 * Snippets
-    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wiki/Unsorted-List-of-Python-Snippets)
+    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/snippets/Unsorted-List-of-Python-Snippets)
 
 # Video
-* [FFmpeg AV1](https://github.com/TeamFlowerPower/kb/wiki/FFmpeg-AV1)
+* [FFmpeg AV1](https://github.com/TeamFlowerPower/kb/wiki/video/FFmpeg-AV1)
 
 # Linux/bash
 * Guides & scripts
-    * [Backup](https://github.com/TeamFlowerPower/kb/wiki/Backup-with-Borg)
+    * [Backup](https://github.com/TeamFlowerPower/kb/wiki/linux-bash/guides/Backup-with-Borg)
     * **TODO**
 * Useful commands
     * **TODO**
 
-# [Misc](https://github.com/TeamFlowerPower/kb/wiki/misc)
+# [Misc](https://github.com/TeamFlowerPower/kb/wiki/misc/misc)
 
 # SW recommendations
 * [Dev](https://github.com/TeamFlowerPower/kb/wiki/dev)
