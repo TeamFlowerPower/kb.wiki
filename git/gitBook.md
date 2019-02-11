@@ -18,6 +18,7 @@
 1. [Branches](#branches)
     1. [Clone one single branch](#clone-one-single-branch)
     1. [*Enter/change/switch* to *branch* or to a specific *commit*](#enterchangeswitch-to-branch-or-to-a-specific-commit)
+1. [Submodules](#submodules)
 1. [Merge branches](#merge-branches)
 1. [Delete branch](#delete-branch)
 1. [Merging](#merging)
