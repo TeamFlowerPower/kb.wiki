@@ -1,6 +1,6 @@
 # Yubikey
 ## Yubikey as Smartcard | Windows
-"Windows Hello" compatible YubiKey's are can be found [here](https://support.yubico.com/support/solutions/articles/15000006472)
+"Windows Hello" compatible YubiKey's are can be found [here](https://support.yubico.com/support/solutions/articles/15000006472).
 
 1. Administrative Templates > Windows Components > Microsoft Secondary Authentification > Allow companion device for secondary authentification
 2. Administrative Templates > System > Logon > Turn on convenience PIN sign-in
