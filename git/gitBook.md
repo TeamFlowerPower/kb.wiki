@@ -226,6 +226,33 @@ git branch -d <branchName>
 ```
 
 -------------------------------------
+# Submodules
+The repository ("super repo") pulling the submodules can be seen as a meta repository. It **only** holds the commit ID's of its submodules (and possibly files that are checke into the super repo like in any other repository).
+
+## Add a git submodule
+
+```
+$  git submodule add --name <submodule-name> git@github.com:holzkohlengrill/submodule-repo.git <path-in-super-repo>/
+```
+`path-in-super-repo` and `submodule-name` are [optional](https://stackoverflow.com/a/26219506/4773274).
+
+## Get submodule contents after super repo checkout
+
+Do this only once:
+```
+$ git submodule init
+```
+Then:
+```
+$ git submodule update
+```
+
+## Update commit status of submodules in super repo
+
+1. Checkout the commit of the submodule to update (`cd` into the submodule folder and `git checkout` the commit)
+2. `cd` back to the super repo root folder and commit the changes (to verify look at the output of `git status`)
+
+-------------------------------------
 # Merging
 ## Fast-Forward
 
