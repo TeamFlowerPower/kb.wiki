@@ -18,6 +18,7 @@
 1. [Branches](#branches)
     1. [Clone one single branch](#clone-one-single-branch)
     1. [*Enter/change/switch* to *branch* or to a specific *commit*](#enterchangeswitch-to-branch-or-to-a-specific-commit)
+1. [Submodules](#submodules)
 1. [Merge branches](#merge-branches)
 1. [Delete branch](#delete-branch)
 1. [Merging](#merging)
@@ -38,6 +39,8 @@
 * `blame` : who has change what
 * `git rm --cached mylogfile.log` or for directories `git rm --cached -r mydirectory` : Remove file wihtout deleting local copy
 * `git push origin branchname` : push to origin repository. **No requirement to name the remote repository origin**: in fact the same repository **could have a different alias for another developer**
+* `git mv` : like the normal `mv` -> rename and/or move files (safer and better than just `mv`)
+* Get total commit count of an already checked-out repo: `git log --oneline --all | wc -l` (last one is a lowercase L)
 
 # Remotes
 `remote`s are simply an **alias storing the url of repositories**. `Origin` (widely used) is just a name (the alias).
@@ -224,6 +227,33 @@ Combines the specified branch’s history into the current branch
 ```bash
 git branch -d <branchName>
 ```
+
+-------------------------------------
+# Submodules
+The repository ("super repo") pulling the submodules can be seen as a meta repository. It **only** holds the commit ID's of its submodules (and possibly files that are checke into the super repo like in any other repository).
+
+## Add a git submodule
+
+```
+$  git submodule add --name <submodule-name> git@github.com:holzkohlengrill/submodule-repo.git <path-in-super-repo>/
+```
+`path-in-super-repo` and `submodule-name` are [optional](https://stackoverflow.com/a/26219506/4773274).
+
+## Get submodule contents after super repo checkout
+
+Do this only once:
+```
+$ git submodule init
+```
+Then:
+```
+$ git submodule update
+```
+
+## Update commit status of submodules in super repo
+
+1. Checkout the commit of the submodule to update (`cd` into the submodule folder and `git checkout` the commit)
+2. `cd` back to the super repo root folder and commit the changes (to verify look at the output of `git status`)
 
 -------------------------------------
 # Merging
