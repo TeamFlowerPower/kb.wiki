@@ -6,16 +6,25 @@
 * [Git lfs](https://github.com/TeamFlowerPower/kb/wiki/gitlfs)
 * [Local git repo](https://github.com/TeamFlowerPower/kb/wiki/localRepo)
 
+
+# Test
+* [Test at a min - normal URL](https://github.com/TeamFlowerPower/kb/wiki/gitAtAMin)
+* [Test at a min - relative1](/kb/wiki/gitAtAMin)
+* [Test at a min - relative2](/wiki/gitAtAMin)
+* [Test at a min - relative3](/gitAtAMin)
+* [Test at a min - relative4](gitAtAMin)
+
+
 # Python
 * Snippets
-    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/snippets/Unsorted-List-of-Python-Snippets)
+    * [stg7 python snippets](https://github.com/TeamFlowerPower/kb/wikis/Unsorted-List-of-Python-Snippets)
 
 # Video
-* [FFmpeg AV1](https://github.com/TeamFlowerPower/kb/wiki/video/FFmpeg-AV1)
+* [FFmpeg AV1](https://github.com/TeamFlowerPower/kb/wiki/FFmpeg-AV1)
 
 # Linux/bash
 * Guides & scripts
-    * [Backup](https://github.com/TeamFlowerPower/kb/wiki/linux-bash/guides/Backup-with-Borg)
+    * [Backup](https://github.com/TeamFlowerPower/kb/wiki/Backup-with-Borg)
     * **TODO**
 * Useful commands
     * **TODO**
