@@ -39,6 +39,8 @@
 * `blame` : who has change what
 * `git rm --cached mylogfile.log` or for directories `git rm --cached -r mydirectory` : Remove file wihtout deleting local copy
 * `git push origin branchname` : push to origin repository. **No requirement to name the remote repository origin**: in fact the same repository **could have a different alias for another developer**
+* `git mv` : like the normal `mv` -> rename and/or move files (safer and better than just `mv`)
+* Get total commit count of an already checked-out repo: `git log --oneline --all | wc -l` (last one is a lowercase L)
 
 # Remotes
 `remote`s are simply an **alias storing the url of repositories**. `Origin` (widely used) is just a name (the alias).
