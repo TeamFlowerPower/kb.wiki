@@ -9,10 +9,10 @@
 
 # Test
 * [Test at a min - normal URL](https://github.com/TeamFlowerPower/kb/wiki/gitAtAMin)
-* [Test at a min - relative1](/kb/wiki/gitAtAMin)
-* [Test at a min - relative2](/wiki/gitAtAMin)
-* [Test at a min - relative3](/gitAtAMin)
 * [Test at a min - relative4](gitAtAMin)
+>> those two work!
+* [Test at a min - normal URL subfold](https://github.com/TeamFlowerPower/kb/wiki/git/gitAtAMin)
+* [Test at a min - normal rel subfold](git/gitAtAMin)
 
 
 # Python
