@@ -45,7 +45,7 @@
 | `\A`      | Beginning of string                                       |
 | `\Z`      | End of string                                             |
 | `\g<id>`  | Previously defined group                                  |
-| `R|S`     | Regex `R` OR `S`                                          |
+| `R\|S`     | Regex `R` OR `S`                                         |
 
 
 ## PyRegex Extensions
@@ -61,7 +61,7 @@
 | `(?!...)`      | Negative lookahead                                        |
 | `(?<=...)`     | Lookbehind; matches without consuming                     |
 | `(?<!...)`     | Negative lookbehind                                       |
-| `(?(A)B|C)`    | `'B'` if `A` matched, else `'B'`                          |
+| `(?(A)B\|C)`    | `'B'` if `A` matched, else `'B'`                         |
 
 
 ## Search & Replace / Reference a Group
