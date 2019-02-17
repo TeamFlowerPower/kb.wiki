@@ -6,6 +6,6 @@ Authors: [rbp](https://stackoverflow.com/users/158773/rbp), [Dukeling](https://s
 
 
 ```bash
-#"/bin/bash
+#!/bin/bash
 pip3 freeze --local | grep -v '^\-e' | cut -d = -f 1  | xargs -n1 sudo pip3 install -U
 ```
