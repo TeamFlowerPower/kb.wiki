@@ -1,9 +1,6 @@
-#!/usr/bin/env python3
+# Gmailer example - Steve
 
-
-###################################################
-# Gmailer example Steve
-###################################################
+```python3
 import sys
 import argparse
 
@@ -59,15 +56,15 @@ if __name__ == "__main__":
               argsdict["message"],
               argsdict["from_email"],
               argsdict["from_email_password"])
+```
 
-## END of Steve's example
-# -----------------------------------------------------------------
+-----------------------------------------------------------------
 
 
-
-###################################################
 # Gmailer example Marcel
-###################################################
+## Class implementation
+
+```python3
 import smtplib
 from email.header import Header
 from email.mime.multipart import MIMEMultipart
@@ -137,11 +134,12 @@ class Gmailer():
 
     def closeConnection(self):
         self.server.close()
-
-## END of class
-###################################################
+```
 
 
+## Usage
+
+```python3
 import requests
 import lxml
 
@@ -166,6 +164,4 @@ BODY = websiteText
 
 blah.send(FROM=FROM, TO=TO, SUBJECT=SUBJECT, BODY=BODY)
 blah.closeConnection()
-
-## END of Marcel's example
-# -----------------------------------------------------------------
+```

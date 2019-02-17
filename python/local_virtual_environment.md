@@ -1,3 +1,5 @@
+
+```bash
 #!/bin/bash
 #
 #    setup a local python3 development environment without contamination of your global python3
@@ -10,3 +12,4 @@ pyvenv "$venvdir"
 . "$venvdir/bin/activate"
 pip3 install --upgrade pip
 pip3 install numpy  # and more
+```

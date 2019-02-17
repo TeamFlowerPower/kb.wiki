@@ -1,3 +1,5 @@
+
+```python3
 # We use lxml to get some contents to hash
 
 import hashlib
@@ -38,3 +40,4 @@ while True:
         print("\n(info)\t content changed @ {}\n{}\n{}".format(datetime.datetime.now().time(), sha512hash.hexdigest(), sha512hashPrev.hexdigest()))
         sha512hashPrev = sha512hash.copy()
     time.sleep(2)
+```

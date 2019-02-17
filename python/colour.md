@@ -1,7 +1,10 @@
 # Coloured std::out in python3
 These examples are heavily based on [SCout](https://github.com/holzkohlengrill/SCout) python library ([MIT licenced; Copyright (c) 2017, 2018 Marcel Schmalzl](https://github.com/holzkohlengrill/SCout/blob/master/LICENSE)).
 
+
 ## Check for colour support
+
+```python3
 Check whether std::out can use colour (optional)
 
     ::python3
@@ -25,8 +28,12 @@ Check whether std::out can use colour (optional)
             return True
         else:
             return False
+```
+
 
 ## Colour definitions
+
+```python3
 Some colour definitions
 
     ::pytyon3
@@ -41,15 +48,17 @@ Some colour definitions
         ERROR = '\033[91m'          # Light red
         HEADER = '\033[1m'          # Bold white
         UNDERLINE = '\033[4m'
+```
 
-        
+       
 # Use the above functions for coloured std::out
 
-    ::python3
-    colour = ""
-    stdColour = ""
-    if _canUseColour():
-        colour = Colours.WARNING
-        stdColour = Colours.WHITE
-    textOut = " ".join([colour + text + stdColour])
-    print(textOut)
+```python3
+colour = ""
+stdColour = ""
+if _canUseColour():
+    colour = Colours.WARNING
+    stdColour = Colours.WHITE
+textOut = " ".join([colour + text + stdColour])
+print(textOut)
+```

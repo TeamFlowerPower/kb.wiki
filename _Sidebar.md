@@ -13,6 +13,7 @@
 * General
     * [Update all pip packages](pip3-update-all)
     * [Pretty print JSON](prettyPrintJson)
+    * [Local virt env](local_virtual_environment)
     * [Links + Libs](python_links_and_nice_libs)
 * [Argument parsing](argumentParsing.py)
 * [Auto-gen call graphs & UML class diagrams](callGraphsUMLdiagrams)
@@ -21,7 +22,6 @@
 * [File timestamp template](open-write-file-with-timestamp)
 * [Gmailer](send_email)
 * [Hashlib](hashlib)
-* [Local virt env](local_virtual_environment)
 * [Multi processing](multiProcExample)
 * [Pandas](aPandaStepAhead)
 * [Pdf print with QPrinter](qprinter)

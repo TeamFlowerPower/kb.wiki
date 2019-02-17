@@ -1,3 +1,7 @@
+
+Creates for outputs like: `prefix--2017-04-20_-_17h35m11_-_alphabeticallySorted.csv`
+
+```python3
 import datetime
 import csv
 
@@ -9,3 +13,4 @@ with open("./" + prefix + "-" + "-" + currentDateTime + "_-_" + postfix + ".csv"
     # creates f.e.x.: `prefix--2017-04-20_-_17h35m11_-_alphabeticallySorted.csv`
     # do something
     pass
+```

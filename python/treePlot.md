@@ -1,5 +1,14 @@
-#testInput = ['a', 'a', 'a', ['b', 'b', 'b', 'b'], 'a', ['b', ['c', ['d', ['e'] ] ] ] ]
+# Tree plot
 
+Tree plot prints nested lists as a nice tree plot.
+
+```python3
+testInput = ['a', 'a', 'a', ['b', 'b', 'b', 'b'], 'a', ['b', ['c', ['d', ['e'] ] ] ] ]
+```
+
+Tree plot class:
+
+```python3
 class TreePlot:
 	"""
 	usage:
@@ -20,3 +29,4 @@ class TreePlot:
 			else:
 				print("".rjust(self.depth + 1, '+'), "-", item)
 		self.depth -= 1
+```

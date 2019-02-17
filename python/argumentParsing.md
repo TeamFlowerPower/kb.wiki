@@ -1,3 +1,4 @@
+```python3
 #!/usr/bin/env python3
 import sys
 import argparse
@@ -36,3 +37,4 @@ def main(args):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))  # return an exit code and call main with parameters
+```
