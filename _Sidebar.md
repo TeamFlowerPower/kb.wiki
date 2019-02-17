@@ -14,7 +14,7 @@
     * [Update all pip packages](pip3-update-all)
     * [Pretty print JSON](prettyPrintJson)
     * [Links + Libs](python_links_and_nice_libs)
-* [Argument parsing](argumentParsing)
+* [Argument parsing](argumentParsing.py)
 * [Auto-gen call graphs & UML class diagrams](callGraphsUMLdiagrams)
 * [Coloured console output](colour)
 * [Dict 2 class](dict2class)
@@ -65,8 +65,9 @@
     * **TODO**
 
 
-# [Misc](misc)
+# Misc
 * [Regex cheat sheet](regex-cheat-sheet)
+* [General](misc)
 
 
 # SW recommendations
