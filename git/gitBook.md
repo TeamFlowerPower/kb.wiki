@@ -76,7 +76,7 @@ Removes/deletes a remote named `origin`: git remote remove origin
 ```bash
 git clone https://holzkohlengrill@bitbucket.org/holzkohlengrill/yourRepo.git myMightyFolderNameForMyProject
 ```
-    
+
 #### Cloning via ssh
 
 ```bash
@@ -86,12 +86,12 @@ git clone git@github.com:WHOEVER/WHATEVER.git PROJECTNAME
 ### Existing local data
 
 ```bash
-    cd existing_folder
-    git init                # Initialise git "env"
-    git remote add origin https://github.com/TeamFlowerPower/kb.wiki.git   # Add repo URL to remotes
-    git add .               # Add all files
-    git commit              # Commit files to repo
-    git push -u origin master   # Push and set upstream (-> `-u`)
+cd existing_folder
+git init                # Initialise git "env"
+git remote add origin https://github.com/TeamFlowerPower/kb.wiki.git   # Add repo URL to remotes
+git add .               # Add all files
+git commit              # Commit files to repo
+git push -u origin master   # Push and set upstream (-> `-u`)
 ```
 
 -------------------------------------
@@ -211,7 +211,7 @@ git checkout <commit-hash>                                # Switch to the state 
 # e.g.
 git checkout e442f37a10291a7d93fd9c5068b4e10f554738ed
 ```
-    
+
 Works also for individual files (**`checkout` is only applied to the current path**, so, be aware of this):
 
 **Revert by checking out *latest commit* or *master*.**

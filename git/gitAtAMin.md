@@ -3,8 +3,8 @@ Most important and essential `git` commands.
 # Init config (do only once)
 
 ```bash
-    git config --global user.name "Marcel"
-    git config --global user.email "marcel@tfp.invalid"
+git config --global user.name "Marcel"
+git config --global user.email "marcel@tfp.invalid"
 ```
 
 See also [.gitconfig](https://github.com/TeamFlowerPower/kb/wiki/gitconfig)
@@ -12,27 +12,27 @@ See also [.gitconfig](https://github.com/TeamFlowerPower/kb/wiki/gitconfig)
 # Add existing Project to new repo
 
 ```bash
-    cd existing_folder
-    git init                    # Initialise git "env"
-    git remote add origin https://github.com/TeamFlowerPower/kb.wiki.git   # Add repo URL to remotes
-    git add .                   # Add all files
-    git commit                  # Commit files to repo
-    git push -u origin master   # Push and set upstream (-> `-u`)
+cd existing_folder
+git init                    # Initialise git "env"
+git remote add origin https://github.com/TeamFlowerPower/kb.wiki.git   # Add repo URL to remotes
+git add .                   # Add all files
+git commit                  # Commit files to repo
+git push -u origin master   # Push and set upstream (-> `-u`)
 ```
 
 # Create new repo with empty project
 
 ```bash
-    git clone https://github.com/TeamFlowerPower/kb.wiki.git
-    cd kb.wiki
+git clone https://github.com/TeamFlowerPower/kb.wiki.git
+cd kb.wiki
 ```
 
 # Basic workflow
-    
+
 ```bash
-    git add contributors.txt        # optional
-    git commit -m 'Initial commit with contributors'
-    git push origin master
+git add contributors.txt        # optional
+git commit -m 'Initial commit with contributors'
+git push origin master
 ```
 
 # Staying up-to-date

@@ -42,7 +42,7 @@ $ git lfs track "*.ppt*" --lockable        # This will add: `*.ppt* filter=lfs d
 
 git lfs unlock ./doc/presentation.pptx
 ```
-	
+
 For more options see: [https://github.com/git-lfs/git-lfs/wiki/File-Locking#managing-locked-files](https://github.com/git-lfs/git-lfs/wiki/File-Locking#managing-locked-files)
 
 

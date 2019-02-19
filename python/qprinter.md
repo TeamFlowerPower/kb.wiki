@@ -21,7 +21,7 @@ def markdown():
 
     with open(path, "r") as fp:
         html = fp.read()
-        
+
     doc = QTextDocument()
     doc.setHtml(html)
 

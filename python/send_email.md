@@ -77,12 +77,12 @@ class Gmailer():
     def __init__(self, username, password, hostURL="smtp.gmail.com", secure=True):
         """
         Init Gmailer - default values are for Google servers
-        
+
         Disable 2 step verification and allow `less secure apps` to access your google account (https://support.google.com/accounts/answer/6010255); you might need to display unlock Captcha if you still get an `SMTPAuthenticationError` error (https://accounts.google.com/DisplayUnlockCaptcha)
-        
+
         Google restrictions: Free accounts are limited to 500 emails per day and are rate-limited to about 20 emails per second
         Google Ports: 465 (SSL) oder 587 (TLS/STARTTLS)
-        
+
         :param hostURL: URL of the SMTP server
         :param secure: use SSL (True) or not (secure is of type bool)
         """
@@ -98,7 +98,7 @@ class Gmailer():
         else:
             raise NotImplementedError
             # TODO: fix this case for non-secure connections
-            
+
             SCout.info("Using non-secure (unencrypted) connection...")
             self.SMTPport = 465
             self.server = smtplib.SMTP(host=self.hostURL, port=self.SMTPport)

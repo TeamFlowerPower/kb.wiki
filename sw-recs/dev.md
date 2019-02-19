@@ -6,6 +6,9 @@
 * ReText
     * Advanced markdown editing, pdf export, ...
 
+## General
+* Sublime Text 3
+
 ## Python
 * PyCharm
     * IDE

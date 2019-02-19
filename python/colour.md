@@ -8,26 +8,26 @@ These examples are heavily based on [SCout](https://github.com/holzkohlengrill/S
 Check whether std::out can use colour (optional)
 
 ```python3
-    import sys
+import sys
 
-    def _canUseColour():
-        """
-        Checks if coloured text output is supported
-        :return: True if colours are supported, otherwise False
-        """
-        supportedPlatforms = ["linux", "cygwin", "darwin"]
-        platformSupported = False
+def _canUseColour():
+    """
+    Checks if coloured text output is supported
+    :return: True if colours are supported, otherwise False
+    """
+    supportedPlatforms = ["linux", "cygwin", "darwin"]
+    platformSupported = False
 
-        for platform in supportedPlatforms:
-            if sys.platform.startswith(platform):
-                platformSupported = True
-                break
+    for platform in supportedPlatforms:
+        if sys.platform.startswith(platform):
+            platformSupported = True
+            break
 
-        isTty = hasattr(sys.stdout, 'isatty') and not sys.stdout.isatty()
-        if platformSupported or isTty:
-            return True
-        else:
-            return False
+    isTty = hasattr(sys.stdout, 'isatty') and not sys.stdout.isatty()
+    if platformSupported or isTty:
+        return True
+    else:
+        return False
 ```
 
 
@@ -36,17 +36,17 @@ Check whether std::out can use colour (optional)
 Some colour definitions
 ```python3
 
-    class Colours:
-        """
-        Colour definitions
-        """
-        WHITE = '\033[37m'          # Indeed very light grey
-        BLUE = '\033[94m'
-        GREEN = '\033[92m'
-        WARNING = '\033[93m'        # Yellow
-        ERROR = '\033[91m'          # Light red
-        HEADER = '\033[1m'          # Bold white
-        UNDERLINE = '\033[4m'
+class Colours:
+    """
+    Colour definitions
+    """
+    WHITE = '\033[37m'          # Indeed very light grey
+    BLUE = '\033[94m'
+    GREEN = '\033[92m'
+    WARNING = '\033[93m'        # Yellow
+    ERROR = '\033[91m'          # Light red
+    HEADER = '\033[1m'          # Bold white
+    UNDERLINE = '\033[4m'
 ```
 
 
