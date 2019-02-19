@@ -8,7 +8,7 @@ first step:
 borg init --encryption=repokey /path/to/repo
 ```
 
-initialize a backup repository with a repository key and a path.
+initialize a backup repository with a repository key, -- key will be asked -- and a path.
 
 second step:
 
@@ -30,11 +30,10 @@ Later its possible to list all created backups inside the repository via:
 borg list /path/to/rep
 ```
 
-For extraction you can use the following command: 
+For extraction you can use the following command:
 ```bash
 borg extract /path/to/rep::backupNAME --progress
 ```
 where backupNAME is the name of the backup that should be extracted.
 
 
- 
