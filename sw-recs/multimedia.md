@@ -10,6 +10,8 @@
     * DJ-ing software
 * XCFA (not to be confused with the XFCE desktop environment)
     * CD-ripping
+* mpsyt
+    * youtube command line player for music and videos uses youtube-dl and mpv for downloading and playing youtube videos
 
 # Video
 * kdenlive
@@ -18,6 +20,7 @@
     * Lightweigt video playback
 * VLC
     * Audio + video playback
+* FFmpeg: can do basically everything you can imagine ;)
 
 # Pictures
 * Darktable

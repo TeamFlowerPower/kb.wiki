@@ -9,11 +9,11 @@
 ## Python
 * PyCharm
     * IDE
-    
+
 ## Dart
 * MS Visual Studio Code + Dart plugin
     * IDE with plugin
-    
+
 ## R
 * Jupyter Lab + R Kernel
 
