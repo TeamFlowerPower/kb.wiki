@@ -13,7 +13,7 @@ def __Dict2Class__(dict) :
 			for name, val in dict.items() :
 				setattr(self, name, val)
  	return classInit(dict)
-	
+
 	def _dict2class(self):
 		class classInit:
 			def __init__(self, dict):
