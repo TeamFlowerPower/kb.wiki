@@ -4,10 +4,10 @@ These examples are heavily based on [SCout](https://github.com/holzkohlengrill/S
 
 ## Check for colour support
 
-```python3
+
 Check whether std::out can use colour (optional)
 
-    ::python3
+```python3
     import sys
 
     def _canUseColour():
@@ -33,10 +33,9 @@ Check whether std::out can use colour (optional)
 
 ## Colour definitions
 
-```python3
 Some colour definitions
+```python3
 
-    ::pytyon3
     class Colours:
         """
         Colour definitions
@@ -50,7 +49,7 @@ Some colour definitions
         UNDERLINE = '\033[4m'
 ```
 
-       
+
 # Use the above functions for coloured std::out
 
 ```python3
