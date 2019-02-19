@@ -35,8 +35,8 @@ two pass fixed bitrate encoding:
     -pass 2 \
     -passlogfile "$infile"_pass1_av1_"$res"p_"$bitrate" \
     -an -strict -2 "$infile"_pass2_av1_"$res"p_"$bitrate".mkv
-``` 
+```
 
 similar input values like in one pass, outputfilename is automatically generated.
 
-To slow down or speed up calculations change the `-cpu-used 4` parameter, a low value means longer calculations with a higher quality and a 8 means ultra fast, this is similar to presets in HEVC/AVC.
+To slow down or speed up calculations change the `-cpu-used 4` parameter, a low value means longer calculations with a higher quality and a 8 means ultra fast and low quality, this is similar to presets in HEVC/AVC.
