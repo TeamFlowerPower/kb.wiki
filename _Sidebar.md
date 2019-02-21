@@ -50,6 +50,7 @@
 
 # Windows
 * [General](win-general)
+* [WSL (Linux Subsystem)](wsl)
 
 # SW recommendations
 * [Dev](dev)
