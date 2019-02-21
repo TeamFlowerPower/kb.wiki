@@ -24,9 +24,9 @@ Mounted network shares are not automatically accessible in WSL.
 Edit `/etc/fstab`:
 
 ```bash
-# <file system>  <mount point> <type> <options>   <dump>  <pass>
-LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
-//network/share/unc/path /mnt/mount-point drvfs metadata 0 0
+# <file system>           <mount point>      <type>   <options>   <dump>  <pass>
+LABEL=cloudimg-rootfs     /                  ext4     defaults    0       0
+//network/share/unc/path  /mnt/mount-point   drvfs    metadata    0       0
 ```
 
 **DrvFs** is a file system plugin for WSL to interoperate between the WSL and the Windows file system.
