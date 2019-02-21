@@ -1,4 +1,4 @@
-# WSL (Windowws Subsystem for Linux)
+# WSL (Windows Subsystem for Linux)
 On this page we are targeting the Ubuntu WSL. Most of this page should work for others too.
 
 ## Installation
