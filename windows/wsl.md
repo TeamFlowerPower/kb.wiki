@@ -1,0 +1,32 @@
+# WSL (Windowws Subsystem for Linux)
+On this page we are targeting the Ubuntu WSL. Most of this page should work for others too.
+
+## Installation
+Installation has to be done on a per user level.
+
+1. Run `Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux` in **PowerShell** as **admin**
+2. Install your distribution from the Windows Store. Currently, available distros are:
+    * Ubuntu
+    * OpenSUSE
+    * SLES
+    * Kali Linux
+    * Debian GNU/Linux
+
+## Distribution Update
+
+```bash
+$sudo do-release-upgrade
+```
+
+## Network shares in WSL
+Mounted network shares are not automatically accessible in WSL.
+
+Edit `/etc/fstab`:
+
+```bash
+# <file system>  <mount point> <type> <options>   <dump>  <pass>
+LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
+//network/share/unc/path /mnt/mount-point drvfs metadata 0 0
+```
+
+**DrvFs** is a file system plugin for WSL to interoperate between the WSL and the Windows file system.
