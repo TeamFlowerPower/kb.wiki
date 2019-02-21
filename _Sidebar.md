@@ -40,27 +40,6 @@
 # Linux/bash
 * Guides & scripts
     * [Backup](Backup-with-Borg)
-    * [aPandaStepAhead](file-aPandaStepAhead)
-    * [argumentParsing](file-argumentParsing)
-    * [callGraphsUMLdiagrams](file-callGraphsUMLdiagrams)
-    * [colour](file-colour)
-    * [dict2class](file-dict2class)
-    * [hashlib](file-hashlib)
-    * [local_virtual_environment](file-local_virtual_environment)
-    * [multiProcExample](file-multiProcExample)
-    * [open-write-file-with-timestamp](file-open-write-file-with-timestamp)
-    * [pathGemetzel](file-pathGemetzel)
-    * [pip3-update-all](file-pip3-update-all)
-    * [prettyPrintJson](file-prettyPrintJson)
-    * [pyRegex](file-pyRegex)
-    * [python_links_and_nice_libs](file-python_links_and_nice_libs)
-    * [qprinter](file-qprinter)
-    * [SCout](file-SCout)
-    * [selenium](file-selenium)
-    * [send_email](file-send_email)
-    * [sqlite3_example](file-sqlite3_example)
-    * [treePlot](file-treePlot)
-    * [unittests](file-unittests)
 * Useful commands
     * **TODO**
 
@@ -69,6 +48,8 @@
 * [Regex cheat sheet](regex-cheat-sheet)
 * [General](misc)
 
+# Windows
+* [General](win-general)
 
 # SW recommendations
 * [Dev](dev)
