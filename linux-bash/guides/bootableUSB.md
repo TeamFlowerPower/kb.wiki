@@ -1,0 +1,33 @@
+# Using `dd`
+1. Unmount **partition(s)**
+
+```bash
+sudo umount /dev/sd<?><?>  
+```
+
+where `<?><?>` is in the format `<char><int>` (ex. `/dev/sda2`), look it up. Then, next: 
+
+2. Write to block **device**
+
+```bash
+sudo dd bs=4M if=input.iso of=/dev/sd<?> && sync
+```
+
+where `input.iso` is the input file, and `/dev/sd<?>` (!, format: `<char>`; ex. `/dev/sdb`) is the block device you're writing to.  
+
+----
+Be aware of the difference between partitioins and devices.
+
+See:
+* [Differences between volume, partition and drive](https://unix.stackexchange.com/questions/87300/differences-between-volume-partition-and-drive)
+* [Persistent block device naming](https://wiki.archlinux.org/index.php/persistent_block_device_naming)
+
+
+# UNetbootin command line options for local `.iso` files
+GUI alone does not work under Ubuntu (at the time of writing this guide):
+
+```bash
+unetbootin installtype=USB targetdrive=/dev/sdb2 method=diskimage isofile="/path/to/iso/file.iso"
+```
+
+Partition have to be mounted somewhere. F.ex.: `sudo mount /dev/sdc2 ~/mount/`.
