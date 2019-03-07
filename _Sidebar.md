@@ -32,6 +32,7 @@
 * [Tree print from lists](treePlot)
 * [Unit tests](unittests)
 
+# [C/C++](embedded-c)
 
 # Video
 * [FFmpeg AV1](FFmpeg-AV1)
@@ -40,8 +41,26 @@
 # Linux/bash
 * Guides & scripts
     * [Backup](Backup-with-Borg)
+    * [BashGuide](BashGuide)
+    * [Package installer](InitInstallationScript)
+    * [Bootable USB](bootableUSB)
+    * [PDF compression](compress_pdf)
+    * [ddrescue](ddrescue)
+    * [ffmpeg Guide](ffmpegGuide)
+    * [pandoc](pandoc)
+    * [rsync](rsync)
+    * [samba](samba)
+    * [sed](sed)
+    * [ssh Guide](ssh-Guide)
+    * [svn 2 git](svn2git)
+    * [Log system info](sysLog)
+    * [systemd](systemd)
+    * [Temp folder clean-up](tempFolderClean)
+    * [tput console formatting](tput)
 * Useful commands
     * **TODO**
+    * [Line numbering]()
+    * [grep]()
 
 
 # Misc
