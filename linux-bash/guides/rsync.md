@@ -5,10 +5,14 @@ Sync and/or backup files.
 Add `$(date +%Y%m%d)` in path for timestamp (ex. `outputFile=/var/my-backup-$(date +%Y%m%d).tgz`)
 
 # Linux
+```bash
 rsync -acAXvPt "$sourceFolder" "$backupFolder"
+```
 
 # Windows (-> NTFS, FAT32 filesystems)
+```bash
 rsync -rlcvPt "$sourceFolder" "$backupFolder"
+```
 
 # Options
 `rsync` will only delete files in the backup folder if and only if `--delete` is stated!
