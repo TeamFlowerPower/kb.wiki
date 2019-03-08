@@ -1,11 +1,18 @@
 # (Embedded) C/C++ cheat sheet
 
-## Types
+1. [Types](#Types)
+1. [Pointer & references](#Pointer--references)
+1. [`struct`](#struct)
+1. [`extern`](#extern)
+
+----------------------
+
+# Types
 
 For peripheral access use `volatile` for register definitions in order to assure the compiler generates the access
 correctly.
 
-## Pointer & references
+# Pointer & references
 
 * `*a`
     * In declarations: "pointer to `a`"
@@ -14,16 +21,16 @@ correctly.
     * In declarations: "reference to `a`"
     * In expressions: "address of `a`"
 
-### `const` references
+## `const` references
 Pass by reference (to avoid copying big objects) but assure that it will not be changed.
 
 ```c++
 void sort(const vector<int>& a);
 ```
 
-## `struct`s
+# `struct`
 
-### Define a `struct`:
+## Define a `struct`:
 
 ```c
 struct myStruct {
@@ -52,7 +59,7 @@ typedef struct {
 } UART_TypeDef;
 ```
 
-### Access a `struct`
+## Access a `struct`
 
 Through a pointer (**dot** operator):
 
@@ -79,7 +86,7 @@ Directly (**arrow**/membership operator):
 UART0->DATA = 40;
 ```
 
-# `extern` keyword
+# `extern`
 Tells the compiler that the function or variable is defined somewhere else (=> external linkage). Thus, `extern` extends the visibility to a *global scope* of those variables/functions.
 
 ```c++
