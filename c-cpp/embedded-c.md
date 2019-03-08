@@ -4,7 +4,7 @@
 1. [Pointer & references](#Pointer--references)
 1. [`struct`](#struct)
 1. [`extern`](#extern)
-
+1. [Linkage](#Linkage)
 ----------------------
 
 # Types
@@ -117,3 +117,39 @@ extern "C++" void func4(const std::string &);
 ```
 
 Due to the possibility of overloading functions in C++, C++ modifies the function names (adds argument type information in the name for linkage) during the compilation process to keep function names unique. This is not done with C code.
+
+# Linkage
+## Weak linkage
+Say you want to create some kind of framework containing some stubs. You want the user to later define this function without modifying the code of your framework (obviously).
+
+`weak_func.c`:
+```c++
+__WEAK int func(){
+    return 1;
+}
+```
+-----------------------
+This function is called in `main.c`:
+```c++
+int func();
+
+int main(){
+    func();
+    while(1);
+}
+```
+
+The user adds in a *new file* his implementation of the function ("strong" function) - so he "overwrites" the stub:
+
+
+`func.c`:
+```c++
+int func(){
+// user implementation
+return aValue;
+}
+```
+
+Normally you would get a linker error since you have defined `func()` multiple times. `__WEAK` prevents that by throwing away the as `__WEAK` defined function.
+
+-> For GCC it is `__attribute__((weak))` instead of `__WEAK`
