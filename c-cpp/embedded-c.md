@@ -78,3 +78,35 @@ Directly (**arrow**/membership operator):
 // Assign a value
 UART0->DATA = 40;
 ```
+
+# `extern` keyword
+Tells the compiler that the function or variable is defined somewhere else (=> external linkage). Thus, `extern` extends the visibility to a *global scope* of those variables/functions.
+
+```c++
+// aVar is global now
+extern int aVar;
+```
+
+**`extern "C"` & `extern "C++"`:**
+Means that C/C++ linkage will be used.
+
+* `extern "C"`: do **not** mangle names in C++ code (when omitted the ISR possibly cannot find the compiled function name due to name mangling (for example `extern "C" void SystemInit(void);`)
+* `extern "C++": do name mangling in C code (use C++ features in C code)
+
+```c++
+extern "C" {
+// Use C linkage for these functions
+void func1();
+void func2();
+}
+
+// or
+
+extern "C" void func3();
+
+// or
+// To use C++ features (namespaces) in C code
+extern "C++" void func4(const std::string &);
+```
+
+Due to the possibility of overloading functions in C++, C++ modifies the function names (adds argument type information in the name for linkage) during the compilation process to keep function names unique. This is not done with C code.
