@@ -3,6 +3,10 @@
 * [python module of the week](https://pymotw.com/3/)
 * [ipython](https://ipython.org/notebook.html)
 
+## General
+* Format strings`.format()`: https://pyformat.info/
+* [f-strings](https://realpython.com/python-f-strings/) - the less verbose and faster format string
+
 # Useful libs
 All libs without a link are standard libs of python
 
@@ -26,6 +30,3 @@ All libs without a link are standard libs of python
 * [spark](http://spark.apache.org/)  
 * [dispy](http://dispy.sourceforge.net/) 
 
-
-## Good explanations
-* `.format()`: https://pyformat.info/
