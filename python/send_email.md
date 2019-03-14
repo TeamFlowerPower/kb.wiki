@@ -1,4 +1,4 @@
-Two implementation examples (Steve & Marcel):
+Two implementation examples ([Steve](#gmailer-example---steve) & [Marcel](gmailer-example---marcel)):
 
 # Gmailer example - Steve
 
