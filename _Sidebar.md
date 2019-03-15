@@ -23,7 +23,7 @@
 * [File timestamp template](open-write-file-with-timestamp)
 * [Gmailer](send_email)
 * [Hashlib](hashlib)
-* [Human readable](humandReadable)
+* [Human readable](humanReadable)
 * [Multi processing](multiProcExample)
 * [Pandas](aPandaStepAhead)
 * [Pdf print with QPrinter](qprinter)
