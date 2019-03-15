@@ -3,4 +3,4 @@
 *Code (snippets) are licensed under a [MIT License](https://github.com/TeamFlowerPower/kb/blob/master/LICENSE) \*.*
 
 -------------------
-\* Unless stated otherwise
+*\* Unless stated otherwise*
