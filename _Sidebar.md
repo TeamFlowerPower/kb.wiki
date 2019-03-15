@@ -41,13 +41,14 @@
 # Linux/bash
 * Guides & scripts
     * [Backup](Backup-with-Borg)
-    * [BashGuide](BashGuide)
-    * [Package installer](InitInstallationScript)
+    * [Bash Guide](BashGuide)
     * [Bootable USB](bootableUSB)
-    * [PDF compression](compress_pdf)
     * [ddrescue](ddrescue)
     * [ffmpeg Guide](ffmpegGuide)
+    * [Human readable](humandReadable)
+    * [Package installer](InitInstallationScript)
     * [pandoc](pandoc)
+    * [PDF compression](compress_pdf)
     * [rsync](rsync)
     * [samba](samba)
     * [sed](sed)
@@ -66,6 +67,7 @@
 # Misc
 * [Regex cheat sheet](regex-cheat-sheet)
 * [General](misc)
+* [FOSS](foss)
 
 # Windows
 * [General](win-general)
