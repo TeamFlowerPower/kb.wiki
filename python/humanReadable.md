@@ -1,5 +1,19 @@
 
 ```python3
+UNIT_PREFIXES = [
+        '',    # '' for smallest postfix (-> Byte, ...)
+        'Ki',  # Kibibyte      = 2^10 Bytes
+        'Mi',  # Mebibyte      = 2^20 Bytes
+        'Gi',  # Gibibyte      = 2^30 Bytes
+        'Ti',  # Tebibyte      = 2^40 Bytes
+        'Pi',  # Pebibyte      = 2^50 Bytes
+        'Ei',  # Exbibyte      = 2^60 Bytes
+        'Zi',  # Zebibyte      = 2^70 Bytes
+        'Yi',  # Yobibyte      = 2*80 Butes
+        'Bi',  # Brobibyte     = 2^90 Bytes (from Brontobyte (BB); not yet official SI prefix)
+        'GPi'  # Geopibyte (?) = 2^100 Bytes (from Geopbyte (GPB); not yet official SI prefix)
+]
+
 def toHumanReadable(num, suffix='B'):
     """
     Converts a number into a human readable format: humanReadableSize(168963795964) -> '157.4 GiB'
