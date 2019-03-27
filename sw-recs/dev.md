@@ -11,6 +11,8 @@
 ## General
 * Sublime Text
 * Microsoft Visual Studio Code
+* Notepad++
+    * [Notepad++ Dracula (dark) theme](https://github.com/dracula/notepad-plus-plus)
 
 ## Python
 * PyCharm
