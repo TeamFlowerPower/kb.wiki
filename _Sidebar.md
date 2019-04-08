@@ -59,9 +59,9 @@
     * [Temp folder clean-up](tempFolderClean)
     * [tput console formatting](tput)
 * Useful commands
-    * **TODO**
-    * [Line numbering]()
-    * [grep]()
+    * **TODO (incomplete)**
+    * [Misc](misc)
+    * [Search in notes](noteSearch)
 
 
 # Misc
