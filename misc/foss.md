@@ -4,7 +4,7 @@ This page is *no* legal advise.
 
 ## Interesting Licences
 * [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/)
-    * [Suitable for software](https://wiki.creativecommons.org/wiki/CC0_FAQ#May_I_apply_CC0_to_computer_software.3F_If_so.2C_is_there_a_recommended_implementation.3F)
+    * [Also suitable for software](https://wiki.creativecommons.org/wiki/CC0_FAQ#May_I_apply_CC0_to_computer_software.3F_If_so.2C_is_there_a_recommended_implementation.3F)
 * [GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html)
 * MIT
 * Apache v2
@@ -70,3 +70,27 @@ This topic worth endless discussions. Mostly a good tradeoff is to use a [DCO (D
 
 * [CLA Problems described by Richard Fontana](https://opensource.com/article/19/2/cla-problems)
     * "Richard is Senior Commercial Counsel on the Products and Technologies team in Red Hat's legal department. Most of his work focuses on open source-related legal issues."
+
+# Documentation
+## [Anatomy of an open source project](https://opensource.guide/how-to-contribute/)
+
+> The content of this chapter is based on [github.com/github/opensource.guide](https://github.com/github/opensource.guide) used under the [CC-BY-4.0 license](https://creativecommons.org/licenses/by/4.0/).
+
+**A typical open source project has the following types of people:**
+
+* **Author:** The person/s or organization that created the project
+* **Owner:** The person/s who has administrative ownership over the organization or repository (not always the same as the original author)
+* **Maintainers:** Contributors who are responsible for driving the vision and managing the organizational aspects of the project. (They may also be authors or owners of the project.)
+* **Contributors:** Everyone who has contributed something back to the project.
+* **Community Members:** People who use the project. They might be active in conversations or express their opinion on the project’s direction.
+Bigger projects may also have subcommittees or working groups focused on different tasks, such as tooling, triage, community moderation, and event organizing. Look on a project’s website for a “team” page, or in the repository for governance documentation, to find this information.
+
+**A project also has documentation. These files are usually listed in the top level of a repository.**
+
+* **LICENSE:** By definition, every open source project must have an open source license. If the project does not have a license, it is not open source.
+* **README:** The README is the instruction manual that welcomes new community members to the project. It explains why the project is useful and how to get started.
+* **CONTRIBUTING:** Whereas READMEs help people use the project, contributing docs help people contribute to the project. It explains what types of contributions are needed and how the process works. While not every project has a CONTRIBUTING file, its presence signals that this is a welcoming project to contribute to.
+* **CODE_OF_CONDUCT:** The code of conduct sets ground rules for participants’ behavior associated and helps to facilitate a friendly, welcoming environment. While not every project has a CODE_OF_CONDUCT file, its presence signals that this is a welcoming project to contribute to.
+* **Other documentation:** There might be additional documentation, such as tutorials, walkthroughs, or governance policies, especially on bigger projects.
+
+For more information see [here](https://opensource.guide/how-to-contribute/)
