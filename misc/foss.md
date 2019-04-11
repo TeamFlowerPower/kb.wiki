@@ -94,3 +94,6 @@ Bigger projects may also have subcommittees or working groups focused on differe
 * **Other documentation:** There might be additional documentation, such as tutorials, walkthroughs, or governance policies, especially on bigger projects.
 
 For more information see [here](https://opensource.guide/how-to-contribute/)
+
+## Contribution guides
+It is helpful to write contribution guides in order to assist contributors with your workflows. A good examples you be found [for the Linux kernel](https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html)
