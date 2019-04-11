@@ -66,7 +66,7 @@ https://github.com/TeamFlowerPower/kb/wiki/humanReadable
 
 ## CLAs
 This topic worth endless discussions. Mostly a good tradeoff is to use a [DCO (Developer Certificate of Origin
-)](https://developercertificate.org/). For the [Linux Kernel development](https://elinux.org/Developer_Certificate_Of_Origin) it is in use since ages ([example commit](https://github.com/torvalds/linux/commit/3a74987b24279d242d17f522f8435f1942a3c948)).
+)](https://developercertificate.org/) (founded by the Linux Foundation in 2044). The DCO is a very lightweight mechanism and lowers the barrier for external contributions. For the [Linux Kernel development](https://elinux.org/Developer_Certificate_Of_Origin) it is in use since ages ([example commit](https://github.com/torvalds/linux/commit/3a74987b24279d242d17f522f8435f1942a3c948)).
 
 * [CLA Problems described by Richard Fontana](https://opensource.com/article/19/2/cla-problems)
     * "Richard is Senior Commercial Counsel on the Products and Technologies team in Red Hat's legal department. Most of his work focuses on open source-related legal issues."
