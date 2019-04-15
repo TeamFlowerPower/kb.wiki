@@ -100,3 +100,5 @@ For more information see [here](https://opensource.guide/how-to-contribute/)
 
 ## Contribution guides
 It is helpful to write contribution guides in order to assist contributors with your workflows. A good examples you be found [for the Linux kernel](https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html)
+
+An example of a good `CONTRIBUTORS`/`MAINTAINERS` file can be found [here](https://github.com/torvalds/linux/blob/master/MAINTAINERS)
