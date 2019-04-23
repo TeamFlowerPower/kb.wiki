@@ -6,6 +6,7 @@ This page is *no* legal advise.
 * [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/)
     * [Also suitable for software](https://wiki.creativecommons.org/wiki/CC0_FAQ#May_I_apply_CC0_to_computer_software.3F_If_so.2C_is_there_a_recommended_implementation.3F)
 * [GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html)
+    * Note on the `COPYING` file; it usually contains the licence text (for multiple licences you can write `COPYING.GPL` etc.) or a note about the licence (see [the Linux kernel as an example](https://github.com/torvalds/linux/blob/master/COPYING))
 * MIT
 * Apache v2
     * Requires a NOTICE file
