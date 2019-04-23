@@ -28,14 +28,21 @@ This page is *no* legal advise.
 ## Public domain
 Public domain is not accepted in all countries. Consider [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) instead
 
-## Code boilerplate
-In some licences this is required.
+## Documenting licences
+### Code boilerplate
+In some licences this is required (like GPL).
 
 If *not* it is good practice to include a short header in each file stating:
 
 * Autor name(s) + email address
 * Licence: full name + link
 
+### Licence naming | SPDX
+Software Data Package Exchange (SPDX) is an open standard to name/identify licences, copyrights, etc.
+
+A list of licences and their accompanying identifiers can be found [here](https://spdx.org/licenses/). In the dependency documentation I prefer to state both the **SPDX identifier** plus the **whole name of the licence**.
+
+A good guide about SPDX esp. in terms of documentation can be found [here](https://github.com/david-a-wheeler/spdx-tutorial).
 
 ## Copying from Stack Overflow
 
