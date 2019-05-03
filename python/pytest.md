@@ -31,11 +31,14 @@ def toolInit()
 def test_myTest(toolInit)
     # Do some stuff
     a = ...
-    yield a                         # Provide a
+    yield a                         # Provide a; end of normal init
+    # Teardown sequence begins
     print("Teardown", a, "...")
 ```
 
-**Teardown** actions can be set via `yield` within a fixture. It is not called in case of previous exceptions. An alternative is the [`addfinalizer` function](https://docs.pytest.org/en/latest/fixture.html#fixture-finalization-executing-teardown-code) which is always called regardless of an exception event plus you can register multiple finaliser functions.
+**Teardown** actions can be set via `yield` within a fixture. Use it instead of return to give back the generated object.
+
+It is not called in case of previous exceptions. An alternative is the [`addfinalizer` function](https://docs.pytest.org/en/latest/fixture.html#fixture-finalization-executing-teardown-code) which is always called regardless of an exception event plus you can register multiple finaliser functions.
 
 
 ### Find fixtures
