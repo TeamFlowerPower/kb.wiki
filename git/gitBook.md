@@ -182,10 +182,11 @@ See [here](https://stackoverflow.com/a/15321456/4773274)
 # Branches
 
 ```bash
-git branch                    # all available branches
-git branch <newBranchName>    # Creates new branch >> Note: This does NOT enter the branch
-git branch -a                 # all available & deleted branches
-git branch -r                 # all removed branches
+git branch                        # all available branches
+git branch <newBranchName>        # Creates new branch >> Note: This does NOT enter the branch
+git branch -a                     # all available & deleted branches
+git branch -r                     # all removed branches
+git push -u origin <branchName>   # Push branch to remote
 ```
 
 Output example of `git branch -a`:
