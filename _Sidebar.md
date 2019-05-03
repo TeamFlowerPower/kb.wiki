@@ -27,6 +27,7 @@
 * [Multi processing](multiProcExample)
 * [Pandas](aPandaStepAhead)
 * [Pdf print with QPrinter](qprinter)
+* [pytest](pytest)
 * [SCout (aka pypiscout)](https://github.com/holzkohlengrill/SCout)
 * [Selenium](selenium)
 * [SQLite3](sqlite3_example)
