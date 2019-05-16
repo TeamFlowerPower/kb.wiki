@@ -17,6 +17,7 @@ Installation has to be done on a per user level.
 ```bash
 $sudo do-release-upgrade
 ```
+The default is a LTS release cycle. If you do not want to wait for the releases appear in LTS you can change to the normal release cycle by modifying: `/etc/update-manager/release-upgrades`.
 
 ## Network shares in WSL
 Mounted network shares are not automatically accessible in WSL.
