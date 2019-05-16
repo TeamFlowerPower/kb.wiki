@@ -31,3 +31,5 @@ LABEL=cloudimg-rootfs     /                  ext4     defaults    0       0
 ```
 
 **DrvFs** is a file system plugin for WSL to interoperate between the WSL and the Windows file system.
+
+Finally reload fstab: `sudo mount -av`.
