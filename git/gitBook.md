@@ -26,7 +26,7 @@
 1. [Resolve merge conficts](#resolve-merge-conflicts)
 1. [SSH](#ssh)
     1. [SSH on Windows](#ssh-on-windows)
-1. [GitHub related)(#github-related)
+1. [GitHub related](#github-related)
 
 -------------------
 
