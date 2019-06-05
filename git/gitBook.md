@@ -305,7 +305,7 @@ You can use keywords (variants) to close issues with the following keywords:
 
 ```
 close{, s,d}
-fix{, s,d}
+fix{, s,d}         // Leaves the issue open (only references the issue with the commit)
 resolve{, s,d}
 ```
 For example `"Closes #35"` closes issue number 35.
