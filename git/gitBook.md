@@ -26,6 +26,7 @@
 1. [Resolve merge conficts](#resolve-merge-conflicts)
 1. [SSH](#ssh)
     1. [SSH on Windows](#ssh-on-windows)
+1. [GitHub related)(#github-related)
 
 -------------------
 
@@ -298,3 +299,15 @@ Cloning using ssh and private keys is also possible, you only need to add your p
 * Use git bash (no cygwin, Msys2, ... since the paths might be different)
 * `ssh-keygen -t rsa -C "your_email@example.com"`
 * Add key on github/bitbucket/... (show key with `cat cat ~/.ssh/id_rsa.pub`)
+
+## GitHub related
+You can use keywords (variants) to close issues with the following keywords:
+
+```
+close{, s,d}
+fix{, s,d}
+resolve{, s,d}
+```
+For example `"Closes #35"` closes issue number 35.
+
+For further information refer to the [official website](https://help.github.com/en/articles/closing-issues-using-keywords)
