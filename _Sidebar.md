@@ -18,7 +18,6 @@
     * [Call graphs & UML class diagrams](callGraphsUMLdiagrams)
     * [Links + Libs](python_links_and_nice_libs)
 * [Argument parsing](argumentParsing)
-* [String .format()](py_str_format)
 * [Coloured console output](colour)
 * [Dict 2 class](dict2class)
 * [File timestamp template](open-write-file-with-timestamp)
@@ -32,6 +31,7 @@
 * [SCout (aka pypiscout)](https://github.com/holzkohlengrill/SCout)
 * [Selenium](selenium)
 * [SQLite3](sqlite3_example)
+* [String .format()](py_str_format)
 * [Tree print from lists](treePlot)
 * [Unit tests](unittests)
 
