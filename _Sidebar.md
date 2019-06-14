@@ -18,6 +18,7 @@
     * [Call graphs & UML class diagrams](callGraphsUMLdiagrams)
     * [Links + Libs](python_links_and_nice_libs)
 * [Argument parsing](argumentParsing)
+* [.format()](py_str_format)
 * [Coloured console output](colour)
 * [Dict 2 class](dict2class)
 * [File timestamp template](open-write-file-with-timestamp)
