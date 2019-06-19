@@ -174,7 +174,7 @@ git reset 'HEAD@{1}'
 See [here](https://stackoverflow.com/a/15321456/4773274)
 
 ## Push and Rebase (use this if merging is not allowed on you repository)
-1. `git fetch` (geht auch nach `commit`)
+1. `git fetch` (works after `commit` too)
 2. `git commit -m "blahMessage" .`
 3. `git rebase origin/master` (put my changes ontop of current status/changes (on server))
 4. `git push`
