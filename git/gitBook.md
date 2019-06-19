@@ -173,12 +173,25 @@ git reset 'HEAD@{1}'
 ## Mark files back as unstaged (undos last commit message!)
 See [here](https://stackoverflow.com/a/15321456/4773274)
 
-## Push and Rebase (use this if merging is not allowed on you repository)
-1. `git fetch` (works after `commit` too)
-2. `git commit -m "blahMessage" .`
-3. `git rebase origin/master` (put my changes ontop of current status/changes (on server))
+## Rebase
+### Feature branch on master
+
+We assume that we are currently on the feature branch and want to rebase on top of `master`.
+
+1. `git fetch` # get current state
+2. If there is something to commit: `git commit -m "blahMessage" .`
+3. `git rebase origin/master` # Put my changes ontop of current status/changes (on server)
 4. `git push`
 
+A visualisation can be found [here](https://blog.algolia.com/wp-content/uploads/2017/12/image1.png).
+
+See also: https://blog.algolia.com/master-git-rebase/
+
+### `--onto`
+
+```
+git rebase --onto <newbase> <oldbase>
+```
 
 # Branches
 
