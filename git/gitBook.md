@@ -235,8 +235,16 @@ Works also for individual files (**`checkout` is only applied to the current pat
 ```bash
 git merge <branchName>
 ```
-
 Combines the specified branch’s history into the current branch
+
+### Merge master into feature branch (update feature with master's state)
+This is useful when you want to test or integrate your changes with the current state of the master branch.
+
+```
+git merge feature master
+#         <into>  <from>
+```
+
 
 ## Delete branch
 ```bash
