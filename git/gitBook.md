@@ -14,7 +14,7 @@
     1. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
     1. [Undo a reset](#undo-a-reset)
     1. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
-    1. [Push and Rebase (use this if merging is not allowed on you repository)](#push-and-rebase-use-this-if-merging-is-not-allowed-on-you-repository)
+    1. [Rebase](#push-and-rebase-use-this-if-merging-is-not-allowed-on-you-repository)
 1. [Branches](#branches)
     1. [Clone one single branch](#clone-one-single-branch)
     1. [*Enter/change/switch* to *branch* or to a specific *commit*](#enterchangeswitch-to-branch-or-to-a-specific-commit)
