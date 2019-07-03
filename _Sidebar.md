@@ -11,6 +11,7 @@
 * Snippets
     * [stg7 python snippets](Unsorted-List-of-Python-Snippets)
 * General
+    * [Std lib](stdlib)
     * [Update all pip packages](pip3-update-all)
     * [Pretty print JSON](prettyPrintJson)
     * [Local virt env](local_virtual_environment)
