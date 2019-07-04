@@ -24,4 +24,7 @@ Install [`csv2md`](https://github.com/mplewis/csvtomd): `pip3 install csv2md`.
 3. Run `csv2md -d ';' filename` (`-d`: use `;` as delimiter)
 
 # cli disk usage
+```
 ncdu -x .
+```
+(-x handles only local filesystem)
