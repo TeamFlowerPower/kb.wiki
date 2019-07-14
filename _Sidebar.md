@@ -43,6 +43,7 @@
 
 
 # Linux/bash
+* [System & Kernel](System-Kernel)
 * Guides & scripts
     * [Backup](Backup-with-Borg)
     * [Bash Guide](BashGuide)
