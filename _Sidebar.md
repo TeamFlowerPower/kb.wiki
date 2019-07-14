@@ -66,6 +66,7 @@
     * **TODO (incomplete)**
     * [Misc](misc)
     * [Search in notes](noteSearch)
+    * [imagemagick](imagemagick)
 
 
 # Misc
