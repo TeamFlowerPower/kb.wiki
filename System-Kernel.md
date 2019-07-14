@@ -16,6 +16,11 @@ If you use the second approach make sure that the filename starts with two digit
 * `=0`: The Kernel will never reclaim memory
 * `=100`: Reclaim at a "fair" rate (= default)
 
+Add a line in the config file:
+
+```bash
+vm.vfs_cache_pressure=40
+```
 
 ## Additional ressources
 * [sysctl.d](http://man7.org/linux/man-pages/man5/sysctl.d.5.html)
