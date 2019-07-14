@@ -1,0 +1,22 @@
+# Kernel Parameter Tuning
+## `vfs_cache_pressure`
+Influences the tendency the system reclaims memory for caching of VFS caches, versus pagecache and swap.
+
+### Temporary changes (until reboot):
+
+```bash
+/proc/sys/vm/vfs_cache_pressure
+```
+
+### Do a permanent change (applied during reboot):
+Either add a line to `/etc/sysctl.conf` or (better) create a new file in `/etc/sysctl.d/*.conf`.
+
+If you use the second approach make sure that the filename starts with two digits and a hyphen (like `10-blah.conf`). This is due the defined sequence for start-up.
+
+* `=0`: The Kernel will never reclaim memory
+* `=100`: Reclaim at a "fair" rate (= default)
+
+
+## Additional ressources
+* [sysctl.d](http://man7.org/linux/man-pages/man5/sysctl.d.5.html)
+* [sysctl vm parameters](https://www.kernel.org/doc/Documentation/sysctl/vm.txt)
