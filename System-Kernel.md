@@ -22,6 +22,8 @@ Add a line in the config file:
 vm.vfs_cache_pressure=40
 ```
 
+Get detail information with [`sudo slabtop`](http://man7.org/linux/man-pages/man1/slabtop.1.html) (`dentry` and `*inode_cache` are what we are looking for).
+
 ## Additional ressources
 * [sysctl.d](http://man7.org/linux/man-pages/man5/sysctl.d.5.html)
 * [sysctl vm parameters](https://www.kernel.org/doc/Documentation/sysctl/vm.txt)
