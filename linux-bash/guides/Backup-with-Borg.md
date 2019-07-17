@@ -22,6 +22,8 @@ borg init --encryption=<mode> user@hostname:/path/to/repo
 ```
 Initialises a backup repository with a repository key - it will be asked for a key - and a path.
 
+### Encryption modes
+
 | Hash func | Auth-only args         | Encryption & auth mode (passphrase only) | Encryption & auth mode (passphrase + keyfile) |
 | --------- | ---------------------- | ---------------------------------------- | --------------------------------------------- |
 | SHA-256   | `authenticated`        | `repokey`                                | `keyfile`                                     |
