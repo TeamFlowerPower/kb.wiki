@@ -32,8 +32,9 @@ Initialises a backup repository with a repository key - it will be asked for a k
 * To automate backups with passphrase set the `BORG_PASSPHRASE` env variable
 * Keyfiles will be stored in `.config/borg/keys`
 * Speed
-    * Generally `BLAKE2b` is faster than `SHA256` (Intel/AMD 64-bit CPUs)
+    * Generally `BLAKE2b` is faster than `SHA-256` (Intel/AMD 64-bit CPUs)
     * `authenticated-blake2` is faster than `none` & `authenticated`
+    * `--encryption` can be `none` (no passphrase, no keyfile) -> however `SHA-256` is used as chunk ID hash -> **not** the fastest option
 
 ### second step:
 
