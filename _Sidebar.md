@@ -40,7 +40,7 @@
 
 # Video
 * [FFmpeg AV1](FFmpeg-AV1)
-* [Motion Interpolation](Motion Interpolation)
+* [Motion Interpolation](MotionInterpolation)
 * [VMAF](VMAF)
 
 # Linux/bash
