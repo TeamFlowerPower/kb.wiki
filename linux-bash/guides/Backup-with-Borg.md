@@ -1,16 +1,41 @@
-Borg is a software for backup creation under linux, see https://borgbackup.readthedocs.io.
-It uses deduplication and a similar "way" like git.
-This is just a minimal guide, i created seperate bash scripts for each process as automatisation.
-Installation see https://borgbackup.readthedocs.io/en/stable/installation.html .
+# Borg
+Borg is a software for backup creation under linux, see [https://borgbackup.readthedocs.io](https://borgbackup.readthedocs.io). It uses deduplication and a similar "way" like git.
 
-first step:
+Separate bash scripts for each process as automatisation would make sense.
+
+## Installation
 ```bash
-borg init --encryption=repokey /path/to/repo
+sudo pacman -S borg
 ```
 
-initialize a backup repository with a repository key, -- key will be asked -- and a path.
+See also: [https://borgbackup.readthedocs.io/en/stable/installation.html](https://borgbackup.readthedocs.io/en/stable/installation.html).
 
-second step:
+
+## Usage
+### Init a new backup repository with encryption enabled
+```bash
+borg init --encryption=<mode> /path/to/repo
+
+# For remote repositories (via ssh)
+borg init --encryption=<mode> user@hostname:/path/to/repo
+# See: https://borgbackup.readthedocs.io/en/stable/quickstart.html#remote-repositories
+```
+
+Initialise a backup repository with a repository key, -- key will be asked -- and a path.
+
+| Hash func | Auth-only args         | Encryption & auth mode (passphrase only) | Encryption & auth mode (passphrase + keyfile) |
+| --------- | ---------------------- | ---------------------------------------- | --------------------------------------------- |
+| SHA-256   | `authenticated`        | `repokey`                                | `keyfile`                                     |
+| BLAKE2b   | `authenticated-blake2` | `repokey-blake2`                         | `keyfile-blake2`                              |
+|           |                        |                                          |                                               |
+
+* To automate backups with passphrase set the `BORG_PASSPHRASE` env variable
+* Keyfiles will be stored in `.config/borg/keys`
+* Speed
+    * Generally `BLAKE2b` is faster than `SHA256` (Intel/AMD 64-bit CPUs)
+    * `authenticated-blake2` is faster than `none` & `authenticated`
+
+### second step:
 
 ```bash
 borg create /path/to/repo::'{hostname}-{now}' \
