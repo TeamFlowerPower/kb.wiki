@@ -27,7 +27,6 @@ Initialise a backup repository with a repository key, -- key will be asked -- an
 | --------- | ---------------------- | ---------------------------------------- | --------------------------------------------- |
 | SHA-256   | `authenticated`        | `repokey`                                | `keyfile`                                     |
 | BLAKE2b   | `authenticated-blake2` | `repokey-blake2`                         | `keyfile-blake2`                              |
-|           |                        |                                          |                                               |
 
 * To automate backups with passphrase set the `BORG_PASSPHRASE` env variable
 * Keyfiles will be stored in `.config/borg/keys`
