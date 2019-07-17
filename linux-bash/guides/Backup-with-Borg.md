@@ -20,8 +20,7 @@ borg init --encryption=<mode> /path/to/repo
 borg init --encryption=<mode> user@hostname:/path/to/repo
 # See: https://borgbackup.readthedocs.io/en/stable/quickstart.html#remote-repositories
 ```
-
-Initialise a backup repository with a repository key, -- key will be asked -- and a path.
+Initialises a backup repository with a repository key - it will be asked for a key - and a path.
 
 | Hash func | Auth-only args         | Encryption & auth mode (passphrase only) | Encryption & auth mode (passphrase + keyfile) |
 | --------- | ---------------------- | ---------------------------------------- | --------------------------------------------- |
