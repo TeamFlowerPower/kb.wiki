@@ -40,7 +40,7 @@
 
 # Video
 * [FFmpeg AV1](FFmpeg-AV1)
-* [Motion Interpolation-- butterflow](Motion Interpolation butterflow)
+* [Motion Interpolation](Motion Interpolation)
 * [VMAF](VMAF)
 
 # Linux/bash
