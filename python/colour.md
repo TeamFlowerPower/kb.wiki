@@ -1,5 +1,5 @@
 # Coloured std::out in python3
-These examples are heavily based on [SCout](https://github.com/holzkohlengrill/SCout) python library ([MIT licenced; Copyright (c) 2017, 2018 Marcel Schmalzl](https://github.com/holzkohlengrill/SCout/blob/master/LICENSE)).
+These examples are heavily based on [SCout](https://github.com/holzkohlengrill/SCout) python library ([MIT licenced; Copyright (c) 2017-2019 Marcel Schmalzl](https://github.com/holzkohlengrill/SCout/blob/master/LICENSE)).
 
 
 ## Check for colour support
@@ -35,18 +35,21 @@ def _canUseColour():
 
 Some colour definitions
 ```python3
-
 class Colours:
     """
     Colour definitions
     """
     WHITE = '\033[37m'          # Indeed very light grey
+    LIGHT_CYAN = '\033[36m'
     BLUE = '\033[94m'
     GREEN = '\033[92m'
     WARNING = '\033[93m'        # Yellow
+    WWARNING = '\033[33m'       # Dark Grey
     ERROR = '\033[91m'          # Light red
     HEADER = '\033[1m'          # Bold white
     UNDERLINE = '\033[4m'
+
+    NO_COLOUR = '\033[0m'       # Reset text colour
 ```
 
 
