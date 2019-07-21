@@ -58,9 +58,11 @@ some text
 
 # Video
 * [FFmpeg AV1](FFmpeg-AV1)
-
+* [Motion Interpolation](Motion-Interpolation)
+* [VMAF](VMAF)
 
 # Linux/bash
+* [System & Kernel](System-Kernel)
 * Guides & scripts
     * [Backup](Backup-with-Borg)
     * [Bash Guide](BashGuide)
@@ -83,6 +85,7 @@ some text
     * **TODO (incomplete)**
     * [Misc](misc)
     * [Search in notes](noteSearch)
+    * [imagemagick](imagemagick)
 
 
 # Misc
