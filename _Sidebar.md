@@ -7,21 +7,8 @@
 * [Local git repo](localRepo)
 
 
-
 <details>
-<summary>
-
-# test
-
-</summary>
-
-some text
-
-</details>
-
-
-<details>
-<summary style="font-size:20px;">Python</summary>
+<summary>**Python**</summary>
 
 * Snippets
     * [stg7 python snippets](Unsorted-List-of-Python-Snippets)
