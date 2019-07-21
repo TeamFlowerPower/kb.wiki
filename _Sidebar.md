@@ -7,7 +7,22 @@
 * [Local git repo](localRepo)
 
 
-# Python
+
+<details>
+<summary>
+
+# test
+
+</summary>
+
+some text
+
+</details>
+
+
+<details>
+<summary style="font-size:20px;">Python</summary>
+
 * Snippets
     * [stg7 python snippets](Unsorted-List-of-Python-Snippets)
 * General
@@ -35,6 +50,9 @@
 * [String .format()](py_str_format)
 * [Tree print from lists](treePlot)
 * [Unit tests](unittests)
+
+</details>
+
 
 # [C/C++](embedded-c)
 
