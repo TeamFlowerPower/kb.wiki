@@ -13,3 +13,28 @@ You can change this by **local group policy**:
 1. Open `Edit Group Policy`
 2. In the tree view go to: `User Configuration` > `Administrative Templates` > `Desktop`
 3. **Enable** `Turn off Aero Shake window minimizing mouse gesture`
+
+
+# Environment Variables
+## Update within a PS (PowerShell) and Chocolatey without closing it
+If you have [Chocolatey](https://chocolatey.org/) installed just type `RefreshEnv` (**NOT** `choco  RefreshEnv`).
+
+## Get variable
+```
+PS > $env:Path
+```
+
+## Set variable
+```
+PS > $env:Path = "<string containing the PATH variables>"
+
+# Append to env variable
+PS > $env:TEAMS = $env:TEAMS + "<new path>"
+```
+
+## Delete variable
+Assigning an empty string deletes it.
+
+```
+$env:Path = ''
+```
