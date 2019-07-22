@@ -36,5 +36,5 @@ PS > $env:TEAMS = $env:TEAMS + "<new path>"
 Assigning an empty string deletes it.
 
 ```
-$env:Path = ''
+PS > $env:Path = ''
 ```
