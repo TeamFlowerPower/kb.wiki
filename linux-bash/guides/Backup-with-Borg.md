@@ -36,6 +36,15 @@ Initialises a backup repository with a repository key - it will be asked for a k
     * `authenticated-blake2` is faster than `none` & `authenticated`
     * `--encryption` can be `none` (no passphrase, no keyfile) -> however `SHA-256` is used as chunk ID hash -> **not** the fastest option
 
+
+
+
+
+
+
+
+
+
 ### second step:
 
 ```bash

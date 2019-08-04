@@ -14,6 +14,11 @@
    1. [Using `fstab`](#using-fstab)
       1. [Device](#device)
       2. [Options](#options)
+         1. [A word about `user_id`, `group_id` and `blksize`:](#a-word-about-userid-groupid-and-blksize)
+            1. [`user_id` & `group_id`](#userid--groupid)
+            2. [`blkszie`](#blkszie)
+         2. [To keep an overview let's see the `lsblk` output:](#to-keep-an-overview-lets-see-the-lsblk-output)
+         3. [The `/dev/sdc1` `fstab` entry looks like this:](#the-devsdc1-fstab-entry-looks-like-this)
       3. [Dump](#dump)
       4. [Fsck - File System Check](#fsck---file-system-check)
       5. [Misc](#misc)
@@ -170,6 +175,7 @@ cat /etc/fstab
 # ...
 ```
 
+
 ### Device
 You have several options to add a device to `fstab`:
 
@@ -208,6 +214,57 @@ You have several options to add a device to `fstab`:
 | ` x-systemd.idle-timeout=ss`     | If idle for `ss` seconds unmount (by `systemd`) partition              |
 
 For `ext4`-specific options refer to the [Ext4 Filesystem documentation](https://www.kernel.org/doc/Documentation/filesystems/ext4.txt).
+
+To check all currently applied mounting options see the output of `mount | column -t`:
+
+```bash
+$ mount -l | column -t
+proc         on  /proc                            type  proc         (rw,nosuid,nodev,noexec,relatime)                                                     
+sys          on  /sys                             type  sysfs        (rw,nosuid,nodev,noexec,relatime)                                                     
+dev          on  /dev                             type  devtmpfs     (rw,nosuid,relatime,size=1011620k,nr_inodes=252905,mode=755)                          
+run          on  /run                             type  tmpfs        (rw,nosuid,nodev,relatime,mode=755)                                                   
+/dev/sda2    on  /                                type  ext4         (rw,relatime)                                                                         [AntergosRoot]
+# ...
+tmpfs        on  /tmp                             type  tmpfs        (rw,nosuid,nodev)                                                                     
+/dev/sda1    on  /boot                            type  ext4         (rw,relatime,data=ordered)                                                            [AntergosBoot]
+tmpfs        on  /run/user/1000                   type  tmpfs        (rw,nosuid,nodev,relatime,size=204064k,mode=700,uid=1000,gid=1001)  
+/dev/sdc1    on  /mnt/test_2                      type  fuseblk      (rw,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other,blksize=4096,x-gvfs-show)  [testdisk_2]
+/dev/sdb1    on  /mnt/Data                        type  fuseblk      (rw,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other,blksize=4096)              [Data]
+```
+
+#### A word about `user_id`, `group_id` and `blksize`:
+##### `user_id` & `group_id`
+> Specifies the numeric uid/gid of the mount owner.
+> This option **should not be specified by the filesystem owner**. It is set by libfuse (or, if libfuse is not used, must be set by the filesystem itself).
+> 
+> From http://man7.org/linux/man-pages/man8/mount.fuse.8.html (formatting added)
+
+##### `blkszie`
+
+> Set the block size for the filesystem. This option is **only valid for 'fuseblk' type mounts**. The default is 512. In most cases, this option **should not be specified by the filesystem owner** but set internally by the filesystem.
+> 
+> From http://man7.org/linux/man-pages/man8/mount.fuse.8.html (formatting added)
+
+#### To keep an overview let's see the `lsblk` output:
+
+```bash
+$ lsblk 
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+sda      8:0    0   80G  0 disk 
+|-sda1   8:1    0  511M  0 part /boot
+|-sda3   8:3    0    1K  0 part 
+|-sda2   8:2    0 75.6G  0 part /
+`-sda5   8:5    0  3.9G  0 part [SWAP]
+sdc      8:32   0    8G  0 disk 
+`-sdc1   8:33   0    8G  0 part /mnt/test_2
+# ...
+```
+
+#### The `/dev/sdc1` `fstab` entry looks like this:
+
+```ini
+UUID=1CD0AF0C0975E9BA /mnt/test_2 ntfs defaults,auto,nofail,x-gvfs-show 0 2
+```
 
 
 ### Dump
