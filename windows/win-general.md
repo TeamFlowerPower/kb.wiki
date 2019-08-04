@@ -1,6 +1,7 @@
 This page addresses mainly Windows 10
 
 # Locations & Paths
+* UUIDs for mounted drives: execute the `mountvol` command (after the help all drives will be shown)
 * Start menu entires
     * ALL Users: `C:\ProgramData\Microsoft\Windows\Start Menu`
     * Current User: `%appdata%\Microsoft\Windows\Start Menu`
