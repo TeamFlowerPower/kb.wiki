@@ -72,6 +72,7 @@ Description=ZPA news emailer timer
 
 [Timer]
 OnCalendar=*-*-* 19:54:00
+# Unit is optional if .service has a different name than .timer
 Unit=zpa-news.service
 
 [Install]
