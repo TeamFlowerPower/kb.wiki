@@ -1,7 +1,27 @@
-# Borg
-Borg is a software for backup creation under linux, see [https://borgbackup.readthedocs.io](https://borgbackup.readthedocs.io). It uses deduplication and a similar "way" like git.
+## Contents
+1. [Contents](#contents)
+2. [Installation](#installation)
+3. [Usage](#usage)
+   1. [Init a new backup repository with encryption enabled](#init-a-new-backup-repository-with-encryption-enabled)
+   2. [Encryption modes](#encryption-modes)
+   3. [Create an actual backup](#create-an-actual-backup)
+   4. [List created backups](#list-created-backups)
+   5. [Extract a specific backup](#extract-a-specific-backup)
+   6. [Mount a specific backup](#mount-a-specific-backup)
+      1. [Intall additional dependencies](#intall-additional-dependencies)
+      2. [Mount](#mount)
+      3. [Unmount with](#unmount-with)
+4. [Automation](#automation)
+   1. [Backup](#backup)
+   2. [Systemd Unit File](#systemd-unit-file)
+   3. [Systemd Timer](#systemd-timer)
+
+------------------------
+
+Borg is a software for backup creation under linux, see [https://borgbackup.readthedocs.io](https://borgbackup.readthedocs.io). It uses deduplication in a similar way like git.
 
 Separate bash scripts for each process as automatisation would make sense.
+
 
 ## Installation
 ```bash
@@ -14,13 +34,15 @@ See also: [https://borgbackup.readthedocs.io/en/stable/installation.html](https:
 ## Usage
 ### Init a new backup repository with encryption enabled
 ```bash
-borg init --encryption=<mode> /path/to/repo
+borg init --encryption=<mode> /path/to/backup/repo
+
 
 # For remote repositories (via ssh)
-borg init --encryption=<mode> user@hostname:/path/to/repo
-# See: https://borgbackup.readthedocs.io/en/stable/quickstart.html#remote-repositories
+borg init --encryption=<mode> user@hostname:/path/to/repo           # See: https://borgbackup.readthedocs.io/en/stable/quickstart.html#remote-repositories
 ```
+
 Initialises a backup repository with a repository key - it will be asked for a key - and a path.
+
 
 ### Encryption modes
 
@@ -36,16 +58,11 @@ Initialises a backup repository with a repository key - it will be asked for a k
     * `authenticated-blake2` is faster than `none` & `authenticated`
     * `--encryption` can be `none` (no passphrase, no keyfile) -> however `SHA-256` is used as chunk ID hash -> **not** the fastest option
 
+If you use keyfiles export them via: `borg key export /path/to/borg/repo /export/location/borg-repo.keyfile` (you must state a file not a folder).
 
 
-
-
-
-
-
-
-
-### second step:
+### Create an actual backup
+We create a backup of `/home/$user` but exclude some directories:
 
 ```bash
 borg create /path/to/repo::'{hostname}-{now}' \
@@ -58,17 +75,201 @@ borg create /path/to/repo::'{hostname}-{now}' \
     --one-file-system
 ```
 
-to create a backup of the current user's home folder, change username and /path/to/repo to your needs.
+To get a feeling about compression/decompression speed and ratio see here: [https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO](https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO).
 
-Later its possible to list all created backups inside the repository via:
+### List created backups
+List all created backups inside the repository via:
+
 ```bash
-borg list /path/to/rep
+borg list /path/to/borg/repo
 ```
 
-For extraction you can use the following command:
+### Extract a specific backup
+In order to extract a specific backup (point in time) **to the current folder** you can use the following command:
+
 ```bash
-borg extract /path/to/rep::backupNAME --progress
+borg extract /path/to/borg/repo::backupNAME --progress
 ```
-where backupNAME is the name of the backup that should be extracted.
+
+Notes:
+
+* The whole path will be created. E.g. when your backuped folder is `/mnt/test_1/` it will also create the folders `mnt` and `test_1`.
+* In case you are wondering that you do not need any keyfiles have a look in `~/.config/borg/keys/`. During `borg init` the keyfiles were created at this location.
 
 
+### Mount a specific backup
+#### Intall additional dependencies
+Borg allows you to directly mount a specific backup to be mounted. In order to work you have to install another dependency: `pip3 install llfuse`.
+
+#### Mount
+After the installation we are ready to go:
+
+```bash
+borg mount /path/to/borg/backup/repo::2019-08-05-00:16:15-marcel /mnt/temp/
+#                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+#                                                ||              ^^^^^^^^^
+#                               Snapshot name (from `borg list`)     ||
+#                                                                   Will be mounted here
+```
+
+If you get a `/mnt/temp/: Mountpoint must be a writable directory` error you probably don't have the correct permissions (-> `chmod` will help).
+
+
+#### Unmount with
+```bash
+borg umount /mnt/temp/
+```
+
+
+## Automation
+For automation this handy scripts might be useful:
+
+### Backup
+Copy this file to your prefered location like. For example:
+
+```bash
+cp borg-automation.sh /opt/borg-automation.sh
+sudo chmod 770 /opt/borg-automation.sh
+```
+
+```bash
+#!/bin/bash
+##################################
+# Borg backup automation script
+##################################
+# Note, this script does not:
+# * mount any disk/partitions
+
+
+##################################
+# User Configuration
+PATH_TO_BACKUP="/mnt/test_1"            # This path will be backed-up
+BORG_REPO="/mnt/test_2"                 # Path to Borg repository
+BACKUP_REPO_DISK_UUID="1CD0AF0C0975E9BA"                     # UUID of disk containing the Borg repository
+BORG_PASSPHRASE="test"
+NO_EXCLUDES="\"\""                      # IN CASE YOU DO NOT WANT TO EXCLUDE ANYTHING YOU NEED TO PROVIDE AN EMPTY STRING: \"\" (-> don't forget to escape the double quotes)
+BORG_EXCLUDES="\
+${NO_EXCLUDES}
+"                                       # State your Borg exclude directories/files/... here
+
+#BORG_COMPRESSION="lz4"                 # Compression method used for backup
+BORG_COMPRESSION="lzma"
+# See also: https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO
+
+
+##################################
+# Predefined Configuration
+export BORG_RELOCATED_REPO_ACCESS_IS_OK=no
+export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no
+export BORG_PASSPHRASE="${BORG_PASSPHRASE}"
+#export BORG_REPOSITORY="${BORG_REPO}"
+TIMESTAMP="$(date +"%Y-%m-%d-%H:%M:%S")-$(hostname)"
+BORG_CREATE_ARGS="\
+--stats \
+--progress \
+--one-file-system \
+--compression ${BORG_COMPRESSION} `     # stay in the same file system and do not store mount points of other file systems`\
+--exclude ${BORG_EXCLUDES} \
+${BORG_REPO}::${TIMESTAMP} \
+${PATH_TO_BACKUP} \
+"
+
+
+####################################################################
+SEPARATOR="-------------------------------"
+SEPARATOR_LONG="---------------------------------------------------------------------------------------------"
+
+HEADING="#################################
+# BORG BACKUP AUTOMATION SCRIPT #
+#################################"
+
+echo "${HEADING}"
+
+# Check if correct drive is mounted and avoid bloating drives by accident
+foundUUID="$(lsblk -o uuid --noheading | grep ${BACKUP_REPO_DISK_UUID})"
+lsblkOutLong="$(lsblk -o name,mountpoint,label,fsused,fssize,size,fstype,uuid)"
+foundUUID_LONG="$(grep ${BACKUP_REPO_DISK_UUID} <<< ${lsblkOutLong})"
+
+echo ""
+if [[ -z "${foundUUID}" ]]; then
+    echo "No backup disk found; exiting ..."
+    printf "Mounted disks were:\n\n${lsblkOutLong}\n"
+    exit 0
+else
+    echo "${SEPARATOR_LONG}"
+    printf "Found backup disk:\n\n"
+    head -n 1 <<< ${lsblkOutLong}
+    echo "${foundUUID_LONG}"
+    echo "${SEPARATOR_LONG}"
+fi
+echo ""
+
+# Print version for logging
+echo "Borg version: $(borg --version)"
+
+echo "Starting backup for \`${TIMESTAMP}\`. This may take some moments ..."
+printf "\tExecution string: \`borg create ${BORG_CREATE_ARGS}\`\n\n"
+borg create ${BORG_CREATE_ARGS}
+echo "Done with backup \`${TIMESTAMP}\`."
+
+# Reset password env var
+export BORG_PASSPHRASE=""
+
+# Just be sure that something was still cached but not written to disk
+sync
+```
+
+### Systemd Unit File
+```ini
+#/etc/systemd/system/borg-backup.service
+
+[Unit]
+Description=Borg Backup
+ 
+[Service]
+# To avoid permission errors with the backup use the current user/group
+User=marcel
+Group=marcel
+
+Type=simple
+
+# We do not want to interrupt other important tasks so we set the scheduling parameters accordingly
+Nice=19
+IOSchedulingClass=2
+IOSchedulingPriority=7
+
+# In case something went wrong during the last backup try to unlock the repository
+ExecStartPre=borg break-lock /mnt/test_2
+ExecStart=/opt/borg-automation.sh
+```
+
+### Systemd Timer
+It suffice that `.timer` and `.service` components have the same name.
+
+```ini
+#/etc/systemd/system/borg-backup.timer
+
+[Unit]
+Description=Borg Backup Timer
+
+[Timer]
+WakeSystem=false
+# Start every day at 04h
+OnCalendar=*-*-* 04:00:00
+
+[Install]
+WantedBy=timers.target
+```
+
+
+Then refresh and enable:
+
+```bash
+systemctl enable borg-backup.timer
+systemctl start borg-backup.timer
+systemctl daemon-reload
+# Check timer
+systemctl list-timers --all
+# Check service execution (when timer was triggered at `OnCalendar`-time)
+systemctl status borg-backup.service 
+```

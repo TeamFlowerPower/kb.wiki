@@ -14,9 +14,10 @@
    1. [Using `fstab`](#using-fstab)
       1. [Device](#device)
       2. [Options](#options)
-         1. [A word about `user_id`, `group_id` and `blksize`:](#a-word-about-userid-groupid-and-blksize)
-            1. [`user_id` & `group_id`](#userid--groupid)
-            2. [`blkszie`](#blkszie)
+         1. [A quick word about some options](#a-quick-word-about-some-options)
+            1. [`fuseblk`](#fuseblk)
+            2. [`user_id` & `group_id`](#userid--groupid)
+            3. [`blkszie`](#blkszie)
          2. [To keep an overview let's see the `lsblk` output:](#to-keep-an-overview-lets-see-the-lsblk-output)
          3. [The `/dev/sdc1` `fstab` entry looks like this:](#the-devsdc1-fstab-entry-looks-like-this)
       3. [Dump](#dump)
@@ -232,18 +233,24 @@ tmpfs        on  /run/user/1000                   type  tmpfs        (rw,nosuid,
 /dev/sdb1    on  /mnt/Data                        type  fuseblk      (rw,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other,blksize=4096)              [Data]
 ```
 
-#### A word about `user_id`, `group_id` and `blksize`:
+#### A quick word about some options
+##### `fuseblk`
+Shows an NTFS partition reported from `mount` (and others). FUSE means [file system in userspace](https://en.wikipedia.org/wiki/Filesystem_in_Userspace).
+
+
 ##### `user_id` & `group_id`
 > Specifies the numeric uid/gid of the mount owner.
 > This option **should not be specified by the filesystem owner**. It is set by libfuse (or, if libfuse is not used, must be set by the filesystem itself).
 > 
 > From http://man7.org/linux/man-pages/man8/mount.fuse.8.html (formatting added)
 
+
 ##### `blkszie`
 
 > Set the block size for the filesystem. This option is **only valid for 'fuseblk' type mounts**. The default is 512. In most cases, this option **should not be specified by the filesystem owner** but set internally by the filesystem.
 > 
 > From http://man7.org/linux/man-pages/man8/mount.fuse.8.html (formatting added)
+
 
 #### To keep an overview let's see the `lsblk` output:
 
@@ -259,6 +266,7 @@ sdc      8:32   0    8G  0 disk
 `-sdc1   8:33   0    8G  0 part /mnt/test_2
 # ...
 ```
+
 
 #### The `/dev/sdc1` `fstab` entry looks like this:
 
