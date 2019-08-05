@@ -61,8 +61,10 @@ WantedBy=multi-user.target
 # Systemd timers (cron alternative)
 Management through `.timer`-files (aka *Timer-Unit-Files*). Its structure is similar to `.ini` files. First you need a service to time it.
 
-* List all active timers: `systemctl list-timers`
-* `/etc/systemd/system` : `.timer` files added/edited by user (need root privileges)
+## List all timers
+```bash
+systemctl list-timers --all
+```
 
 ## `.timer` example
 
@@ -79,10 +81,11 @@ Unit=zpa-news.service
 WantedBy=multi-user.target
 ```
 
-## Enable & Start service+timer
+## Enable & Start service + timer
 
     systemctl enable serviceName.service timerName.timer
     systemctl start serviceName.service timerName.timer
+
 
 ## Additional information
 * https://wiki.ubuntuusers.de/systemd/Timer_Units/
