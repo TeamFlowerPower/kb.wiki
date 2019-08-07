@@ -103,7 +103,7 @@
 </details>
 
 
-* [Misc](misc)
+* [Misc](misc-linux)
 
 </details>
 
