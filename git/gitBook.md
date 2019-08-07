@@ -134,6 +134,8 @@ git diff
 | `git whatchanged -p` or `git log -p` | Show textual diffs of **last** commit |
 | `git whatchanged` | shows **changed files** + commit messages |
 
+To see commits of one specific author you can use both options with the `--author="<commiters-name>"` argument. You don't have to state the complete name.
+
 ## Damn! I forgot something in my commit message
 For unpushed commits you can **edit** your **commit message** as follows:
 
