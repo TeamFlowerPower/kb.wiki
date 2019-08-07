@@ -46,8 +46,9 @@ $ sudo pacman -S qrencode
 `qrencode` always generates RAW data qr codes. In order to get certain types (phone numbers, vcards, ...) just add a prefix like:
 
 ```bash
-$ qrencode -o qrcode.png 'tel:'
+$ qrencode -s 7 -o qrcode.png 'tel:'
 ```
+Oftentimes the generated QR-codes are to small. Therefore we use the size option (`-s 7`) with seven dots per pixel which leads to satisfying results.
 
 ## Readout (decoding)
 `james-qr.png`:
