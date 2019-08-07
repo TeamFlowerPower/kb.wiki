@@ -23,7 +23,9 @@ Install [`csv2md`](https://github.com/mplewis/csvtomd): `pip3 install csv2md`.
 2. Save it as `.csv`
 3. Run `csv2md -d ';' filename` (`-d`: use `;` as delimiter)
 
-# cli disk usage
+# Explore disk usage
+ncdu is a command line tool to explore the current disk usage:
+
 ```
 ncdu -x .
 ```
