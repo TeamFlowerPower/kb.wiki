@@ -1,3 +1,5 @@
+> I personally do **NOT** recommend using pytest. I never enjoyed using it.
+
 # Pytest
 
 * Installation: `pip3 install pytest`
