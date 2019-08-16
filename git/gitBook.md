@@ -26,6 +26,7 @@
 1. [Resolve merge conficts](#resolve-merge-conflicts)
 1. [SSH](#ssh)
     1. [SSH on Windows](#ssh-on-windows)
+1. [Filter branch](#filter-branch)
 1. [GitHub related](#github-related)
 
 -------------------
@@ -322,6 +323,10 @@ Cloning using ssh and private keys is also possible, you only need to add your p
 * Use git bash (no cygwin, Msys2, ... since the paths might be different)
 * `ssh-keygen -t rsa -C "your_email@example.com"`
 * Add key on github/bitbucket/... (show key with `cat cat ~/.ssh/id_rsa.pub`)
+
+## Filter branch
+### Copy a folder (including its history) from a repository to another
+See [https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-one-repo-to-another/m-p/5574#M1817](https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-one-repo-to-another/m-p/5574#M1817)
 
 ## GitHub related
 You can use keywords (variants) to close issues with the following keywords:
