@@ -328,6 +328,8 @@ Cloning using ssh and private keys is also possible, you only need to add your p
 ### Copy a folder (including its history) from a repository to another
 See [https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-one-repo-to-another/m-p/5574#M1817](https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-one-repo-to-another/m-p/5574#M1817)
 
+For rebasing an old version of a repository underneath a new version of another repository see [here](https://stackoverflow.com/a/2428339/4773274)
+
 ## GitHub related
 You can use keywords (variants) to close issues with the following keywords:
 
