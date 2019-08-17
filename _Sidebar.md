@@ -85,7 +85,7 @@
 * [sed](sed)
 * [ssh Guide](ssh-Guide)
 * [pandoc](pandoc)
-* [systemd](systemd)
+* [systemd / fstab](systemd)
 * [tput console formatting](tput)
 
 </details>
