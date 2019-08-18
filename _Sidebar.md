@@ -69,6 +69,7 @@
 <summary><sup>(un)fold</sub></summary>
 
 * [System & Kernel](System-Kernel)
+* [Useful commands](useful-commands)
 
 <details open>
 <summary>Guides</summary>
