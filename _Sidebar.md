@@ -80,7 +80,7 @@
 * [ddrescue](ddrescue)
 * [ffmpeg Guide](ffmpegGuide)
 * [imagemagick](imagemagick)
-* [PDF compression](compress_pdf)
+* [ghostscript (PDF compression, ...)](ghostscript)
 * [rsync](rsync)
 * [samba](samba)
 * [sed](sed)

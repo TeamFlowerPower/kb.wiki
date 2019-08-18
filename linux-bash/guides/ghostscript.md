@@ -1,4 +1,5 @@
-# Compress PDFs via ghostscript conversion
+# Ghostscript
+## Compress PDFs
 
 This script will create a compressed file "output.pdf" of the original PDF handed as argument:
 
