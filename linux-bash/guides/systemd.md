@@ -81,6 +81,7 @@ Unit=zpa-news.service
 [Install]
 WantedBy=multi-user.target
 ```
+Regarding the `OnCalendar` syntax see [here](https://www.freedesktop.org/software/systemd/man/systemd.time.html#Calendar%20Events).
 
 ## Enable & Start service + timer
 
