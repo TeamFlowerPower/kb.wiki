@@ -88,6 +88,7 @@
 * [pandoc](pandoc)
 * [systemd / fstab](systemd)
 * [tput console formatting](tput)
+* [tmux session manager/multiplexer](tmux)
 
 </details>
 
@@ -102,10 +103,6 @@
 * [Search in notes](noteSearch)
 
 </details>
-
-
-* [Misc](misc-linux)
-
 </details>
 
 
