@@ -84,6 +84,24 @@ List all created backups inside the repository via:
 borg list /path/to/borg/repo
 ```
 
+### Query/get information about Borg repository
+```bash
+$ borg info /path/to/repo/
+Enter passphrase for key /home/<usr>/.config/borg/keys/test_2.2: 
+Repository ID: e6cf32e10e7a81e4839e676670d0a5a7326a33edb425b91ead4d3c4fe01038a8
+Location: /path/to/repo/
+Encrypted: Yes (key file BLAKE2b)
+Key file: /home/<usr>/.config/borg/keys/test_2.2
+Cache: /home/<usr>/.cache/borg/e6cf32e10e7a81e4839e676670d0a5a7326a33edb425b91ead4d3c4fe01038a8
+Security dir: /home/<usr>/.config/borg/security/e6cf32e10e7a81e4839e676670d0a5a7326a33edb425b91ead4d3c4fe01038a8
+------------------------------------------------------------------------------
+                       Original size      Compressed size    Deduplicated size
+All archives:              130.40 MB             65.63 MB              3.46 MB
+
+                       Unique chunks         Total chunks
+Chunk index:                     155                 2664
+```
+
 ### Extract a specific backup
 In order to extract a specific backup (point in time) **to the current folder** you can use the following command:
 
@@ -260,7 +278,7 @@ OnCalendar=*-*-* 04:00:00
 [Install]
 WantedBy=timers.target
 ```
-
+Regarding `OnCalendar` syntax see [here](https://www.freedesktop.org/software/systemd/man/systemd.time.html#Calendar%20Events).
 
 Then refresh and enable:
 

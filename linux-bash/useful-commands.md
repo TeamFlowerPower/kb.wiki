@@ -17,6 +17,8 @@
 7z l ./backups.7z
 ```
 
+## (De-)compression ratio/speed, ...
+https://quixdb.github.io/squash-benchmark/#results-table
 
 ## Compression methods
 * LZMA
