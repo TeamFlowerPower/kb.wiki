@@ -1,3 +1,30 @@
+# Content
+1. [Content](#content)
+2. [Compressing & Archiving Files](#compressing--archiving-files)
+   1. [tar + companion programs (xz, bzip2, ...)](#tar--companion-programs-xz-bzip2)
+      1. [Compress](#compress)
+         1. [Useful `xz` options](#useful-xz-options)
+      2. [Decompress](#decompress)
+      3. [List metadata](#list-metadata)
+      4. [Notes](#notes)
+      5. [See also](#see-also)
+   2. [7zip (`sudo pacman -S p7zip`)](#7zip-sudo-pacman--s-p7zip)
+      1. [Usage](#usage)
+         1. [Add files to new archive](#add-files-to-new-archive)
+         2. [List archive contents](#list-archive-contents)
+      2. [(De-)compression ratio/speed, ...](#de-compression-ratiospeed)
+      3. [Compression methods](#compression-methods)
+      4. [Compression levels (`.7z`)](#compression-levels-7z)
+      5. [See also](#see-also-1)
+   3. [Compability](#compability)
+3. [ddrescue](#ddrescue)
+4. [Print files with prefixed line numbers with `grep`](#print-files-with-prefixed-line-numbers-with-grep)
+5. [Full-text search](#full-text-search)
+6. [Easy table generation for markdown](#easy-table-generation-for-markdown)
+7. [Explore disk usage](#explore-disk-usage)
+
+------------------------
+
 # Compressing & Archiving Files
 Difference between compression and archiving:
 
