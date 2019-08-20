@@ -74,6 +74,7 @@
 <details open>
 <summary>Guides</summary>
 
+* [Compression](compression)
 * [Backup](Backup-with-Borg)
 * [Bash Guide](BashGuide)
 * [Bootable USB](bootableUSB)
