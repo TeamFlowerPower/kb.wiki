@@ -1,6 +1,21 @@
-# 7zip (`sudo pacman -S p7zip`)
-## Usage
-### Add files to new archive
+# Compression & Archiving Files
+Difference between compression and archiving:
+
+| Kind                         | Behaviour                                       |
+| ---------------------------- | ----------------------------------------------- |
+| Archiving only               | Multiple files => one file (**no** compression) |
+| Compression only             | Multiple files => multiple compressed files     |
+| Archiving **&** Compression  | Multiple files => one compressed file           |
+
+## tar + companion programs (xz, bzip2, ...)
+
+
+### See also
+* [man `tar`](https://linux.die.net/man/1/tar)
+
+## 7zip (`sudo pacman -S p7zip`)
+### Usage
+#### Add files to new archive
 ```bash
 # Add files to archive
 #                                files to compress (globbing is allowed)
@@ -12,15 +27,15 @@
 # add                  archive name
 ```
 
-### List archive contents
+#### List archive contents
 ```bash
 7z l ./backups.7z
 ```
 
-## (De-)compression ratio/speed, ...
+### (De-)compression ratio/speed, ...
 https://quixdb.github.io/squash-benchmark/#results-table
 
-## Compression methods
+### Compression methods
 * LZMA
 * LZMA2
 * PPMd
@@ -31,7 +46,7 @@ https://quixdb.github.io/squash-benchmark/#results-table
 * BCJ2
 * Copy
 
-## Compression levels (`.7z`)
+### Compression levels (`.7z`)
 
 | Level | Meaning | Dict size |
 | ----- | ------- | --------- |
@@ -43,7 +58,7 @@ https://quixdb.github.io/squash-benchmark/#results-table
 | 9     | Ultra   | 64 MB     |
 
 
-## See also
+### See also
 * https://linux.die.net/man/1/7z
 * https://sevenzip.osdn.jp/chm/cmdline/switches/method.htm
 
