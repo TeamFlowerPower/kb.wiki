@@ -1,4 +1,4 @@
-# Compression & Archiving Files
+# Compressing & Archiving Files
 Difference between compression and archiving:
 
 | Kind                         | Behaviour                                       |
@@ -7,11 +7,55 @@ Difference between compression and archiving:
 | Compression only             | Multiple files => multiple compressed files     |
 | Archiving **&** Compression  | Multiple files => one compressed file           |
 
-## tar + companion programs (xz, bzip2, ...)
+=> Most widespread tools can be found on the [Arch Linux Wiki](https://wiki.archlinux.org/index.php/Archiving_and_compression)
 
+## tar + companion programs (xz, bzip2, ...)
+### Compress
+```bash
+#            vv-- globbing
+tar cf - file0* | xz -T 0 -4 -v - > test-new.tar.xz
+#      ^--- no file specified due to pip (see also: https://unix.stackexchange.com/a/41829/116710)
+
+# Is equivalent to:
+#                         v-- use xz (J: xz, j: bzip2)
+XZ_OPT="-T 0 -4 -v" tar cfJ text-new.tar.xz file0*
+# ^^^^       ^^--- compression preset/level
+# ||||
+# xz argument env var (for simple args you can write: XZ_OPT=-e9)
+```
+
+#### Useful `xz` options
+* `-T`: Number of CPU cores (0: use all available)
+* `-[0...9]`: compression preset/level (`0`: fastest; `9`: slowest, best compression; `xz` auto-adjust this setting if you would run out of RAM)
+* `-v`: Verbose (shows (un-)compressed sizes, compression ratio)
+* `-e`: Exteme (trade CPU time for better compression ratio; memory does not increase)
+* `-M`/`--memory`: Limit memory to a certain limit (`-M 0` = `-M 40%` = default) => e.g. `-M 70%`, `-M 800MiB`, ...
+
+### Decompress
+```bash
+# Auto-detect compression
+tar xf test.tar.xz
+# Explicitly state xz archive
+tar xfJ test.tar.xz
+# Decompress into PREEXISTING folder
+tar xf test.tar.xz -C test-decomp
+```
+
+### List metadata
+```bash
+xz -l test.tar.xz
+Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
+    1       1    690.9 KiB    940.0 KiB  0.735  CRC64   test.tar.xz
+```
+
+### Notes
+* `xz` dict size and compression levels/presets are the same as lzma2 (see below)
+* `xz` uses lsma(2)
+* `tar`: if you state arguments via the dash syntax make sure `f` is the last option (`-cfJ` does not work, `cfJ`/`-cJf` works)
 
 ### See also
 * [man `tar`](https://linux.die.net/man/1/tar)
+* [man `xz`](https://linux.die.net/man/1/xz)
 
 ## 7zip (`sudo pacman -S p7zip`)
 ### Usage
@@ -61,6 +105,16 @@ https://quixdb.github.io/squash-benchmark/#results-table
 ### See also
 * https://linux.die.net/man/1/7z
 * https://sevenzip.osdn.jp/chm/cmdline/switches/method.htm
+
+
+## Compability
+
+| Format  | 7z / 7zip | xz    | OS                            |
+| ------- | --------- | ----- | ----------------------------- |
+| .tar.xz | r/-/m     | r/w/m | Windows / Linux               |
+| .7z     | r/w/-     | r/-/- | Windows / Linux (no metadata) |
+
+=> `r/w/m`: read/write/modify
 
 
 # ddrescue
