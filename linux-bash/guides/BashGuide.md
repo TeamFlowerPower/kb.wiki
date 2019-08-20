@@ -19,6 +19,13 @@ A more complete and extensive guide is [**Advanced Bash-Scripting Guide**](http:
 
 
 # Special chararcters / compound commands
+## End of options (`--`)
+A double-dash defines the end of options:
+
+```bash
+ls -lh -- -badName/
+```
+
 ## Comment ( `#` )
 
 ## `$var1` / `${var1}` [(dollar sign + curly braces)](http://tldp.org/LDP/abs/html/parameter-substitution.html)
