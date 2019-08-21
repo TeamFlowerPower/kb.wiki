@@ -33,12 +33,12 @@ Difference between compression and archiving:
 ### Compress
 ```bash
 #            vv-- globbing
-tar cf - file0* | xz -T 0 -4 -v - > test-new.tar.xz
+tar cf - file0* | xz -T 0 -4 -vv - > test-new.tar.xz
 #      ^--- no file specified due to pip (see also: https://unix.stackexchange.com/a/41829/116710)
 
 # Is equivalent to:
 #                         v-- use xz (J: xz, j: bzip2)
-XZ_OPT="-T 0 -4 -v" tar cfJ text-new.tar.xz file0*
+XZ_OPT="-T 0 -4 -vv" tar cfJ text-new.tar.xz file0*
 # ^^^^       ^^--- compression preset/level
 # ||||
 # xz argument env var (for simple args you can write: XZ_OPT=-e9)
@@ -48,6 +48,7 @@ XZ_OPT="-T 0 -4 -v" tar cfJ text-new.tar.xz file0*
 * `-T`: Number of CPU cores (0: use all available)
 * `-[0...9]`: compression preset/level (`0`: fastest; `9`: slowest, best compression; `xz` auto-adjust this setting if you would run out of RAM)
 * `-v`: Verbose (shows (un-)compressed sizes, compression ratio)
+* `-vv`: Verbose (shows (un-)compressed sizes, compression ratio, memory required for (de-)compression, threads)
 * `-e`: Exteme (trade CPU time for better compression ratio; memory does not increase)
 * `-M`/`--memory`: Limit memory to a certain limit (`-M 0` = `-M 40%` = default) => e.g. `-M 70%`, `-M 800MiB`, ...
 
