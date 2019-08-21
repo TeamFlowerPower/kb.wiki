@@ -82,7 +82,7 @@ Valid **path for terminal** (after mount) of a network share via `gvfs` (i.e. in
     * Execution of `smbcontrol` or `smbd` command when smbd runs as user uid (not root uid); When smbd runs as user uid, the log file cannot be opened again because there are no right to write to the directory.
     * Put this under the [global] section: `log file = /var/log/samba/log.%m`
     * and make sure that /var/log/samba exists. 
-* Invoking smbclient returns `/etc/samba/smb.conf` not found. Just create an empty file. Works for most cases.
+* Invoking `smbclient` returns `/etc/samba/smb.conf` not found. Just create an empty file. Works for most cases.
 
 
 # Sources
