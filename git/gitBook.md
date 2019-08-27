@@ -331,6 +331,7 @@ See [https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-
 For rebasing an old version of a repository underneath a new version of another repository see [here](https://stackoverflow.com/a/2428339/4773274)
 
 ## GitHub related
+### Issues
 You can use keywords (variants) to close issues with the following keywords:
 
 ```
@@ -341,3 +342,6 @@ resolve{, s,d}
 For example `"Closes #35"` closes issue number 35.
 
 For further information refer to the [official website](https://help.github.com/en/articles/closing-issues-using-keywords)
+
+### Search
+* `extension:ini` (no space!) will search for files having the file extention `.ini`
