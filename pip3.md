@@ -1,13 +1,18 @@
 # Packaging for pip distribution
 
-1. `pip3 install setuptools`
-1. `pip3 install wheel` (for `bdist_wheel`)
+1. `cd` into your Python project folder
+1. `pip install setuptools`
+1. `pip install wheel` (for `bdist_wheel`)
 1. `python setup.py sdist bdist_wheel`
+1. `pip install twine`
+1. `twine upload --repository-url https://test.pypi.org/legacy/ dist/*` (in order to upload to pip database (**in this case to pip's TEST database**)
+1. `twine upload dist/*` (in order to upload to the **REAL** pip database)
 
 
-* `sdist` creates a `.tar.gz` in `dist/`
-* `bdist_wheel` (you need `pip3 install wheel` herefore) creates a `.whl` in `dist/`
+* `sdist` ("source archive") creates a `.tar.gz` in `dist/`
+* `bdist_wheel` ("built distribution") (you need `pip install wheel` herefore) creates a `.whl` in `dist/`
 * `bdist` creates a `.zip` in `dist/` (contains a full path structure with the relevant packages) **=> normally not needed**
+* Test install in venv: `pip install --index-url https://test.pypi.org/simple/ --no-deps packageName`
 
 See here for a lengthy documentation: https://packaging.python.org/tutorials/packaging-projects/
 
