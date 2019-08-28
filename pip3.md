@@ -20,10 +20,13 @@ See here for a lengthy documentation: https://packaging.python.org/tutorials/pac
 
 # Auto-deploy with Travis
 1. Install the Travis CLI
-1. Encrypt your pip password
+1. `cd` to travis install folder => e.g. `/home/<usr>/.gem/ruby/2.6.0/gems/travis-1.8.9/bin/`
+1. Log-in: `travis login --pro`
+1. Encrypt your pip password:
 
 ```bash
-/home/<usr>/.gem/ruby/2.6.0/gems/travis-1.8.9/bin/travis encrypt "yourPipAccountPassword" -r yourUsername/RepoName
+travis encrypt "yourPipAccountPassword" -r yourUsername/RepoName
+#                                          ^^^^^^^^^^^^^^^^^^^^^--- this is where your repo lies on GitHub
 ```
 => Add this to your `travis.yml`:
 
