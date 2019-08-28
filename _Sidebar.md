@@ -34,7 +34,7 @@
 <summary>General</summary>
 
 * [Std lib](stdlib)
-* [Update all pip packages](pip3-update-all)
+* [pip](pip3)
 * [Pretty print JSON](prettyPrintJson)
 * [Local virt env](local_virtual_environment)
 * [Regex cheat sheet](regex-cheat-sheet)
