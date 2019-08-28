@@ -4,6 +4,7 @@
 python3 -m venv venv
 #               ^^^^---- venv name
 ./venv/bin/activate
+# If nothing happens try: `source ./venv/bin/activate`
 # pip3 install <packages>
 
 # If you installed the `develop` packages you can do something like
