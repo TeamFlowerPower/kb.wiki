@@ -1,7 +1,8 @@
 # Packaging for pip distribution
 
+1. `pip3 install setuptools`
 1. `pip3 install wheel` (for `bdist_wheel`)
-2. `python setup.py sdist bdist_wheel`
+1. `python setup.py sdist bdist_wheel`
 
 
 * `sdist` creates a `.tar.gz` in `dist/`
