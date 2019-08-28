@@ -1,5 +1,4 @@
 # Packaging for pip distribution
-
 1. `cd` into your Python project folder
 1. `pip install setuptools`
 1. `pip install wheel` (for `bdist_wheel`)
@@ -17,6 +16,33 @@ Additional information:
 * Test install in venv: `pip install --index-url https://test.pypi.org/simple/ --no-deps packageName`
 
 See here for a lengthy documentation: https://packaging.python.org/tutorials/packaging-projects/
+
+
+# Auto-deploy with Travis
+1. Install the Travis CLI
+1. Encrypt your pip password
+
+```bash
+/home/<usr>/.gem/ruby/2.6.0/gems/travis-1.8.9/bin/travis encrypt "yourPipAccountPassword" -r yourUsername/RepoName
+```
+=> Add this to your `travis.yml`:
+
+```yml
+deploy:
+  provider: pypi
+  user: yourUsername
+  password:
+    secure: yourReeeeeeeallyLongGeneratedHash
+  on:
+    # Deploy only on new git tags
+    tags: true
+```
+
+Important notes:
+
+* User name and repo name change the key -> be sure to enter the correct repo name and user name otherwise it will fail
+* I never managed to run the Travis CLI on Windows. If you feel like I felt just use Linux (e.g. in a VM) to do this stuff.
+* Apparently you cannot state the `secure` hash as a [environment variable](https://docs.travis-ci.com/user/environment-variables/#defining-variables-in-repository-settings) in the Travis settings
 
 
 # Update all installed pip packages
