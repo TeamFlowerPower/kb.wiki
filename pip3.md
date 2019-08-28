@@ -9,6 +9,8 @@
 1. `twine upload dist/*` (in order to upload to the **REAL** pip database)
 
 
+Additional information:
+
 * `sdist` ("source archive") creates a `.tar.gz` in `dist/`
 * `bdist_wheel` ("built distribution") (you need `pip install wheel` herefore) creates a `.whl` in `dist/`
 * `bdist` creates a `.zip` in `dist/` (contains a full path structure with the relevant packages) **=> normally not needed**
