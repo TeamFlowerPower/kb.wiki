@@ -1,15 +1,25 @@
-
+# Venv in Python
+## Bash
 ```bash
-#!/bin/bash
-#
-#    setup a local python3 development environment without contamination of your global python3
-#
-#    in your python script you can now use as shebang line `#!./localDir/bin/python3` and everything works fine
+python3 -m venv venv
+./venv/bin/activate
+# pip3 install <packages>
 
-venvdir="localDir"  # please modify
-
-pyvenv "$venvdir"
-. "$venvdir/bin/activate"
-pip3 install --upgrade pip
-pip3 install numpy  # and more
+# If you installed the `develop` packages you can do something like
+pushd ../../my-package/
+python3 setup.py develop -U
+popd
 ```
+
+## Powershell
+```cmd
+python.exe -m venv venv
+.\venv\Scripts\activate
+pip3.exe install <packages>
+
+pushd .\..\..\my-package\
+python.exe setup.py develop -U
+popd
+```
+
+-> `deactivate` exits venv.
