@@ -1,4 +1,9 @@
-Update all installed pip packages
+# Packaging for pip distribution
+
+See here: https://packaging.python.org/tutorials/packaging-projects/
+
+
+# Update all installed pip packages
 
 Based on: [https://stackoverflow.com/a/3452888/4773274](https://stackoverflow.com/a/3452888/4773274)
 
