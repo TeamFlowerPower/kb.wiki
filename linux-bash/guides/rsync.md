@@ -2,7 +2,7 @@
 # `rsync`
 Sync and/or backup files.
 
-Add `$(date +%Y%m%d)` in path for timestamp (ex. `outputFile=/var/my-backup-$(date +%Y%m%d).tgz`)
+Add `$(date +%Y%m%d)` in path for **timestamp** (ex. `outputFile=/var/my-backup-$(date +%Y%m%d).tgz`)
 
 # Linux
 ```bash
