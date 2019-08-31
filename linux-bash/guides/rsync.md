@@ -34,9 +34,7 @@ Note: include never examines the contents of that directory
 * `--delete` : compare source and backup directory; deletes files in backup directory if those are not present (any more) in the source directory
 
 * `-u`: skip files that are newer on the receiver (`--update`)
-* `-W`, --whole-file
-With this option the incremental `rsync` algorithm is not used and the whole file is sent as-is instead.
-Transfer can be faster when the **bandwidth** between the source and target **machines is higher than** the **bandwidth to disk** (especially when the "disk" is actually a networked file system).
-This is the default when both the source and target are on the local machine.
+* `-W`, `--whole-file`: do not use the incremental `rsync` algorithm; the whole file is sent as-is instead.
+Faster when the **bandwidth** between source and target **machines is higher than** the **bandwidth to disk** (especially when the "disk" is actually a networked file system). **This is the default when both the source and target are on the local machine.**
 
 > Extended and complete explanation here: http://ss64.com/bash/rsync_options.html
