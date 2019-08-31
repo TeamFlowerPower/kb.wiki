@@ -17,7 +17,7 @@ rsync -rlcvPt "$sourceFolder" "$backupFolder"
 # Options
 `rsync` will only delete files in the backup folder if and only if `--delete` is stated!
 
-* `-a`: archive mode (= shortcut for -- recursive --links (cp symlinks) --perms (preserve permissions) --group (preserve group) --owner (preserve owner, su only) --devices --specials; excludes --hard-links (preserve hard links) --acls (preserve ACLs), --xattrs (preserve extended attributes))
+* `-a`: archive mode (= shortcut for `--recursive` `--links` (cp symlinks) `--perms` (preserve permissions) `--group` (preserve group) `--owner` (preserve owner, `su` only) `--devices` `--specials` `--acls` (preserve ACLs) `--xattrs` (preserve extended attributes)); excludes `--hard-links` (preserve hard links)
 * `-A`: preseve access control lists (Linux Rechteverwaltung) (--acls)
 * `-X`: preserve extended attributes (--xattrs)
 * `-v`: verbose output (--verbose)
