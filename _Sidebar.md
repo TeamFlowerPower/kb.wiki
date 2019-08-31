@@ -1,17 +1,4 @@
 # [Home](https://github.com/TeamFlowerPower/kb/wiki)
-# Git
-<details open>
-<summary><sup>(un)fold</sub></summary>
-
-* [Git at a minimum](gitAtAMin)
-* [Git book](gitBook)
-* [.gitconfig](gitconfig)
-* [Git lfs](gitlfs)
-* [Local git repo](localRepo)
-
-</details>
-
-
 # Python 3
 <details open>
 <summary><sup>(un)fold</sub></summary>
@@ -104,6 +91,19 @@
 * [Search in notes](noteSearch)
 
 </details>
+</details>
+
+
+# Git
+<details open>
+<summary><sup>(un)fold</sub></summary>
+
+* [Git at a minimum](gitAtAMin)
+* [Git book](gitBook)
+* [.gitconfig](gitconfig)
+* [Git lfs](gitlfs)
+* [Local git repo](localRepo)
+
 </details>
 
 
