@@ -29,7 +29,8 @@ tmux a -t sessionName
 
 
 ## Panes
-* Adjust size: <kbd>Ctrl</kbd> (hold) + <kbd>arrow</kbd> (de-/increments per press)
+* <kbd>Ctrl</kbd> (hold) + <kbd>arrow</kbd> (de-/increments per press): Adjust size
+* <kbd>&larr;</kbd>, <kbd>&uarr;</kbd>, <kbd>&rarr;</kbd>, <kbd>&darr;</kbd>: Switch to pane 
 
 
 ## Copy mode
