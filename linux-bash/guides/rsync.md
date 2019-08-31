@@ -27,13 +27,13 @@ rsync -rlcvPt "$sourceFolder" "$backupFolder"
 
 # Useful additions
 * `--include ""` : `""` can contain a string with wildcards
-* `--exclude ""` : `""` can contain a string with wildcards >> normally you want this combined with include like: --include "*starwars*" -- exclude "*" >> include starwars but exclude everything else
+* `--exclude ""` : `""` can contain a string with wildcards >> normally you want this combined with include like: `--include "*starwars*" -- exclude "*"` >> include starwars but exclude everything else
 
 Note: include never examines the contents of that directory
 
 * `--delete` : compare source and backup directory; deletes files in backup directory if those are not present (any more) in the source directory
 
-* `-u`: skip files that are newer on the receiver (--update)
+* `-u`: skip files that are newer on the receiver (`--update`)
 * `-W`, --whole-file
 With this option the incremental `rsync` algorithm is not used and the whole file is sent as-is instead.
 Transfer can be faster when the **bandwidth** between the source and target **machines is higher than** the **bandwidth to disk** (especially when the "disk" is actually a networked file system).
