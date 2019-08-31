@@ -12,7 +12,7 @@ Using `tmux` through `ssh` sessions. It makes most sense to use the `tmux` sessi
 tmux ls
 ```
 
-## Detacht/Disconnect session
+## Detach/Disconnect session
 
 <kbd>d</kbd>
 
