@@ -5,7 +5,7 @@
 4. [Full-text search](#full-text-search)
 5. [Easy table generation for markdown](#easy-table-generation-for-markdown)
 6. [Explore disk usage](#explore-disk-usage)
-7. [Find execute](find-exec)
+7. [Find execute](#find-exec)
 
 ------------------------
 
