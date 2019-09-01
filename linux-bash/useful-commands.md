@@ -5,6 +5,7 @@
 4. [Full-text search](#full-text-search)
 5. [Easy table generation for markdown](#easy-table-generation-for-markdown)
 6. [Explore disk usage](#explore-disk-usage)
+7. [Find execute](find-exec)
 
 ------------------------
 
@@ -65,3 +66,25 @@ ncdu -x .
 #  Handle only local filesystem
 
 ```
+
+
+# Find exec
+Some examples with `find` execute:
+
+## Replace invalid NTFS characters
+Invalid characters
+* https://docs.microsoft.com/en-us/windows/win32/intl/character-sets-used-in-file-names -> `\`, `/`, `.`, `?`, and `*`
+* https://stackoverflow.com/a/31976060/4773274 -> `>`, `:`, `"`, `/`, `\`, `|`, `?` and `*`.
+
+```bash
+# Find all invalid file names
+find ./  \( -iname "*:*" -o -iname "*|*" -o -iname "*\?*" -o -iname "*\**" \)
+#       ^^^----------    ^^-- OR   ------^^---------------^^               ^^
+#                   |----------- expressions -------------------------------
+#                      (see: https://unix.stackexchange.com/a/50613/116710)
+
+# Replacement example with perl-rename (for some distributions it's just `rename`)
+find ./ -iname "*:*" -exec perl-rename -n 's/:/-/' {} \;
+#                           dry-run ---^^  ^^^^^^----- perl substitute pattern
+```
+For perl substitute patterns see also https://perldoc.perl.org/perlre.html.
