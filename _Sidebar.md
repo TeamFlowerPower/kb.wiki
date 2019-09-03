@@ -128,6 +128,7 @@
 * [Regex cheat sheet](regex-cheat-sheet)
 * [General](misc)
 * [FOSS](foss)
+* [Travis CI](travis-ci)
 
 </details>
 
