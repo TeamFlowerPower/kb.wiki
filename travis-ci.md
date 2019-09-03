@@ -19,6 +19,7 @@ Not on Windows users: I never managed to get that working on Windows (like encry
 # A complex Travis config
 
 * [Ruby Travis Config](https://github.com/ruby/ruby/blob/trunk/.travis.yml#L269)
+    * Here you also see some aliases which are very handy if you have specific (and many) system configs but you do not want to run each for each stage
 
 # Travis job debugging
 -> https://docs.travis-ci.com/user/running-build-in-debug-mode/
