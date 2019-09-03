@@ -8,6 +8,9 @@ Matrices you would use to easily mix and match several settings. **You want to t
 
 Using [stages](https://docs.travis-ci.com/user/build-stages/) you generally want a specific order. Stage projects run sequentially and parallel within a stage (-> aka [matrix expansion](https://docs.travis-ci.com/user/build-stages/matrix-expansion/) or via [multiple stages having the same name](https://docs.travis-ci.com/user/build-stages/warm-cache/)).
 
+
+[Matrix expansion per stage](https://github.com/travis-ci/travis-ci/issues/8295) will hopefully integrated soon.
+
 # YAML Spec
 Travis uses YAML 1.1. See [here for the full specification](https://yaml.org/spec/1.1/)
 
