@@ -70,10 +70,10 @@ ncdu -x .
 
 
 # diff's
-Of course Kdiff3 and Meld are great tools. When it comes to **huge amounts** of data and **speed** other tools might be more beneficial (note:in my case - diff'ing 2 x 1 TiB of data let Kdiff3 hang and Meld crash):
+Of course [Kdiff3](http://kdiff3.sourceforge.net/) and [Meld](https://meldmerge.org/) are great tools. When it comes to **huge amounts** of data and **speed** other tools might be more beneficial (note:in my case - diff'ing 2 x 1 TiB of data let Kdiff3 hang and Meld crash):
 
 * `diff -qr dir1/ dir2/`
-    * Reads both folders in parallel (Kdiff3 and Meld so sequential reads :-1: )
+    * Reads both folders in parallel (Kdiff3 and Meld do sequential reads :-1: )
     * Good if you only want to see if a file differs
 * `git diff --no-index --summary dir1/ dir2`
     * Good if you want to compare file **contents**
