@@ -5,7 +5,8 @@
 4. [Full-text search](#full-text-search)
 5. [Easy table generation for markdown](#easy-table-generation-for-markdown)
 6. [Explore disk usage](#explore-disk-usage)
-7. [Find execute](#find-exec)
+7. [diff's](diffs)
+8. [Find execute](#find-exec)
 
 ------------------------
 
@@ -66,6 +67,19 @@ ncdu -x .
 #  Handle only local filesystem
 
 ```
+
+
+# diff's
+Of course Kdiff3 and Meld are great tools. When it comes to **huge amounts** of data and **speed** other tools might be more beneficial (note:in my case - diff'ing 2 x 1 TiB of data let Kdiff3 hang and Meld crash):
+
+* `diff -qr dir1/ dir2/`
+    * Reads both folders in parallel (Kdiff3 and Meld so sequential reads :-1: )
+    * Good if you only want to see if a file differs
+* `git diff --no-index --summary dir1/ dir2`
+    * Good if you want to compare file **contents**
+    * You can also just get a summary (`--summary` (just tells you if a file differs) or `--compact-summary` (additions/deletions style)) where you can hide the actual content diff's
+
+
 
 
 # Find exec
