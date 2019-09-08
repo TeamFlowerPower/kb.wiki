@@ -38,3 +38,6 @@ tmux a -t sessionName
 ## Copy mode
 * <kbd>[</kbd> enters copy mode
 * <kbd>Ctrl</kbd>+<kbd>W</kbd> exits copy mode
+
+## Further reading
+* [`screen` + `tmux` cheat sheet - very extensive](http://hyperpolyglot.org/multiplexers)
