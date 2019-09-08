@@ -5,7 +5,9 @@ Using `tmux` through `ssh` sessions. It makes most sense to use the `tmux` sessi
 
 
 ## Create a new session
-
+```bash
+tmux new -s sessionName
+```
 
 ## List sessions
 ```bash
