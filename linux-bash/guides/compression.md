@@ -71,7 +71,7 @@ Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
 
 ### Notes
 * `xz` dict size and compression levels/presets are the same as lzma2 (see below)
-* `xz` uses lsma(2)
+* `xz` uses lzma(2)
 * `tar`: if you state arguments via the dash syntax make sure `f` is the last option (`-cfJ` does not work, `cfJ`/`-cJf` works)
 
 ### See also
