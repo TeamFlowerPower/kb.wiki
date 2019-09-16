@@ -1,13 +1,13 @@
 1. [Compressing & Archiving Files](#compressing--archiving-files)
    1. [tar + companion programs (xz, bzip2](#tar--companion-programs-xz-bzip2)
-      1. [Compress](#compress)
+      1. [Compress  xz/bzip2](#compress-xz-bzip2)
          1. [Useful `xz` options](#useful-xz-options)
       2. [Decompress](#decompress)
       3. [List metadata](#list-metadata)
       4. [Notes](#notes)
       5. [See also](#see-also)
    2. [tar + lz4](#tar--lz4)
-      1. [Compress](#compress)
+      1. [Compress lz4](#compress-lz4)
    3. [7zip (`sudo pacman -S p7zip`)](#7zip-sudo-pacman--s-p7zip)
       1. [Usage](#usage)
          1. [Add files to new archive](#add-files-to-new-archive)
@@ -32,7 +32,7 @@ Difference between compression and archiving:
 => Most widespread tools can be found on the [Arch Linux Wiki](https://wiki.archlinux.org/index.php/Archiving_and_compression)
 
 ## tar + companion programs (xz, bzip2)
-### Compress
+### Compress xz/bzip2
 ```bash
 #            vv-- globbing
 tar cf - file0* | xz -T 0 -4 -vv - > test-new.tar.xz
@@ -85,7 +85,7 @@ Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
 `lz4` is pretty interesting since it has a [good balance of compression ration plus good (de-)compression speeds](https://quixdb.github.io/squash-benchmark/#results-table
 ).
 
-### Compress
+### Compress lz4
 ```bash
 tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
 ```
