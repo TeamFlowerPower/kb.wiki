@@ -29,7 +29,7 @@ Difference between compression and archiving:
 
 => Most widespread tools can be found on the [Arch Linux Wiki](https://wiki.archlinux.org/index.php/Archiving_and_compression)
 
-## tar + companion programs (xz, bzip2, ...)
+## tar + companion programs (xz, bzip2)
 ### Compress
 ```bash
 #            vv-- globbing
@@ -77,6 +77,17 @@ Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
 ### See also
 * [man `tar`](https://linux.die.net/man/1/tar)
 * [man `xz`](https://linux.die.net/man/1/xz)
+
+
+## tar + lz4
+`lz4` is pretty interesting since it has a [good balance of compression ration plus good (de-)compression speeds](https://quixdb.github.io/squash-benchmark/#results-table
+).
+
+### Compression
+```bash
+tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
+```
+
 
 ## 7zip (`sudo pacman -S p7zip`)
 ### Usage
