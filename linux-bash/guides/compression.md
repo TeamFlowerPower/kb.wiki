@@ -93,6 +93,8 @@ tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
 
 
 ## 7zip (`sudo pacman -S p7zip`)
+Personally I had problems with 7zip on very large folders (> 500 GiB). I moved to `tar` + `lz4` for such use cases.
+
 ### Usage
 #### Add files to new archive
 ```bash
