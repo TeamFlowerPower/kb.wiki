@@ -1,6 +1,6 @@
 1. [Compressing & Archiving Files](#compressing--archiving-files)
    1. [tar + companion programs (xz, bzip2](#tar--companion-programs-xz-bzip2)
-      1. [Compress  xz/bzip2](#compress-xz-bzip2)
+      1. [Compress  xz/bzip2](#compress-xzbzip2)
          1. [Useful `xz` options](#useful-xz-options)
       2. [Decompress](#decompress)
       3. [List metadata](#list-metadata)
@@ -88,6 +88,7 @@ Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
 ### Compress lz4
 ```bash
 tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
+#                           ^^-- Compression ratio [1; 12]; I only recommend levels from 1 to ~6
 ```
 
 
