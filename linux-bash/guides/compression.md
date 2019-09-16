@@ -31,7 +31,7 @@ Difference between compression and archiving:
 
 => Most widespread tools can be found on the [Arch Linux Wiki](https://wiki.archlinux.org/index.php/Archiving_and_compression)
 
-*Before compressing huge amounts of data it's worth performing a **dry run** with `cp`/`rsync` before in order to check if any invalid filenames etc. might appear. It is worth the time at the end since compression can take hours or days on a standard PC on huge amount of data.*
+*Before compressing huge amounts of data it's worth performing a **dry run** with `cp`/`rsync` beforehand in order to check if any invalid filenames etc. might appear. It is worth the time at the end since compression can take hours or days on a standard PC on huge amount of data.*
 
 ## tar + companion programs (xz, bzip2)
 ### Compress xz/bzip2
