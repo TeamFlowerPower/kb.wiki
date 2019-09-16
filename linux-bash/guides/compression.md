@@ -88,7 +88,7 @@ Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
 ### Compress lz4
 ```bash
 tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
-#                           ^^-- Compression ratio [1; 12]; I only recommend levels from 1 to ~6
+#                           ^^-- Compression ratio [1; 12]; I only recommend levels from 1 to ~6 (others are slow for the achieved compression ratio)
 ```
 
 
