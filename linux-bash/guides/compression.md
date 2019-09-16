@@ -1,12 +1,14 @@
 1. [Compressing & Archiving Files](#compressing--archiving-files)
-   1. [tar + companion programs (xz, bzip2, ...)](#tar--companion-programs-xz-bzip2)
+   1. [tar + companion programs (xz, bzip2](#tar--companion-programs-xz-bzip2)
       1. [Compress](#compress)
          1. [Useful `xz` options](#useful-xz-options)
       2. [Decompress](#decompress)
       3. [List metadata](#list-metadata)
       4. [Notes](#notes)
       5. [See also](#see-also)
-   2. [7zip (`sudo pacman -S p7zip`)](#7zip-sudo-pacman--s-p7zip)
+   2. [tar + lz4](#tar--lz4)
+      1. [Compress](#compress)
+   3. [7zip (`sudo pacman -S p7zip`)](#7zip-sudo-pacman--s-p7zip)
       1. [Usage](#usage)
          1. [Add files to new archive](#add-files-to-new-archive)
          2. [List archive contents](#list-archive-contents)
@@ -14,7 +16,7 @@
       3. [Compression methods](#compression-methods)
       4. [Compression levels (`.7z`)](#compression-levels-7z)
       5. [See also](#see-also-1)
-   3. [Compability](#compability)
+   4. [Compability](#compability)
 
 ------------------------
 
@@ -83,7 +85,7 @@ Strms  Blocks   Compressed Uncompressed  Ratio  Check   Filename
 `lz4` is pretty interesting since it has a [good balance of compression ration plus good (de-)compression speeds](https://quixdb.github.io/squash-benchmark/#results-table
 ).
 
-### Compression
+### Compress
 ```bash
 tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
 ```
