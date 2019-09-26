@@ -116,8 +116,8 @@ Notes:
 
 
 ### Mount a specific backup
-#### Intall additional dependencies
-Borg allows you to directly mount a specific backup to be mounted. In order to work you have to install another dependency: `pip3 install llfuse`.
+#### Install additional dependencies
+Borg allows you to directly mount a specific backup to be mounted. In order to work you have to **install** another dependency: `pip3 install llfuse`.
 
 #### Mount
 After the installation we are ready to go:
