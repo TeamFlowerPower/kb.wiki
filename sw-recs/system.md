@@ -15,6 +15,8 @@
     * checks for badblocks of a harddrive
 * testdisk
     * data recovery tool
+* Konqueror
+    * Has a nice file size view (tree map)
 
 # Network
 * Wireshark
