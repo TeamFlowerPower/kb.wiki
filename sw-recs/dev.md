@@ -2,7 +2,9 @@
 
 ## Tools
 * KDiff3
-    * File comparisions + up to 3-way merges
+    * File comparisons + up to 3-way merges
+* Meld
+    * File comparisons + up to 3-way merges
 * [ReText](https://github.com/retext-project/retext) (`pip3 install pyqt5 markups markdown docutils pyenchant ReText`)
     * Advanced markdown editing, pdf export, ...
     * All extensions: `extra,abbr,attr_list,def_list,fenced_code,footnotes,tables,smart_strong,admonition,codehilite,headerid,meta,nl2br,sane_lists,smarty,toc,wikilinks`
