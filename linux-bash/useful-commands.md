@@ -7,10 +7,11 @@
 6. [Explore disk usage](#explore-disk-usage)
 7. [diff's](#diffs)
 8. [Find execute](#find-exec)
+9. [Wacom Intuos Dual Monitor Config (Offset)][#wacom-dual-monitor-config]
 
 ------------------------
 
-# ddrescue
+## ddrescue
 Recover hard disks, scratched CDs, DVDs, ...
 
 ```bash
@@ -33,13 +34,13 @@ ddrescue -d -r 3 -b 2048 /dev/sr1 /media/sdd1/mystuff.iso /media/sdd1/mystuff.lo
 For more info: https://html5.litten.com/how-to-fix-recover-data-from-a-scratched-or-damaged-cd-or-dvd/
 
 
-# Print files with prefixed line numbers with `grep`
+## Print files with prefixed line numbers with `grep`
 ```bash
 # Print files with prefixed line numbers
 grep -n "." ./myFile.json
 ```
 
-# Full-text search
+## Full-text search
 Performs a full text search recursivly in current folder 
 
 ```bash
@@ -48,7 +49,7 @@ grep --color=auto -rnw '.' -e "$@"
 ```
 
 
-# Easy table generation for markdown
+## Easy table generation for markdown
 Install [`csv2md`](https://github.com/mplewis/csvtomd): `pip3 install csv2md`.
 
 
@@ -57,7 +58,7 @@ Install [`csv2md`](https://github.com/mplewis/csvtomd): `pip3 install csv2md`.
 3. Run `csv2md -d ';' filename` (`-d`: use `;` as delimiter)
 
 
-# Explore *disk usage*
+## Explore *disk usage*
 ncdu is a command line tool to explore the current disk usage:
 
 ```
@@ -69,7 +70,7 @@ ncdu -x .
 ```
 
 
-# diff's
+## diff's
 Of course [Kdiff3](http://kdiff3.sourceforge.net/) and [Meld](https://meldmerge.org/) are great tools. When it comes to **huge amounts** of data and **speed** other tools might be more beneficial (note:in my case - diff'ing 2 x 1 TiB of data let Kdiff3 hang and Meld crash):
 
 * `diff -qr dir1/ dir2/`
@@ -82,10 +83,10 @@ Of course [Kdiff3](http://kdiff3.sourceforge.net/) and [Meld](https://meldmerge.
 
 
 
-# Find exec
+## Find exec
 Some examples with `find` execute:
 
-## Replace invalid NTFS characters
+### Replace invalid NTFS characters
 Invalid characters
 * https://docs.microsoft.com/en-us/windows/win32/intl/character-sets-used-in-file-names -> `\`, `/`, `.`, `?`, and `*`
 * https://stackoverflow.com/a/31976060/4773274 -> `>`, `:`, `"`, `/`, `\`, `|`, `?` and `*`.
@@ -102,3 +103,11 @@ find ./ -iname "*:*" -exec perl-rename -n 's/:/-/' {} \;
 #                           dry-run ---^^  ^^^^^^----- perl substitute pattern
 ```
 For perl substitute patterns see also https://perldoc.perl.org/perlre.html.
+
+## Wacom Dual Monitor Config
+Say your monitor is right to your other (main) display and you only want to use your graphics tablet on your right monitor:
+
+```bash
+#!/bin/bash
+xsetwacom --set 20 MapToOutput "2560x1440+1920+0"
+```
