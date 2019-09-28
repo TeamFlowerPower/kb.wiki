@@ -7,7 +7,7 @@
 6. [Explore disk usage](#explore-disk-usage)
 7. [diff's](#diffs)
 8. [Find execute](#find-exec)
-9. [Wacom Intuos Dual Monitor Config (Offset)][#wacom-dual-monitor-config]
+9. [Wacom Intuos Dual Monitor Config (Offset)](#wacom-dual-monitor-config)
 
 ------------------------
 
