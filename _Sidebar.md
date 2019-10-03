@@ -65,7 +65,6 @@
 * [Backup](Backup-with-Borg)
 * [Bash Guide](BashGuide)
 * [Bootable USB](bootableUSB)
-* [ddrescue](ddrescue)
 * [ffmpeg Guide](ffmpegGuide)
 * [imagemagick](imagemagick)
 * [ghostscript (PDF compression, ...)](ghostscript)
