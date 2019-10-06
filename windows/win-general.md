@@ -39,3 +39,25 @@ Assigning an empty string deletes it.
 ```
 PS > $env:Path = ''
 ```
+
+# Mount a network drive as different user
+Display all network shares:
+
+```
+> net use
+New connections will be remembered.
+
+Status       Local     Remote                    Network
+
+-------------------------------------------------------------------------------
+			 E:        \\vboxsrv\Desktop         VirtualBox Shared Folders
+			 H:        \\vboxsrv\share           VirtualBox Shared Folders
+OK                       \\server\mynet                      Microsoft Windows Network
+The command completed successfully.
+```
+
+Mount network share as user:
+```
+> net use K: \\myserver\path\to\network\share /USER:<DOMAIN>\<USR>
+#         ^^---- mount point
+```
