@@ -41,7 +41,7 @@ PS > $env:Path = ''
 ```
 
 # Mount a network drive as different user
-Display all network shares:
+## List all network shares
 
 ```
 > net use
@@ -56,8 +56,20 @@ OK                       \\server\mynet                      Microsoft Windows N
 The command completed successfully.
 ```
 
-Mount network share as user:
+## Mount network share as user
 ```
 > net use K: \\myserver\path\to\network\share /USER:<DOMAIN>\<USR>
 #         ^^---- mount point
 ```
+## Troubleshooting
+If the following error occurs:
+
+```text
+System error 1219 has occurred.
+
+Multiple connections to a server or shared resource by the same user, using more
+ than one user name, are not allowed. Disconnect all previous connections to the
+ server or shared resource and try again.
+```
+
+delete the connection via `net use /DELETE \\myserver\path\to\network\share`.
