@@ -27,6 +27,7 @@
     9. [Inheritance](#inheritance)
         1. [Constructors](#constructors)
         2. [Destructors](#destructors)
+        3. [Variadic templates](#variadic-templates)
 ----------------------
 
 ## Types
@@ -378,10 +379,10 @@ void foo<char>(char bar) {          // foo's implementation is different for `ch
 
 
 
-<!–– ################################################# ––> 
-<!–– TODO: Add efficiency (run-time + memory) examples ––> 
-<!–– TODO: Add exception handling ––> 
-<!–– TODO: Add + complete memory management ––> 
-<!–– TODO: Add dyn. polymorphism + RTTI ––> 
-<!–– TODO: Add + extend templates ––> 
-<!–– ################################################# ––> 
+<!––
+TODO: Add efficiency (run-time + memory) examples
+TODO: Add exception handling
+TODO: Add + complete memory management
+TODO: Add dyn. polymorphism + RTTI
+TODO: Add + extend templates
+––> 
