@@ -81,4 +81,4 @@ See also: https://stackoverflow.com/a/38362140/4773274
 ### Additional Resources
 * https://wiki.python.org/moin/PythonSpeed/PerformanceTips
 * [Map, for, list comprehensions, disassembly](https://stackoverflow.com/questions/1247486/list-comprehension-vs-map)
-* [Loops](https://towardsdatascience.com/how-to-make-your-pandas-loop-71-803-times-faster-805030df4f06)
+* [Looping over Pandas DataFrames](https://towardsdatascience.com/how-to-make-your-pandas-loop-71-803-times-faster-805030df4f06)
