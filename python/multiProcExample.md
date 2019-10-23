@@ -21,7 +21,7 @@ def main(args):
     res = pool.map(dummyFctnOneInput, input_values)                     # input_values = a list of inputs
 
     # multiple parameters in dummyFctnMultipleInputs
-    input_multi_values = zip(inputListOne, inputListTwo)    # create list of tuples of input lists
+    input_multi_values = zip(inputListOne, inputListTwo)               # create list of tuples of input lists
     res = pool.starmap(dummyFctnMultipleInputs, input_multi_values)    # input_multi_values: e.g. [(i_1, j_1), (i_2, j_2), ... (i_n, j_n)]
 
 
