@@ -80,3 +80,4 @@ See also: https://stackoverflow.com/a/38362140/4773274
 
 ### Additional Resources
 * https://wiki.python.org/moin/PythonSpeed/PerformanceTips
+* [Map, for, list comprehensions, disassembly](https://stackoverflow.com/questions/1247486/list-comprehension-vs-map)
