@@ -1,0 +1,61 @@
+
+```python3
+import timeit
+import pypiscout as sc
+import datetime
+
+FACTOR = 10**7+1
+
+class aClass:
+    def __init__(self):
+        self.a = "a"
+        self.b = "b"
+        self.c = "c"
+        self.d = "d"
+        self.e = "e"
+        self.f = "f"
+
+anObj = aClass()
+
+
+def function1ToMeasure():
+    """
+    YOUR CODE
+    :return: None
+    """
+    pass
+
+
+def function2ToMeasure():
+    """
+    YOUR CODE
+    :return: None
+    """
+    pass
+
+
+if __name__ == "__main__":
+    sc.header("Let's do this!")
+
+    timeStart_empty = timeit.default_timer()
+    for i in range(0, FACTOR):
+        pass
+    timeEnd_empty = timeit.default_timer()
+    sc.info("Job no load finished at:  {}  (duration: " "{:.12f} s)".format(datetime.datetime.now().strftime("%H:%M:%S"), (timeEnd_empty - timeStart_empty)))
+
+    # ########################
+
+    # Function 1
+    timeStart = timeit.default_timer()
+    for i in range(0, FACTOR):
+        function1ToMeasure()
+    timeEnd = timeit.default_timer()
+    sc.info("Job 1 finished at:            {}  (duration: " "{:.12f} s)".format(datetime.datetime.now().strftime("%H:%M:%S"), (timeEnd - timeStart)))
+
+    # Function 2
+    timeStart = timeit.default_timer()
+    for i in range(0, FACTOR):
+        function1ToMeasure()
+    timeEnd = timeit.default_timer()
+    sc.info("Job 2 at:            {}  (duration: " "{:.12f} s)".format(datetime.datetime.now().strftime("%H:%M:%S"), (timeEnd - timeStart)))
+```
