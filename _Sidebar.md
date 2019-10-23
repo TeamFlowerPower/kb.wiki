@@ -13,7 +13,7 @@
 * [Human readable](humanReadable)
 * [SCout (aka pypiscout)](https://github.com/holzkohlengrill/SCout)
 * [Tree print from lists](treePlot)
-* [Timing Framework](python-timing-framework)
+* [Performance](python-performance)
 
 </details>
 
