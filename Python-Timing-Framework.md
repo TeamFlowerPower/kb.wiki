@@ -1,3 +1,5 @@
+## Timing Framework
+This is a helpful snippet in order to measure and compare different implementations.
 
 ```python3
 import timeit
@@ -59,3 +61,7 @@ if __name__ == "__main__":
     timeEnd = timeit.default_timer()
     sc.info("Job 2 at:            {}  (duration: " "{:.12f} s)".format(datetime.datetime.now().strftime("%H:%M:%S"), (timeEnd - timeStart)))
 ```
+
+## Tracing Tools
+* `pyinstrument` (statistical profiler (polls every 1 ms the call stack))
+* Pythons build-in `cProfile`
