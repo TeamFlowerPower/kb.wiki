@@ -65,6 +65,9 @@ if __name__ == "__main__":
 ## Tracing Tools
 * `pyinstrument` (statistical profiler (polls every 1 ms the call stack))
 * Pythons build-in `cProfile`
+    * Visualisation possible with
+        * [gprof2dot](https://github.com/TeamFlowerPower/kb/wiki/callGraphsUMLdiagrams#usage) as a call graph
+        * [SnakeViz](https://jiffyclub.github.io/snakeviz/)
 
 ## Performance hints
 ### Loops
