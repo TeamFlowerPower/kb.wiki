@@ -75,3 +75,5 @@ if __name__ == "__main__":
 F-strings are usually fastest (and (!) most readable).
 See also: https://stackoverflow.com/a/38362140/4773274
 
+### Additional Resources
+* https://wiki.python.org/moin/PythonSpeed/PerformanceTips
