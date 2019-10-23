@@ -65,3 +65,13 @@ if __name__ == "__main__":
 ## Tracing Tools
 * `pyinstrument` (statistical profiler (polls every 1 ms the call stack))
 * Pythons build-in `cProfile`
+
+## Performance hints
+### Loops
+* List comprehensions are generally faster than ordinary for-loops
+
+### Strings
+#### Concatenation
+F-strings are usually fastest (and (!) most readable).
+See also: https://stackoverflow.com/a/38362140/4773274
+
