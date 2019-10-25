@@ -85,4 +85,4 @@ See also: https://stackoverflow.com/a/38362140/4773274
 
 ## JIT
 ### Cython
-* [HowTo with setuptools](https://blog.easyaspy.org/post/16/2019-05-15-compiling-python-code-with-cython)
+* [HowTo using setuptools](https://blog.easyaspy.org/post/16/2019-05-15-compiling-python-code-with-cython)
