@@ -82,3 +82,7 @@ See also: https://stackoverflow.com/a/38362140/4773274
 * https://wiki.python.org/moin/PythonSpeed/PerformanceTips
 * [Map, for, list comprehensions, disassembly](https://stackoverflow.com/questions/1247486/list-comprehension-vs-map)
 * [Looping over Pandas DataFrames](https://towardsdatascience.com/how-to-make-your-pandas-loop-71-803-times-faster-805030df4f06)
+
+## JIT
+### Cython
+* [HowTo with setuptools](https://blog.easyaspy.org/post/16/2019-05-15-compiling-python-code-with-cython)
