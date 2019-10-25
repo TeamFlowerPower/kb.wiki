@@ -85,6 +85,8 @@ See also: https://stackoverflow.com/a/38362140/4773274
 
 ## JIT
 ### Cython
+Actually this is not really JIT since you compile before you run.
+
 * [HowTo using setuptools | 1](https://blog.easyaspy.org/post/16/2019-05-15-compiling-python-code-with-cython)
 * [HowTo using setuptools | 2](https://luminousmen.com/post/resolve-cython-and-numpy-dependencies)
 * Set compiler via `python.exe setup.py build_ext --inplace --compiler=msvc` (Windows example with MSVC)
