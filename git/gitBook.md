@@ -138,13 +138,23 @@ git diff
 To see commits of one specific author you can use both options with the `--author="<commiters-name>"` argument. You don't have to state the complete name.
 
 ## Damn! I forgot something in my commit message
-For unpushed commits you can **edit** your **commit message** as follows:
+### Unpushed commits
 
 ```bash
 git commit --amend                 # Opens the default editor for editing
-git commit --amend -m "message"    # Overwrites last commit message
 ```
 
+### Pushed **last** commit
+1. `git commit --amend` (an editor will open -> modify the commit message; save & close)
+2. `git push --force`
+
+### Pushed commit which is not the most recent
+1. `git rebase -i HEAD~4` (say you want to edit the 4th commit message you see in `git log`)
+2. An editor will open: change `pick` to `r` (editing the commit message at this step has no effect; you will see a short command reference in the editor as comments); close the editor
+3. Another editor will open: here you can **modify the commit message**; close the editor
+4. `git push --force`
+
+### Misc
 * `git reset --soft HEAD~1`: Throws your last (local) commit away (make sure you're on HEAD)
     * Regarding the `~1` see https://stackoverflow.com/a/2222920/4773274
 * `git reset --hard HEAD~1`: Throws your last (local) commit away and **reverts all your local changes to the last commit** (make sure you're on HEAD)
