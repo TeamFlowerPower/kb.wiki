@@ -11,8 +11,9 @@ Using [stages](https://docs.travis-ci.com/user/build-stages/) you generally want
 
 [Matrix expansion per stage](https://github.com/travis-ci/travis-ci/issues/8295) will hopefully integrated soon.
 
-# YAML Spec
-Travis uses YAML 1.1. See [here for the full specification](https://yaml.org/spec/1.1/)
+# YAML Config Files
+* Travis uses YAML 1.1. See [here for the full specification](https://yaml.org/spec/1.1/)
+* Is is often useful to have a YAML linter at hand. If find [yamllint](https://github.com/adrienverge/yamllint) (`pip install yamllint`) is a good choice.
 
 
 # Travis CLI
