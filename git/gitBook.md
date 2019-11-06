@@ -26,7 +26,8 @@
 1. [Resolve merge conficts](#resolve-merge-conflicts)
 1. [SSH](#ssh)
     1. [SSH on Windows](#ssh-on-windows)
-1. [Filter branch](#filter-branch)
+1. [Rewriting the History](#rewriting-the-history)
+    1. [Filter branch](#filter-branch)
 1. [GitHub related](#github-related)
 
 -------------------
@@ -334,8 +335,11 @@ Cloning using ssh and private keys is also possible, you only need to add your p
 * `ssh-keygen -t rsa -C "your_email@example.com"`
 * Add key on github/bitbucket/... (show key with `cat cat ~/.ssh/id_rsa.pub`)
 
-## Filter branch
-### Copy a folder (including its history) from a repository to another
+## Rewriting the History
+A good start is [this](article).
+
+### Filter branch
+#### Copy a folder (including its history) from a repository to another
 See [https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-one-repo-to-another/m-p/5574#M1817](https://github.community/t5/How-to-use-Git-and-GitHub/Adding-a-folder-from-one-repo-to-another/m-p/5574#M1817)
 
 For rebasing an old version of a repository underneath a new version of another repository see [here](https://stackoverflow.com/a/2428339/4773274)
