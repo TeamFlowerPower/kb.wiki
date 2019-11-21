@@ -8,16 +8,16 @@
 
 ## Basic Regex
 
-| Pattern        | Description                                            |
-|----------------|--------------------------------------------------------|
-| `.`            | Any character                                          |
-| `^`            | Beginning of line                                      |
-| `$`            | EOL                                                    |
-| `[a-c8]`       | Characters `a`, `b`, `c` OR `8`                        |
-| `[^chars]`     | Any character except `c`, `h`, `a`, `r`, `s`           |
-| `( )`          | Capture group                                          |
-| `( a ( b ) c )`| Nested capture group >> **`\1` = abc; `\2` = b**       |
-| `( a )?`       | Optional capture group `Abc?a` Matches `Abc` and `Abca`|
+| Pattern        | Description                                             |
+|----------------|---------------------------------------------------------|
+| `.`            | Any character                                           |
+| `^`            | Beginning of line                                       |
+| `$`            | EOL                                                     |
+| `[a-c8]`       | Characters `a`, `b`, `c` OR `8`                         |
+| `[^chars]`     | Any character except `c`, `h`, `a`, `r`, `s`            |
+| `( )`          | Capture group                                           |
+| `( a ( b ) c )`| Nested capture group >> **`\1` = abc; `\2` = b**        |
+| `( a )?`       | Optional capture group; `Abc?a` Matches `Abc` and `Abca`|
 
 ## Quantifier
 
