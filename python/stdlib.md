@@ -1,5 +1,5 @@
 # Python Packages/Modules
-A very extensive overview provides [this](https://chrisyeh96.github.io/2017/08/08/definitive-guide-python-imports.html) article.
+An excellent and in-depth overview provides [this](https://chrisyeh96.github.io/2017/08/08/definitive-guide-python-imports.html) article.
 
 * A **module* is a `.py` file
 * A **package** is a collection of *modules* (usually a folder containing modules)
