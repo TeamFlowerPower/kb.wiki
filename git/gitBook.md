@@ -1,34 +1,53 @@
 # Summary
-1. [Commands](#commands)
-1. [Remotes](#remotes)
+1. [Summary](#summary)
+2. [Commands](#commands)
+3. [Remotes](#remotes)
     1. [HTTPS > SSH or vice versa](#https--ssh-or-vice-versa)
-1. [Repo](#repo)
+4. [Repo](#repo)
     1. [New](#new)
         1. [No local data](#no-local-data)
-        1. [Existing local data](#existing-local-data)
-1. [Contribute](#contribute)
+            1. [Cloning via https](#cloning-via-https)
+            2. [Cloning via ssh](#cloning-via-ssh)
+        2. [Existing local data](#existing-local-data)
+5. [Contribute](#contribute)
     1. [Basic Workflow](#basic-workflow)
-    1. [Review changes before commit (show uncommitted changes)](#review-changes-before-commit-show-uncommitted-changes)
-    1. [Pull request workflow](#pull-request-workflow)
-    1. [Staying up-to-date](#staying-up-to-date)
-    1. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
-    1. [Undo a reset](#undo-a-reset)
-    1. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
-    1. [Rebase](#push-and-rebase-use-this-if-merging-is-not-allowed-on-you-repository)
-1. [Branches](#branches)
+    2. [Review changes before commit (show uncommitted changes)](#review-changes-before-commit-show-uncommitted-changes)
+    3. [Pull request workflow](#pull-request-workflow)
+    4. [Staying up-to-date](#staying-up-to-date)
+    5. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
+        1. [Unpushed commits](#unpushed-commits)
+        2. [Pushed **last** commit](#pushed-last-commit)
+        3. [Pushed commit which is not the most recent](#pushed-commit-which-is-not-the-most-recent)
+        4. [Misc](#misc)
+    6. [Undo a reset](#undo-a-reset)
+    7. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
+    8. [Rebase](#rebase)
+        1. [Feature branch on master](#feature-branch-on-master)
+        2. [`--onto`](#--onto)
+6. [Branches](#branches)
     1. [Clone one single branch](#clone-one-single-branch)
-    1. [*Enter/change/switch* to *branch* or to a specific *commit*](#enterchangeswitch-to-branch-or-to-a-specific-commit)
-1. [Submodules](#submodules)
-1. [Merge branches](#merge-branches)
-1. [Delete branch](#delete-branch)
-1. [Merging](#merging)
-1. [Fast-Forward](#fast-forward)
-1. [Resolve merge conficts](#resolve-merge-conflicts)
-1. [SSH](#ssh)
+    2. [*Enter/change/switch* to *branch* or to a specific *commit*](#enterchangeswitch-to-branch-or-to-a-specific-commit)
+    3. [Merge branches](#merge-branches)
+        1. [Merge master into feature branch (update feature with master's state)](#merge-master-into-feature-branch-update-feature-with-masters-state)
+    4. [Delete branch](#delete-branch)
+7. [Submodules](#submodules)
+    1. [Add a git submodule](#add-a-git-submodule)
+    2. [Get submodule contents after super repo checkout](#get-submodule-contents-after-super-repo-checkout)
+    3. [Update commit status of submodules in super repo](#update-commit-status-of-submodules-in-super-repo)
+8. [Merging](#merging)
+    1. [Fast-Forward](#fast-forward)
+    2. [Resolve merge conficts](#resolve-merge-conficts)
+        1. [What you have *locally*](#what-you-have-locally)
+        2. [What was introduced by the *other commit*](#what-was-introduced-by-the-other-commit)
+        3. [Merge conflict workflow](#merge-conflict-workflow)
+9. [SSH](#ssh)
     1. [SSH on Windows](#ssh-on-windows)
-1. [Rewriting the History](#rewriting-the-history)
-    1. [Filter branch](#filter-branch)
-1. [GitHub related](#github-related)
+    2. [Rewriting the History](#rewriting-the-history)
+        1. [Filter branch](#filter-branch)
+            1. [Copy a folder (including its history) from a repository to another](#copy-a-folder-including-its-history-from-a-repository-to-another)
+    3. [GitHub related](#github-related)
+        1. [Issues](#issues)
+        2. [Search](#search)
 
 -------------------
 
@@ -112,8 +131,44 @@ git commit -m 'Initial commit with contributors'   # -m : message; -a : all (Tel
 git push origin master    # origin: default remote by git clone, master: default branch; push either by remote(origin master) or url(git@github.com:git/git.git master)
 ```
 
-## Review changes before commit (show uncommitted changes)
+## Stashing
+You may have changes that you want to "save" for later. Git stash works like a stack.
 
+```bash
+# Save you work (push to stack) and reset to the last clean state
+git stash
+
+# View stash stack
+git stash list
+
+# Get back saved state from stash (pop from stash stack)
+git stash pop
+
+# Name a stashed state
+# Starts an interactive prompt to select hunks for stashing (choose what to stash)
+git stash save -p "Name of your stash"
+#              ^^---- print diffs + starts interactive session (can be ommitted if you only want to give it a name)
+```
+
+| Cmd | Description                                                     |
+|-----|-----------------------------------------------------------------|
+| `y` | stash this hunk                                                 |
+| `n` | do not stash this hunk                                          |
+| `q` | quit; do not stash this hunk or any of the remaining ones       |
+| `a` | stash this hunk and all later hunks in the **file**             |
+| `d` | do not stash this hunk or any of the later hunks in the **file**|
+| `g` | select a hunk to go to                                          |
+| `/` | search for a hunk matching the given regex                      |
+| `j` | leave this hunk undecided, see next undecided hunk              |
+| `J` | leave this hunk undecided, see next hunk                        |
+| `k` | leave this hunk undecided, see previous undecided hunk          |
+| `K` | leave this hunk undecided, see previous hunk                    |
+| `s` | split the current hunk into smaller hunks                       |
+| `e` | manually edit the current hunk                                  |
+| `?` | print help                                                      |
+
+
+## Review changes before commit (show uncommitted changes)
 ```bash
 git diff
 ```
