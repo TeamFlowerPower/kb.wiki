@@ -35,6 +35,7 @@ See also: [https://borgbackup.readthedocs.io/en/stable/installation.html](https:
 
 ## Usage
 ### Init a new backup repository with encryption enabled
+`mkdir` the directory (where the repo data should reside) first.
 ```bash
 borg init --encryption=<mode> /path/to/backup/repo
 
