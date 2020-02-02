@@ -84,6 +84,17 @@ List all created backups inside the repository via:
 borg list /path/to/borg/repo
 ```
 
+### [Diff borg](https://borgbackup.readthedocs.io/en/stable/usage/diff.html) snapshots
+Prints a diff of two snapshots. You might want a `list` before to check the available names.
+```bash
+borg diff /path/to/borg/repo::snapshot_name1 snapshot_name2
+```
+
+Note: if there are equal there is no output.
+
+For checking if your command backups the correct things (like considering excludes correctly) this is a very useful command.
+
+
 ### Query/get information about Borg repository
 ```bash
 $ borg info /path/to/repo/
