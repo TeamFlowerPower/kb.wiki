@@ -7,7 +7,7 @@
    3. [Create an actual backup](#create-an-actual-backup)
    4. [List created backups](#list-created-backups)
    5. [Diff borg snapshots](#diff-borg-snapshots)
-   6. [Query/get information about Borg repository](#query-get-information-about-borg-repository)
+   6. [Query/get information about Borg repository](#queryget-information-about-borg-repository)
    7. [Extract a specific backup](#extract-a-specific-backup)
    8. [Mount a specific backup](#mount-a-specific-backup)
       1. [Intall additional dependencies](#intall-additional-dependencies)
