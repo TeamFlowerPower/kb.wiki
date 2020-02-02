@@ -202,7 +202,6 @@ borg create \
 --exclude '/dev' \                                # The following are excludes for a complete system backup
 --exclude '/home/*/.cache' \
 --exclude '/root/*/.cache' \
---exclude '/home/marcel/share' \
 --exclude '/home/*/.config/borg/security' \
 --exclude '/lost+found' \
 --exclude '/mnt' \
