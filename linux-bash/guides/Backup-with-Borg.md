@@ -168,23 +168,19 @@ sudo chmod 770 /opt/borg-automation.sh
 ##################################
 # Borg backup automation script
 ##################################
-# Note, this script does not:
+# Note, this script does NOT:
 # * mount any disk/partitions
-
+# * initially create your Borg repository
 
 ##################################
 # User Configuration
-PATH_TO_BACKUP="/mnt/test_1"            # This path will be backed-up
-BORG_REPO="/mnt/test_2"                 # Path to Borg repository
+PATH_TO_BACKUP="/mnt/test_1"                                 # This path will be backed-up
+BORG_REPO="/mnt/test_2"                                      # Path to Borg repository
 BACKUP_REPO_DISK_UUID="1CD0AF0C0975E9BA"                     # UUID of disk containing the Borg repository
 BORG_PASSPHRASE="test"
-NO_EXCLUDES="\"\""                      # IN CASE YOU DO NOT WANT TO EXCLUDE ANYTHING YOU NEED TO PROVIDE AN EMPTY STRING: \"\" (-> don't forget to escape the double quotes)
-BORG_EXCLUDES="\
-${NO_EXCLUDES}
-"                                       # State your Borg exclude directories/files/... here
 
-#BORG_COMPRESSION="lz4"                 # Compression method used for backup
-BORG_COMPRESSION="lzma"
+BORG_COMPRESSION="lz4"                  # Compression method used for backup
+#BORG_COMPRESSION="lzma"
 # See also: https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO
 
 
@@ -195,16 +191,49 @@ export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no
 export BORG_PASSPHRASE="${BORG_PASSPHRASE}"
 #export BORG_REPOSITORY="${BORG_REPO}"
 TIMESTAMP="$(date +"%Y-%m-%d-%H:%M:%S")-$(hostname)"
-BORG_CREATE_ARGS="\
+BORG_CREATE() {
+borg create \
 --stats \
 --progress \
 --one-file-system \
---compression ${BORG_COMPRESSION} `     # stay in the same file system and do not store mount points of other file systems`\
---exclude ${BORG_EXCLUDES} \
+--compression ${BORG_COMPRESSION} \
+--exclude-caches \
+--exclude '/mnt/some/path/TEMP' \                 # edit excludes
+--exclude '/dev' \                                # The following are excludes for a complete system backup
+--exclude '/home/*/.cache' \
+--exclude '/root/*/.cache' \
+--exclude '/home/marcel/share' \
+--exclude '/home/*/.config/borg/security' \
+--exclude '/lost+found' \
+--exclude '/mnt' \
+--exclude '/proc' \
+--exclude '/run' \
+--exclude '/snap' \
+--exclude '/sys' \
+--exclude '/var/cache' \
+--exclude '/var/lib/container' \
+--exclude '/var/lib/lxcfs' \
+--exclude '/var/lib/ooni' \
+--exclude '/var/run' \
+--exclude '/var/lock' \
+--exclude '/var/spool' \
+--exclude '/var/log' \
+--exclude '/var/tmp' \
+--exclude '/etc/pacman.d/' \
+--exclude '/etc/.pwd.lock' \
+--exclude '/usr/bin' \
+--exclude '/usr/include' \
+--exclude '/usr/lib' \
+--exclude '/usr/lib32' \
+--exclude '/usr/lib64' \
+--exclude '/usr/share' \
+--exclude '/usr/src' \
+--exclude '/usr/sbin' \
 ${BORG_REPO}::${TIMESTAMP} \
-${PATH_TO_BACKUP} \
-"
+${PATH_TO_BACKUP}
+}
 
+# Reganding excludes for system backup see: https://unix.stackexchange.com/questions/1067/what-directories-do-i-need-to-back-up
 
 ####################################################################
 SEPARATOR="-------------------------------"
@@ -235,12 +264,21 @@ else
 fi
 echo ""
 
+# Check if directory to backup is not empty (then it is possibly not mounted)
+if [ -n "$(ls -A ${PATH_TO_BACKUP} 2>/dev/null)" ]
+then
+    echo "All clear; directory to backup is not empty."
+else
+    echo "Directory to backup is empty. Exiting..."
+    exit 0
+fi
+
 # Print version for logging
 echo "Borg version: $(borg --version)"
 
 echo "Starting backup for \`${TIMESTAMP}\`. This may take some moments ..."
-printf "\tExecution string: \`borg create ${BORG_CREATE_ARGS}\`\n\n"
-borg create ${BORG_CREATE_ARGS}
+printf "\tExecution string: \`$(declare -f BORG_CREATE)\`\n\n"
+BORG_CREATE
 echo "Done with backup \`${TIMESTAMP}\`."
 
 # Reset password env var
@@ -260,7 +298,7 @@ Description=Borg Backup
 [Service]
 # To avoid permission errors with the backup use the current user/group
 User=marcel
-Group=marcel
+Group=users
 
 Type=simple
 
