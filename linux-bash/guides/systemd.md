@@ -84,6 +84,7 @@ WantedBy=multi-user.target
 Regarding the `OnCalendar` syntax see [here](https://www.freedesktop.org/software/systemd/man/systemd.time.html#Calendar%20Events).
 
 ## Enable & Start service + timer
+You have to do both `start` **and** `enable` a timer:
 
     systemctl enable serviceName.service timerName.timer
     systemctl start serviceName.service timerName.timer
