@@ -8,6 +8,7 @@
       5. [See also](#see-also)
    2. [tar + lz4](#tar--lz4)
       1. [Compress lz4](#compress-lz4)
+      2. [Extract/Decompress lz4](#ExtractDecompress-lz4)
    3. [7zip (`sudo pacman -S p7zip`)](#7zip-sudo-pacman--s-p7zip)
       1. [Usage](#usage)
          1. [Add files to new archive](#add-files-to-new-archive)
@@ -93,6 +94,10 @@ tar cf - /input/path/ | lz4 -6 - /output/archive.tar.lz4
 #                           ^^-- Compression ratio [1; 12]; I only recommend levels from 1 to ~6 (others are slow for the achieved compression ratio)
 ```
 
+### Extract/Decompress lz4
+```bash
+lz4 -d ./input.tar.lz4 | tar xvf -
+```
 
 ## 7zip (`sudo pacman -S p7zip`)
 Personally, I had problems with `7zip` for very large folders (> 500 GiB). I moved to `tar` + `lz4` for such use cases.
