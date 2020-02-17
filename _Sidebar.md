@@ -1,5 +1,5 @@
-# [Home](https://github.com/TeamFlowerPower/kb/wiki)
-# Python 3
+## [Home](https://github.com/TeamFlowerPower/kb/wiki)
+## Python 3
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -52,7 +52,7 @@
 </details>
 
 
-# Linux/bash
+## Linux/bash
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -94,7 +94,7 @@
 </details>
 
 
-# Git
+## Git
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -107,10 +107,10 @@
 </details>
 
 
-# [C/C++](embedded-c)
+## [C/C++](embedded-c)
 
 
-# Video
+## Video
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -121,7 +121,7 @@
 </details>
 
 
-# Misc
+## Misc
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -133,7 +133,7 @@
 </details>
 
 
-# Windows
+## Windows
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -143,7 +143,7 @@
 </details>
 
 
-# SW recommendations
+## SW recommendations
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
@@ -156,7 +156,7 @@
 </details>
 
 
-# (Angular) Dart
+## (Angular) Dart
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
