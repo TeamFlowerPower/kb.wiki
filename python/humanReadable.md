@@ -26,7 +26,7 @@ def toHumanReadable(num, suffix='B'):
     bit_10 = 10
     num_tmp = num
     for prefix in UNIT_PREFIXES:
-        if num_tmp > 1024:
+        if abs(num_tmp) > 1024:
             num_tmp = num_tmp >> bit_10
             count += 1
         else:
