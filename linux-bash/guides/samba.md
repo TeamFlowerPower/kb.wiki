@@ -1,6 +1,7 @@
 **This information is still very sparse and needs to be updated**
 
 # `smb.conf`
+-> `/etc/samba/smb.conf`
 ## Sample config (`smb.conf`)
 ```ini
 # #################################
@@ -72,7 +73,7 @@ smbclient -L <share-domain> -U <usr-name>
 
 
 # Thunar integration for samba network shares
-Install `gvfs-smb`
+Install `gvfs-smb` or `gvfs-bin`
 
 Valid **path for terminal** (after mount) of a network share via `gvfs` (i.e. in a terminal session or in Thunar): `/run/user/1000/gvfs/` (`1000` can differ)
 
