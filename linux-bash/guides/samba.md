@@ -38,12 +38,10 @@ Thes if the config is valid with `testparm`.
 # Samba socket vs. service
 Socket starts demon on first connection; Service: on boot
 
-# Samba services
-```bash
-#################################################################
-# Replace smbd.socket by smbd.service depending on what is used
-#################################################################
+# Start/enable Samba services
+Replace `smbd.socket` by `smbd.service` depending on what is used:
 
+```bash
 # Enable needed services (to be autostarted @reboot)
 systemctl enable nmbd.service smbd.socket
 
@@ -58,8 +56,9 @@ systemctl status nmbd.service smbd.socket
 ```
 
 # Adding a user (for non-public/guest shares)
+Samba has its own user database for access control:
 ```bash
-smbpasswd -a <samba_user>
+smbpasswd -a <new_samba_user>
 ```
     
 You will then be prompted to enter and confirm a password
