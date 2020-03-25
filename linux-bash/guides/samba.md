@@ -78,6 +78,10 @@ smbclient -L <share-domain> -U <usr-name>
 * `guest ok = yes` == `public = yes`
 * `printable`: For printer sharing (otherwise = `no`)
 
+## List current users
+```bash
+sudo smbstatus
+```
 
 # Thunar integration for samba network shares
 Install `gvfs-smb` or `gvfs-bin`
