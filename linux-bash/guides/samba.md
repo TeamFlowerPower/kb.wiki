@@ -1,6 +1,6 @@
 # Installation
 ```bash
-sudo apt-get install samba-common samba 
+sudo apt-get install samba-common samba tdb-tools
 ```
 
 # `smb.conf`
