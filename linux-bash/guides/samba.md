@@ -1,4 +1,7 @@
-**This information is still very sparse and needs to be updated**
+# Installation
+```bash
+sudo apt-get install samba-common samba 
+```
 
 # `smb.conf`
 -> `/etc/samba/smb.conf`
