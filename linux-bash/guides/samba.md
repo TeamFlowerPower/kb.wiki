@@ -60,6 +60,11 @@ Samba has its own user database for access control:
 ```bash
 smbpasswd -a <new_samba_user>
 ```
+
+List samba users:
+```bash
+sudo pdbedit -L -v
+```
     
 You will then be prompted to enter and confirm a password
 
