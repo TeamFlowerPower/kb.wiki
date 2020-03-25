@@ -1,14 +1,14 @@
 # SSH Guide
+Following scenario:
 
-Following scenario: you have one pc (office-pc aka host, now called `earth`) and another mobile pc aka guest (called `spaceship`), you want to access your office pc from
-your mobile pc via `ssh`.
+You have one PC (let's call it host or `server`) and another mobile PC (called `guest`), you want to access your PC from your `guest` via `ssh`.
 
 -----------------------------------------------------------------------------------------------------------
 
 ## Short version
 ### Server (to be accessed)
 1. Install ssh-server: `sudo apt-get install openssh-server` or `sudo pacman -S openssh`
-2. Check ssh-deamon status: `sudo service sshd status` or `systemctl status sshd`
+2. Check ssh-deamon status: `systemctl status sshd`
 
 ### Client (accesser)
 1. DEBIAN-base Systems only: Install ssh-client `sudo apt-get install openssh-client`
@@ -16,13 +16,11 @@ your mobile pc via `ssh`.
 -----------------------------------------------------------------------------------------------------------
 
 ## Initital Setup
-
-First you need ssh-server installed on `earth` via:
+First you need ssh-server installed on `server` via:
 
 ```bash
 # For Debian-based systems
 sudo apt-get install openssh-server
-
 # For Arch-based systems
 sudo pacman -S openssh
 ```
@@ -40,51 +38,48 @@ systemctl status sshd
 systemctrl start sshd
 ```
 
-On your mobile pc, you should have at least installed a ssh-client using:
+On your `guest` you should have at least installed a ssh-client using:
 
 ```bash
 sudo apt-get install openssh-client
 ```
 
-## Preparation `spaceship`
-
-
-On `spaceship` you can now connet to `earth` via ssh:
+## Preparation `guest`
+On `guest` you can now connet to `server` via ssh:
 
 ```bash
 ssh user@earthUrl
 ```
 
-, where `user` is a valid username on `earth` and `earthUrl` is the public url for your earth pc.
+, where `user` is a valid username on `server` and `earthUrl` is the public url for your earth PC.
 
-While testing this command you need to type your password and you will get a ssh-terminal to the `earth` pc.
+While testing this command you need to type your password and you will get a ssh-terminal to the `server` PC.
 
 If you follow the guide you should exit this ssh session using CTRL+d or typing `exit` as command.
 
-## Password-less login
-
-It is annoying to enter all the time your password, ssh has a public key authentification process.
-First you need to generate a public and private key on `spaceship`:
+## Passwordless login
+In order to not enter your password all the time, `ssh` has a **public key authentification** process.
+First you need to generate a public and private key on `guest`:
 
 ```bash
 ssh-keygen
 ```
 
-Your keys are stored in `~/.ssh/`, you were ask to enter a password for your key, it is only needed (for security reasons) if you, e.g. are on a shared pc, but on `spaceship` (your own personal pc) no password should be ok.
+Your keys are stored in `~/.ssh/`, you were ask to enter a password for your key, it is only needed (for security reasons) if you, e.g. are on a shared PC, but on `guest` (your own personal PC) no password should be ok.
 
-After you created the key-pairs, you need to add your public key to `earth`:
+After you created the key-pairs, you need to add your public key to `server`:
 
 ```bash
 ssh-copy-id user@earthUrl
 ```
 
-If everything was succesfully you are now able to ssh without a password to `earth`, just test it:
+If everything was succesfully you are now able to ssh without a password to `server`, just test it:
 
 ```bash
 ssh user@earthUrl
 ```
 
-The file `~/.ssh/authorized_keys` should appear on the host system (`earth`) which contains one line per key followed by `username@computerName`.
+The file `~/.ssh/authorized_keys` should appear on the host system (`server`) which contains one line per key followed by `username@computerName`.
 
 
 ----------------------------------------------
@@ -97,7 +92,7 @@ The file `~/.ssh/authorized_keys` should appear on the host system (`earth`) whi
     * Now try to start your application: `ssh -X <user>@<hostnameOrIP> thunar`
 * sshfs (install it via: `sudo apt-get install sshfs`):
 
-    you can mount folders (via `fullPath`) from `earth` as `localFolder` (must exist) on `spaceship` using:
+    you can mount folders (via `fullPath`) from `server` as `localFolder` (must exist) on `guest` using:
     ```
     sshfs user@earthUrl:/fullPath localFolder
     ```
