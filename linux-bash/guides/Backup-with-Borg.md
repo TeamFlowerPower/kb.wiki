@@ -308,7 +308,7 @@ IOSchedulingClass=2
 IOSchedulingPriority=7
 
 # In case something went wrong during the last backup try to unlock the repository
-ExecStartPre=borg break-lock /mnt/test_2
+ExecStartPre=/usr/bin/borg break-lock /mnt/test_2
 ExecStart=/opt/borg-automation.sh
 ```
 
