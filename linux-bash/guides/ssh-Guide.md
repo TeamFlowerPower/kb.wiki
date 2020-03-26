@@ -100,16 +100,19 @@ The file `~/.ssh/authorized_keys` should appear on the host system (`server`) wh
 ## 2fa ssh
 Assumes that you have google authenticator installed on a mobile device
 
-1. Installation: `yaourt libpam-google-authenticator`
+1. Installation:
+    1. `yaourt libpam-google-authenticator`
+    2. Optional (to display the QR code) `sudo apt-get install libqrencode` (or `qrencode`)
 2. Edit `sudo nano /etc/pam.d/sshd`
     * Add here `auth      required  pam_google_authenticator.so` at the top
 3. Edit `/etc/ssh/sshd_confg`
     * Set `ChallengeResponseAuthentication yes`
 4. Reload sshd service (`systemctl reload sshd.service`)
 5. Generate a key: `google-authenticator` and follow the instructions
-6. Generate a qrcode (or just type in your secret)
-    1. Install `qrencode`
-    2. `qrencode -o- -d 300 -s 10 "otpauth://totp/YOUR_IDENTIFICATION?secret=YOUR_SECRET" | display`
+
+Optional: Generate a qrcode (or just type in your secret) manually:
+1. Install `qrencode`
+2. `qrencode -o- -d 300 -s 10 "otpauth://totp/YOUR_IDENTIFICATION?secret=YOUR_SECRET" | display`
 
 ### Additonal Resources
 * https://wiki.archlinux.org/index.php/Google_Authenticator
