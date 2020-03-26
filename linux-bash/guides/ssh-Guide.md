@@ -101,7 +101,7 @@ The file `~/.ssh/authorized_keys` should appear on the host system (`server`) wh
 Assumes that you have google authenticator installed on a mobile device
 
 1. Installation:
-    1. `yaourt libpam-google-authenticator`
+    1. `yay -S libpam-google-authenticator`
     2. Optional (to display the QR code) `sudo apt-get install libqrencode` (or `qrencode`)
 2. Edit `sudo nano /etc/pam.d/sshd`
     * Add here `auth      required  pam_google_authenticator.so` at the top
