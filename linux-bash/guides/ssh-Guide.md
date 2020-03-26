@@ -116,4 +116,5 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 
 ### Additonal Resources
 * https://wiki.archlinux.org/index.php/Google_Authenticator
-* https://stackoverflow.com/a/38918351/4773274
+* [qrencode command on SO](https://stackoverflow.com/a/38918351/4773274)
+* https://github.com/google/google-authenticator-libpam
