@@ -1,7 +1,7 @@
-# Audio
+## Audio
 * EasyTAG
     * ID-3 Tags (convenient mp3 file tagging)
-* MusicBrainz Picard
+* MusicBrainz Picard (`picard`)
     * Auto audio file tagging (flac, mp3, ...)
     * Supports **acoust ID** (audio fingerprint)
 * Audacity
@@ -13,7 +13,7 @@
 * mpsyt
     * youtube command line player for music and videos uses youtube-dl and mpv for downloading and playing youtube videos
 
-# Video
+## Video
 * kdenlive
     * Video cutting and composing/sequencing
 * mpv
@@ -22,7 +22,7 @@
     * Audio + video playback
 * FFmpeg: can do basically everything you can imagine ;)
 
-# Pictures
+## Pictures
 * Darktable
     * Display RAW images
 * Blender
