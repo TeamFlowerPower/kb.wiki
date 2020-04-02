@@ -7,6 +7,9 @@
     * Disk burning
 * VirtualBox (`virtualbox`)
     * Virtual machines
+    * `sudo pacman -S virtualbox`
+    * Activate kernel modules: `sudo modprobe vboxdrv`
+    * Download (https://www.virtualbox.org/wiki/Downloads) and import in VBox Extensions
 
 ## HDD related
 * badblocks
