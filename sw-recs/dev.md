@@ -12,14 +12,20 @@
     * CSV Table to markdown table conversion (`csvtomd -d ";" ./mytable.csv`)
 
 ## General
-* Sublime Text
-* Microsoft Visual Studio Code
-* Notepad++
+* [Microsoft Visual Studio Code](https://code.visualstudio.com/docs/setup/linux)
+    * `sudo snap install --classic code # or code-insiders`
+    * `sudo pacman -S code`
+* [Notepad++](https://notepad-plus-plus.org/downloads/)
     * [Notepad++ Dracula (dark) theme](https://github.com/dracula/notepad-plus-plus)
+* Sublime Text
 
 ## Python
 * PyCharm
     * IDE
+
+## C/C++
+* QtCreator
+    * General purpose + Qt IDE
 
 ## Dart
 * MS Visual Studio Code + Dart plugin
@@ -28,6 +34,3 @@
 ## R
 * Jupyter Lab + R Kernel
 
-## C/C++
-* QtCreator
-    * General purpose + Qt IDE
