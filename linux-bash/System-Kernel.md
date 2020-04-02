@@ -30,7 +30,7 @@ Get detail information with [`sudo slabtop`](http://man7.org/linux/man-pages/man
 
 ### `.bashrc`
 #### `pacman` autocompletion for packages not working
-- but for everything else. Probably in this case the package `bash-completion` is already installed. *Comment-out the following line in `.bashrc`:
+- but for everything else. Probably in this case the package `bash-completion` is already installed. *Comment-out the following line in `.bashrc`*:
 
 ```bash
 complete -cf sudo
