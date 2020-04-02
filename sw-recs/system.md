@@ -1,24 +1,24 @@
-# System
-* GParted
+## System
+* GParted (`gparted`)
     * Disk patitioning
-* VerCrypt
+* VerCrypt (`veracrypt`)
     * File + disk encryption
 * k3b
     * Disk burning
-* VirtualBox
+* VirtualBox (`virtualbox`)
     * Virtual machines
-* GSmartControl
-    * check smart values of harddrives
 
-# HDD related
+## HDD related
 * badblocks
     * checks for badblocks of a harddrive
+* GSmartControl
+    * check smart values of harddrives
 * testdisk
     * data recovery tool
 * Konqueror
     * Has a nice file size view (tree map)
 
-# Network
+## Network
 * Wireshark
     * Analyse network traffic
 * Zenmap
