@@ -132,6 +132,13 @@ git commit -m 'Initial commit with contributors'   # -m : message; -a : all (Tel
 git push origin master    # origin: default remote by git clone, master: default branch; push either by remote(origin master) or url(git@github.com:git/git.git master)
 ```
 
+You can do an interactive commit with:
+```bash
+git commit -p
+```
+-> You might want to select only parts of the file to be committed. For the available commands see the [table below](#stashing):
+
+
 ## Stashing
 You may have changes that you want to "save" for later. Git stash works like a stack.
 
