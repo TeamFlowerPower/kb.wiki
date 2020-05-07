@@ -19,7 +19,7 @@ If you use the second approach make sure that the filename starts with two digit
 Add a line in the config file:
 
 ```bash
-vm.vfs_cache_pressure=40
+vm.vfs_cache_pressure=15
 ```
 
 Get detail information with [`sudo slabtop`](http://man7.org/linux/man-pages/man1/slabtop.1.html) (`dentry` and `*inode_cache` are what we are looking for).
