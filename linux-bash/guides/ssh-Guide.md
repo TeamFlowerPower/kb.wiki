@@ -59,7 +59,7 @@ If you follow the guide you should exit this ssh session using CTRL+d or typing 
 
 ## Passwordless login
 In order to not enter your password all the time, `ssh` has a **public key authentification** process.
-First you need to generate a public and private key on `guest`:
+All following steps have to be done **on the `guest`** system. First you need to generate a public and private key:
 
 ```bash
 ssh-keygen
@@ -79,7 +79,7 @@ If everything was succesfully you are now able to ssh without a password to `ser
 ssh user@earthUrl
 ```
 
-The file `~/.ssh/authorized_keys` should appear on the host system (`server`) which contains one line per key followed by `username@computerName`.
+The file `~/.ssh/authorized_keys` should appear **on the host system (`server`)** which contains one line per key followed by `username@computerName`.
 
 
 ----------------------------------------------
