@@ -37,3 +37,8 @@ complete -cf sudo
 ```
 
 Log-off and on again (`source ~/.bashrc` will not work here).
+
+## Performance
+### Perf
+* [perf cheat sheet](https://jvns.ca/perf-cheat-sheet.pdf)
+* [perf in-depth -> BPF Performance Tools](http://www.brendangregg.com/perf.html)
