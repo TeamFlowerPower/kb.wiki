@@ -42,3 +42,4 @@ Log-off and on again (`source ~/.bashrc` will not work here).
 ### Perf
 * [perf cheat sheet](https://jvns.ca/perf-cheat-sheet.pdf)
 * [perf in-depth -> BPF Performance Tools](http://www.brendangregg.com/perf.html)
+* [Video: Linux Tracing using perf in 15min](http://www.brendangregg.com/blog/2016-12-27/linux-tracing-in-15-minutes.html)
