@@ -129,6 +129,7 @@
 * [General](misc)
 * [FOSS](foss)
 * [Travis CI](travis-ci)
+* [VirtualBox/vbox](vbox)
 
 </details>
 
