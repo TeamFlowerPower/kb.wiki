@@ -7,6 +7,7 @@ sudo mkdir /mnt/tmp
 sudo /usr/share/virtualbox/VBoxGuestAdditions.iso /mnt/tmp
 cd /mnt/tmp
 sudo ./VBoxLinuxAdditions.run
+reboot
 ```
 
 -> for other methods see [here](https://askubuntu.com/questions/22743/how-do-i-install-guest-additions-in-a-virtualbox-vm)
