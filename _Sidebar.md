@@ -69,6 +69,7 @@
 * [ffmpeg Guide](ffmpegGuide)
 * [imagemagick](imagemagick)
 * [ghostscript (PDF compression, ...)](ghostscript)
+* [Music streaming setup](music-streaming-setup)
 * [rsync](rsync)
 * [samba](samba)
 * [sed](sed)
