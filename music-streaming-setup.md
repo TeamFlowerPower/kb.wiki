@@ -111,17 +111,18 @@ Almost done!
 
 ympd.service:
 
-    ::ini
-    [Unit]
-    Description=ympd (music streaming web front-end)
-    After=mpd.service network.target
+```ini
+[Unit]
+Description=ympd (music streaming web front-end)
+After=mpd.service network.target
 
-    [Service]
-    Type=simple
-    ExecStart=/usr/bin/ympd
+[Service]
+Type=simple
+ExecStart=/usr/bin/ympd
 
-    [Install]
-    WantedBy=multi-user.target
+[Install]
+WantedBy=multi-user.target
+```
 
 ----------------------------------------------------
 # MPC
