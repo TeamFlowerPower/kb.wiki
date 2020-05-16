@@ -147,9 +147,9 @@ I wanted to use Ogg since the ratio qulity/bitrate is slightly better; therefore
 
 ```
 Switch	VBR target(kbit/s)  VBR range (kbit/s)
--q 0	~64	                ~64 – ~80
--q 1	~80	                ~80 – ~96
--q 2	~96	                ~96 – ~112
+-q 0	~64	            ~64  – ~80
+-q 1	~80	            ~80  – ~96
+-q 2	~96	            ~96  – ~112
 -q 3	~112	            ~112 – ~128
 -q 4	~128	            ~128 – ~160
 -q 5	~160	            ~160 – ~192
@@ -163,12 +163,12 @@ Switch	VBR target(kbit/s)  VBR range (kbit/s)
 ## [MP3 quality levels](http://wiki.hydrogenaud.io/index.php?title=LAME#Recommended_settings_details)
 
 ```
-Switch      Preset	            Target          Typical
-                                bitrate [Kbps]	bitrate [Kbps]
--b 320	    --preset insane	    320	            320
--V 0	    --preset extreme	~240	        220–260
+Switch      Preset	            Target              Typical
+                                    bitrate [Kbps]	bitrate [Kbps]
+-b 320	    --preset insane	     320 	        320
+-V 0	    --preset extreme	    ~240	        220–260
 -V 1		                    ~220	        190–250
--V 2	    --preset standard	~190	        170–210
+-V 2	    --preset standard       ~190	        170–210
 -V 3		                    ~170	        150–195
 -V 4	    --preset medium	    ~160	        140–185
 -V 5		                    ~130	        120–150
