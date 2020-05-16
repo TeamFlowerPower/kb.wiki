@@ -38,7 +38,7 @@ Sidenote: you may be more happy using Mopidy if you only want to stream locally 
 
 -> Continue with the *Streaming with MPD* section https://wiki.archlinux.org/index.php/Icecast.
 
-Icecast webpage: http://<hostname>:8000/
+Icecast webpage: `http://<hostname>:8000/`
 
 * Sidenotes mainly related to the config file: [`/etc/icecast.xml` or `/etc/icecast2/icecast.xml`](http://www.icecast.org/docs/icecast-trunk/config_file/)
     * *Source* is your "player" (MPD, Mixxx, ...)
