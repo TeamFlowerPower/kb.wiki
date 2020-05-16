@@ -34,15 +34,23 @@ Sidenote: you may be more happy using Mopidy if you only want to stream locally 
 1. Install the `icecast2` package. Follow the instructions of the installer for configuration.
 2. Edit `/etc/icecast2/icecast.xml` (You want `<location>`, `<admin>`, increase `<sources>`)
     1. The default mount point is `stream`. Only enable it in the settings if advanced options are needed
-3. Start and enable the icecast server: `systemctl start icecast`, `systemctl enable icecast`
+3. Start and enable the icecast server: `systemctl start icecast`, `systemctl enable icecast` or `sudo /etc/init.d/icecast2 start` etc.
 
 -> Continue with the *Streaming with MPD* section https://wiki.archlinux.org/index.php/Icecast.
 
+Icecast webpage: http://<hostname>:8000/
+
 * Sidenotes mainly related to the config file: [`/etc/icecast.xml` or `/etc/icecast2/icecast.xml`](http://www.icecast.org/docs/icecast-trunk/config_file/)
-    * Source is your "player" (MPD, Mixxx, ...)
-    * Relay nodes are relevant for more complex (yes, it can get even more complex ;) ) scenarios
-    * The admin part should be self-explanatory (if not: navigate to your (local) icecast server website)
-* Then, `start` and `enable` the icecast server (`systemctl start icecast.service`, ...)
+    * *Source* is your "player" (MPD, Mixxx, ...)
+    * *Relay* nodes are relevant for more complex (yes, it can get even more complex ;) ) scenarios
+    * The *admin* part should be self-explanatory (if not: navigate to your (local) icecast server website)
+
+At this point you could already start streaming (from Mixxx for instance):
+
+* Host = IP/DNS or your icecast server
+* Mount = `stream`
+* Login = `source`
+* Password = your password defined during installation
 
 #### MPD
 Basically I followed this: https://wiki.archlinux.org/index.php/Music_Player_Daemon
