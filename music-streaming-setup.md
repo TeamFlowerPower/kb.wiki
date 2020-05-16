@@ -23,7 +23,7 @@ Sidenote: you may be more happy using Mopidy if you only want to stream locally 
     * I used [ympd](https://www.ympd.org/)
     * Alternatives
         * [O!MPD](http://ompd.pl/configuration) looks really great, however I was to lazy to set up an apache webserver
-        * [Bragi-MPD](https://github.com/bobboau/Bragi-MPD
+        * [Bragi-MPD](https://github.com/bobboau/Bragi-MPD)
         * [Simpd](https://github.com/othmar52/slimpd): looks very fance (I find a bit like Soundcloud); BUT a loooot to set-up :(
 * Using the Icecast2 allows us to feed the stream (or many streams) by any capable player (examples can be found in the flowchart above)
 * Any listener can stream from the Icecast2 server (like a HiFi receiver, VLC player, web-based player, ...)
