@@ -31,13 +31,14 @@ Sidenote: you may be more happy using Mopidy if you only want to stream locally 
 
 ### Doing
 #### Icecast2 server
-Basically I followed this: https://wiki.archlinux.org/index.php/Icecast and the *Streaming with MPD* section.
-
 1. Install the `icecast2` package. Follow the instructions of the installer for configuration.
 2. Edit `/etc/icecast2/icecast.xml` (You want `<location>`, `<admin>`, increase `<sources>`)
+    1. The default mount point is `stream`. Only enable it in the settings if advanced options are needed
+3. Start and enable the icecast server: `systemctl start icecast`, `systemctl enable icecast`
 
+-> Continue with the *Streaming with MPD* section https://wiki.archlinux.org/index.php/Icecast.
 
-* Sidenotes mainly related to the config file: [`/etc/icecast.xml`](http://www.icecast.org/docs/icecast-trunk/config_file/)
+* Sidenotes mainly related to the config file: [`/etc/icecast.xml` or `/etc/icecast2/icecast.xml`](http://www.icecast.org/docs/icecast-trunk/config_file/)
     * Source is your "player" (MPD, Mixxx, ...)
     * Relay nodes are relevant for more complex (yes, it can get even more complex ;) ) scenarios
     * The admin part should be self-explanatory (if not: navigate to your (local) icecast server website)
