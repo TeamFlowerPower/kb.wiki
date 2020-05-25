@@ -4,9 +4,10 @@
 1. `pip install wheel` (for `bdist_wheel`)
 1. `python setup.py sdist bdist_wheel`
 1. `pip install twine`
-1. `twine upload --repository-url https://test.pypi.org/legacy/ dist/*` (in order to upload to pip database (**in this case to pip's TEST database**)
-1. `twine upload dist/*` (in order to upload to the **REAL** pip database)
-
+1. Generate pacakages: `python setup.py sdist bdist_wheel`
+1. Upload
+    1. pip's TEST database: `twine upload --repository-url https://test.pypi.org/legacy/ dist/*` (in order to upload to pip database (**in this case to pip's TEST database**)
+    1. pip's REAL database: `twine upload dist/*` (in order to upload to the **REAL** pip database)
 
 Additional information:
 
