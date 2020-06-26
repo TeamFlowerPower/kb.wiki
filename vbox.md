@@ -4,7 +4,7 @@
 ```bash
 sudo apt-get install virtualbox-guest-additions-iso
 sudo mkdir /mnt/tmp
-sudo /usr/share/virtualbox/VBoxGuestAdditions.iso /mnt/tmp
+sudo mount /usr/share/virtualbox/VBoxGuestAdditions.iso /mnt/tmp
 cd /mnt/tmp
 sudo ./VBoxLinuxAdditions.run
 reboot
