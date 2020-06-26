@@ -19,6 +19,15 @@ Using [stages](https://docs.travis-ci.com/user/build-stages/) you generally want
 # Travis CLI
 Not on Windows users: I never managed to get that working on Windows (like encrypting a password for deployment). Just use a Linux virtual machine.
 
+## Encrypt secret
+```bash
+/home/marcel/.gem/ruby/2.6.0/gems/travis-1.8.9/bin/travis encrypt "<data to encrypt>" -r <GitHub user or organisation>/repo
+Please add the following to your .travis.yml file:
+
+  secure: "<some long hash>"
+
+Pro Tip: You can add it automatically by running with --add.
+```
 
 # A complex Travis config
 
