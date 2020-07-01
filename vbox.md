@@ -17,3 +17,14 @@ Add user to `vboxsf` group:
 ```bash
 sudo usermod -G vboxsf -a <uname>
 ```
+
+## @Windows 10
+Hyper-V causes a lot of trouble with VirtualBox. Go to **Turn Windows Features on or of** an **disable**:
+
+* `Containers`
+* `Hyper-V` (note that this might be enabled from time to time by other software automatically)
+* `Virtual Machine Platform`
+
+(`Windows Sandbox` never caused problems for me and can stay enabled)
+
+When this does not work and you still get the error `WHvSetupPartition failed - VERR_NEM_VM_CREATE_FAILED` try running: `bcdedit /set hypervisorlaunchtype off`
