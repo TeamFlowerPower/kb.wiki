@@ -19,7 +19,7 @@ sudo usermod -G vboxsf -a <uname>
 ```
 
 ## @Windows 10
-Hyper-V causes a lot of trouble with VirtualBox. Go to **Turn Windows Features on or of** an **disable**:
+Hyper-V causes a lot of trouble with VirtualBox. Go to **Turn Windows Features on or of** and **disable**:
 
 * `Containers`
 * `Hyper-V` (note that this might be enabled from time to time by other software automatically)
