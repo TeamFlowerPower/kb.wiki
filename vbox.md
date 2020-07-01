@@ -23,8 +23,7 @@ Hyper-V causes a lot of trouble with VirtualBox. Go to **Turn Windows Features o
 
 * `Containers`
 * `Hyper-V` (note that this might be enabled from time to time by other software automatically)
-* `Virtual Machine Platform`
 
-(`Windows Sandbox` never caused problems for me and can stay enabled)
+(`Windows Sandbox` never caused problems for me and can stay enabled); Do **not** deactivate `Virtual Machine Platform` and `Windows Hypervisor Platform` if you use WSL(2)
 
 When this does not work and you still get the error `WHvSetupPartition failed - VERR_NEM_VM_CREATE_FAILED` try running: `bcdedit /set hypervisorlaunchtype off`
