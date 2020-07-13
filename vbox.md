@@ -29,3 +29,12 @@ Hyper-V causes a lot of trouble with VirtualBox. Go to **Turn Windows Features o
 (`Windows Sandbox` never caused problems for me and can stay enabled); Do **not** deactivate `Virtual Machine Platform` and `Windows Hypervisor Platform` if you use WSL2 -> however then VirtualBox will not work anymore)
 
 When this does not work and you still get the error `WHvSetupPartition failed - VERR_NEM_VM_CREATE_FAILED` try running: `bcdedit /set hypervisorlaunchtype off` (if WSL(2) is not working (but VirtualBox will probably not work then) try `bcdedit /set hypervisorlaunchtype auto start` then reboot)
+
+## Use DNS resolution of host system (-> i.e. sites only accessible via VPN network, ...)
+```bash
+# Get VM names
+VBoxManage list runningvms
+# Activate host DNS resolver
+VBoxManage modifyvm "<vm-name>" --natdnshostresolver1 on
+```
+Unter Windows it is `VBoxManage.exe` which can be found in the VirtualBox installation folder.
