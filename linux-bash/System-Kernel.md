@@ -43,3 +43,9 @@ Log-off and on again (`source ~/.bashrc` will not work here).
 * [perf cheat sheet](https://jvns.ca/perf-cheat-sheet.pdf)
 * [perf in-depth -> BPF Performance Tools](http://www.brendangregg.com/perf.html)
 * [Video: Linux Tracing using perf in 15min](http://www.brendangregg.com/blog/2016-12-27/linux-tracing-in-15-minutes.html)
+
+## XFCE
+### Disable `Alt + left mouse button` to drag windows
+Open `Settings Editor` (or via `xfce4-settings-manager` in terminal) -> `xfwm4` -> Find `easy_click` and empty the string (do **NOT** click on reset)
+
+If you did click reset you can add it again by adding a new entry `/general/easy_click`; type=`Ssring`.
