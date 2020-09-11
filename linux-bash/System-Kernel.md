@@ -46,6 +46,6 @@ Log-off and on again (`source ~/.bashrc` will not work here).
 
 ## XFCE
 ### Disable `Alt + left mouse button` to drag windows
-Open `Settings Editor` (or via `xfce4-settings-manager` in terminal) -> `xfwm4` -> Find `easy_click` and empty the string (do **NOT** click on reset)
+Open `Settings Editor` (or via `xfce4-settings-manager` in terminal) -> `xfwm4` -> Find `easy_click` and empty the string (do **NOT** click on reset).
 
 If you did click reset you can add it again by adding a new entry `/general/easy_click`; type=`Ssring`.
