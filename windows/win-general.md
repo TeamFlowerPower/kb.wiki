@@ -1,12 +1,12 @@
 This page addresses mainly Windows 10
 
-# Locations & Paths
+## Locations & Paths
 * **UUID**s for mounted drives: execute the `mountvol` command (after the help all drives will be shown)
 * **Start menu entries**
     * ALL Users: `C:\ProgramData\Microsoft\Windows\Start Menu`
     * Current User: `%appdata%\Microsoft\Windows\Start Menu`
 
-# Prevent all windows from being minimised by mouse gesture (window shaking)
+## Prevent all windows from being minimised by mouse gesture (window shaking)
 This is probably the most annoying Windows feature in existence. You move a window and accidentally all other windows get minimised. Afterwards you see yourself shaking windows for a few minutes (you want your windows back "unminimised" and in their previous position) since this feature almost never works when it is deliberately wanted.
 
 You can change this by **local group policy**:
@@ -15,17 +15,25 @@ You can change this by **local group policy**:
 2. In the tree view go to: `User Configuration` > `Administrative Templates` > `Desktop`
 3. **Enable** `Turn off Aero Shake window minimizing mouse gesture`
 
+## Windows clock: show seconds
+1. Open `regedit.exe`
+2. Go to `Computer\HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced`
+3. In `Advanced` add a new entry (`DWORD (32-bit) Value`)
+    1. Named `ShowSecondsInSystemClock`
+    2. Value: `1`
+4. Sign out and sign back in again
 
-# Environment Variables
-## Update within a PS (PowerShell) and Chocolatey without closing it
+
+## Environment Variables
+### Update within a PS (PowerShell) and Chocolatey without closing it
 If you have [Chocolatey](https://chocolatey.org/) installed just type `RefreshEnv` (**NOT** `choco  RefreshEnv`).
 
-## Get variable
+### Get variable
 ```
 PS > $env:Path
 ```
 
-## Set variable
+### Set variable
 ```
 PS > $env:Path = "<string containing the PATH variables>"
 
@@ -33,15 +41,15 @@ PS > $env:Path = "<string containing the PATH variables>"
 PS > $env:TEAMS = $env:TEAMS + "<new path>"
 ```
 
-## Delete variable
+### Delete variable
 Assigning an empty string deletes it.
 
 ```
 PS > $env:Path = ''
 ```
 
-# Mount a network drive as different user
-## List all network shares
+## Mount a network drive as different user
+### List all network shares
 
 ```
 > net use
@@ -56,12 +64,12 @@ OK                       \\server\mynet                      Microsoft Windows N
 The command completed successfully.
 ```
 
-## Mount network share as user
+### Mount network share as user
 ```
 > net use K: \\myserver\path\to\network\share /USER:<DOMAIN>\<USR>
 #         ^^---- mount point
 ```
-## Troubleshooting
+### Troubleshooting
 If the following error occurs:
 
 ```text
