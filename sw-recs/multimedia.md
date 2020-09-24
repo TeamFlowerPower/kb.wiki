@@ -31,3 +31,5 @@
     * Create 2D vector graphics
 * The GIMP
     * Create 2D pixel graphics
+* [Weasis](https://nroduit.github.io/en/)
+    * Read DICOM files (2D/3D, measurement, ...)
