@@ -31,6 +31,7 @@
     3. [Merge branches](#merge-branches)
         1. [Merge master into feature branch (update feature with master's state)](#merge-master-into-feature-branch-update-feature-with-masters-state)
     4. [Delete branch](#delete-branch)
+    5. [Clean-up local branches deleted on remote](#clean-up-local-branches-deleted-on-remote)
 7. [Submodules](#submodules)
     1. [Add a git submodule](#add-a-git-submodule)
     2. [Get submodule contents after super repo checkout](#get-submodule-contents-after-super-repo-checkout)
