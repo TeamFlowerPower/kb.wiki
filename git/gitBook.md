@@ -328,6 +328,12 @@ git merge feature master
 git branch -d <branchName>
 ```
 
+## Clean-up local branches deleted on remote
+Delete all branches that are deleted on the remote server
+```
+git fetch --prune
+```
+
 -------------------------------------
 # Submodules
 The repository ("super repo") pulling the submodules can be seen as a meta repository. It **only** holds the commit ID's of its submodules (and possibly files that are checke into the super repo like in any other repository).
