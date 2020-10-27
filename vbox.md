@@ -2,9 +2,18 @@
 ## Install guest additions
 
 ```bash
+# (X)Ubuntu
 sudo apt-get install virtualbox-guest-additions-iso
+# Arch-based
+sudo pacman -S virtualbox-guest-iso
+
 sudo mkdir /mnt/tmp
+
+# (X)Ubuntu
 sudo mount /usr/share/virtualbox/VBoxGuestAdditions.iso /mnt/tmp
+# Arch-based
+sudo mount /usr/lib/virtualbox/additions/VBoxGuestAdditions.iso /mnt/tmp
+
 cd /mnt/tmp
 sudo ./VBoxLinuxAdditions.run
 reboot
