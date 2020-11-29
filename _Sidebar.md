@@ -23,8 +23,7 @@
 
 * [Std lib](stdlib)
 * [pip](pip3)
-* [Pretty print JSON](prettyPrintJson)
-* [Local virt env (venv)](local_virtual_environment)
+* [Local virt env (venv)](localVirtEnv)
 * [Regex cheat sheet](regex-cheat-sheet)
 * [Call graphs & UML class diagrams](callGraphsUMLdiagrams)
 * [Links + Libs](python_links_and_nice_libs)
@@ -36,7 +35,6 @@
 <summary>Libs</summary>
 
 * [Argument parsing](argumentParsing)
-* [Dict 2 class](dict2class)
 * [Hashlib](hashlib)
 * [Multi processing](multiProcExample)
 * [Pandas](aPandaStepAhead)
@@ -44,7 +42,7 @@
 * [pytest](pytest)
 * [Selenium](selenium)
 * [SQLite3](sqlite3_example)
-* [String .format()](py_str_format)
+* [String formatting](strFormatting)
 * [Unit tests](unittests)
 
 </details>
