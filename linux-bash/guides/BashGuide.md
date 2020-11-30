@@ -111,6 +111,20 @@ res=$(noParams)
 # res = "blah"
 ```
 
+## Traps / traptest
+Prints and increments counter until `Ctrl-c` is pressed. Interesting for clean-up actions when an error occured. Kill with: `kill -s SIGKILL <PID>`.
+
+```bash
+counter="0"
+trap "echo \$((counter++))" SIGINT SIGTERM
+echo "PID is $$"
+
+while :
+do
+	sleep 3
+done
+```
+
 --------------------------------------------------------------------------------------
 
 

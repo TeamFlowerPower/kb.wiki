@@ -1,13 +1,20 @@
 # Content
 1. [Content](#content)
 2. [ddrescue](#ddrescue)
-3. [Print files with prefixed line numbers with `grep`](#print-files-with-prefixed-line-numbers-with-grep)
-4. [Full-text search](#full-text-search)
-5. [Easy table generation for markdown](#easy-table-generation-for-markdown)
-6. [Explore disk usage](#explore-disk-usage)
-7. [diff's](#diffs)
-8. [Find execute](#find-exec)
-9. [Wacom Intuos Dual Monitor Config (Offset)](#wacom-dual-monitor-config)
+3. [`grep`](#grep)
+4. [Easy table generation for markdown](#easy-table-generation-for-markdown)
+5. [Explore disk usage](#explore-disk-usage)
+6. [diff's](#diffs)
+7. [Find execute](#find-exec)
+8. [Wacom Intuos Dual Monitor Config (Offset)](#wacom-dual-monitor-config)
+9.  [Columnise console/bash output](#columnise-consolebash-output)
+10. [Recursive/partial copy - `cp`](#recursivepartial-copy---cp)
+11. [Linux `cut`](#cut)
+12. [Get date/time](#get-datetime)
+13. [Password generators](#password-generators)
+14. [Get abs. filepath](#readlink)
+15. [Tee; split outputs](#tee)
+16. [Find path of executables](#get-path-of-executable)
 
 ------------------------
 
@@ -34,13 +41,39 @@ ddrescue -d -r 3 -b 2048 /dev/sr1 /media/sdd1/mystuff.iso /media/sdd1/mystuff.lo
 For more info: https://html5.litten.com/how-to-fix-recover-data-from-a-scratched-or-damaged-cd-or-dvd/
 
 
-## Print files with prefixed line numbers with `grep`
+## grep
+Print lines matching a pattern. If no files are specified, **or if `-` is given, grep searches standard input**.
+
+### Interesting options
+#### Invert match (exclude)
+```
+-v "THISwillBEexcluded"
+```
+
+### Treat binary files as text
+In case you have binaries with some bits of text in it you wish to search
+```
+-e
+```
+
+### Extended regular expresions
+This is shorter:
+```bash
+find . -type f | grep -vE ".dep|.dla|.bat" 
+```
+
+Instead of:
+```bash
+find . -type f | grep -v ".dep" | grep -v ".dla" | grep -v ".bat"
+```
+
+### Print files with prefixed line numbers with `grep`
 ```bash
 # Print files with prefixed line numbers
 grep -n "." ./myFile.json
 ```
 
-## Full-text search
+### Full-text search
 Performs a full text search recursivly in current folder 
 
 ```bash
@@ -104,10 +137,183 @@ find ./ -iname "*:*" -exec perl-rename -n 's/:/-/' {} \;
 ```
 For perl substitute patterns see also https://perldoc.perl.org/perlre.html.
 
-## Wacom Dual Monitor Config
+## Wacom dual monitor config
 Say your monitor is right to your other (main) display and you only want to use your graphics tablet on your right monitor:
 
 ```bash
 #!/bin/bash
 xsetwacom --set 20 MapToOutput "2560x1440+1920+0"
+```
+
+## Columnise console/bash output
+```bash
+$ printf "flah ;klj jk;lj " | column -t -s ";"
+flah   klj jk  lj
+```
+
+* `-t` : creates a table
+* `-s` : separator
+
+
+## Recursive/partial copy - `cp`
+```
+cp -r --parents ./source ./dest
+```
+	
+* `--parents` : Copies only folders needed until file
+* `-r` : recursive - copies every file (found left and right) in this path
+
+
+## `cut`
+Extract/cut information column-wise.
+
+### Usage
+Input file:
+
+```text
+## text.txt ##
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/bin/sh
+bin:x:2:2:bin:/bin:/bin/sh
+…
+```
+
+Example usage:
+
+```bash
+$ cut -d : -f 1 text.txt
+root
+daemon
+bin
+…
+```
+
+### Useful options
+* `-c`, `--characters=LIST`   select only these characters
+* `-d`, `--delimiter=DELIM`   use DELIM instead of TAB for field delimiter
+* `-f`, `--fields=LIST`       select only these fields;  also print any line that contains no delimiter character, unless the -s option is specified
+* `-s`, `--only-delimited`    do not print lines not containing delimiters
+* `--output-delimiter=STRING`  use STRING as the output delimiter the default is to use the input delimiter
+
+
+## Get date/time
+```bash
+$ date +%F\ %T
+2018-05-15 16:50:11
+```
+
+## Password generators
+### `apg`
+Generates random and *memorisable* passwords:
+
+Sample output:
+```bash
+$ apg
+Please enter some random data (only first 16 are significant)
+(eg. your old password):>
+ust1Glayduf (ust-ONE-Glayd-uf)
+ojNumhis6 (oj-Num-his-SIX)
+RemkibIr4 (Rem-kib-Ir-FOUR)
+QuicHap7 (Quic-Hap-SEVEN)
+MulOcnowit2 (Mul-Oc-now-it-TWO)
+yegEkEc6 (yeg-Ek-Ec-SIX)
+```
+
+### `pwgen`
+An alternative ist `pwgen`:
+
+```bash
+$ pwgen 40
+shee8joM5zeic8iohoosohrahfimi3aer9OazuCh
+Food1olei6feeghohHeneechaiTifaiz9Eighaec
+```
+
+## `readlink`
+Get an absolute path of a file:
+
+```bash
+readlink -f file.txt
+```
+
+## `tee`
+Double output to file (>> to stdout, .. + file) (name comes from T-Splitter used in plumbing):
+
+```bash
+ls -l / | tee out.file | grep b
+# __>>__________v>__________>>____
+#               vv
+#               vv
+#           out.file
+```
+
+## `touch`
+"Touch" file access.
+
+* Changes date to `now`
+* Creates empty file if not existing -> This is a very convenient side-effect
+
+```bash
+touch -c <filename>
+```
+    
+* `-c` : Do not create new files
+
+
+## [watch](http://www.linfo.org/watch.html)
+Execute commands periodically:
+
+```text
+watch [options] command
+Options (extract):
+    -c, --color                            interpret ANSI color and style sequences
+    -d, --differences[=<permanent>]        highlight changes between updates
+    -n, --interval <secs>  seconds to wait between updates
+    -p, --precise          attempt run command in precise intervals
+    -t, --no-title         turn off header
+```
+
+### Example 1
+Print every second the current second ;)
+
+```bash
+$ watch -n 1 -pd 'date +%S'        # Clears screen after execution
+Every 1.0s: date +%S                                                                                                                 PZI13774: Thu Aug 10 13:16:42 2017
+
+42
+```
+
+## Example 2
+Monitor files in folder (>> monitor `ls`). For instance you copy something using `rsync` and want to check whats already copied.
+
+```
+watch ls
+```
+
+
+## Get path of executable
+Find paths of executables
+
+```bash
+$ whereis gparted
+gparted: /usr/bin/gparted /usr/share/man/man8/gparted.8.gz
+$ whereis cp
+cp: /usr/bin/cp /usr/share/man/man1/cp.1p.gz /usr/share/man/man1/cp.1.gz
+```
+or:
+```bash
+$ which cp
+/bin/cp
+```
+
+## `xargs`
+`xargs` reads items from  the  standard  input, delimited by blanks and executes the command (default is `/bin/echo`) one or more times with any initial arguments followed by items read from standard input.
+```bash
+command1 | xargs [options] [command2]
+```
+
+### Example
+Find files in the current directory, exclude some file endings (using `grep`) and output each file content using `cat`:
+
+```bash
+find . -type f | grep -vE ".dep|.dla|.bat" | xargs cat
 ```

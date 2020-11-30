@@ -8,11 +8,9 @@
 
 * [stg7 python snippets](Unsorted-List-of-Python-Snippets)
 * [Coloured console output](colour)
-* [File timestamp template](open-write-file-with-timestamp)
 * [Gmailer](send_email)
 * [Human readable](humanReadable)
 * [SCout (aka pypiscout)](https://github.com/holzkohlengrill/SCout)
-* [Tree print from lists](treePlot)
 * [Performance](python-performance)
 
 </details>
@@ -21,7 +19,7 @@
 <details open>
 <summary>General</summary>
 
-* [Std lib](stdlib)
+* [Std lib / imports](stdlib)
 * [pip](pip3)
 * [Local virt env (venv)](localVirtEnv)
 * [Regex cheat sheet](regex-cheat-sheet)
