@@ -104,7 +104,14 @@
 </details>
 
 
-### [C/C++](embedded-c)
+### C/C++
+<details open>
+<summary><sup>(un)fold</sub></summary>
+
+* [(Embedded) C/C++](embedded-c)
+* [CMake](CMake)
+
+</details>
 
 
 ### Video
@@ -127,6 +134,7 @@
 * [FOSS](foss)
 * [Travis CI](travis-ci)
 * [VirtualBox/vbox](vbox)
+* [Yocto Linux](yocto)
 
 </details>
 
