@@ -47,3 +47,6 @@ VBoxManage list runningvms
 VBoxManage modifyvm "<vm-name>" --natdnshostresolver1 on
 ```
 Unter Windows it is `VBoxManage.exe` which can be found in the VirtualBox installation folder.
+
+## Make current dynamic VM disk smaller (release non-zeroed free memory)
+See this guide: https://www.howtogeek.com/312883/how-to-shrink-a-virtualbox-virtual-machine-and-free-up-disk-space/
