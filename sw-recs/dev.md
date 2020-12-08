@@ -6,6 +6,7 @@
 * Meld
     * File comparisons + up to 3-way merges
 * [ReText](https://github.com/retext-project/retext) (`pip3 install pyqt5 markups markdown docutils pyenchant ReText`)
+    * **Meanwhile VS Code offers better markdown support** (very unfortunate for this great project)
     * Advanced markdown editing, pdf export, ...
     * All extensions: `extra,abbr,attr_list,def_list,fenced_code,footnotes,tables,smart_strong,admonition,codehilite,headerid,meta,nl2br,sane_lists,smarty,toc,wikilinks`
 * [csvtomd](https://github.com/mplewis/csvtomd) (`pip3 install csvtomd`)
@@ -34,3 +35,5 @@
 ## R
 * Jupyter Lab + R Kernel
 
+## Embedded Development
+* [Saleae logic analyser software](https://www.saleae.com/downloads/)
