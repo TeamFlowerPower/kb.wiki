@@ -15,6 +15,7 @@
 14. [Get abs. filepath](#readlink)
 15. [Tee; split outputs](#tee)
 16. [Find path of executables](#get-path-of-executable)
+17. [curl][#curl]
 
 ------------------------
 
@@ -316,4 +317,47 @@ Find files in the current directory, exclude some file endings (using `grep`) an
 
 ```bash
 find . -type f | grep -vE ".dep|.dla|.bat" | xargs cat
+```
+
+
+## curl
+### Proxy
+Configuration if you are behind a proxy server:
+
+```bash
+# ~/.curlrc
+proxy = 192.0.2.111:2222
+proxy-user = "<uname>:<password>"
+```
+
+### netrc
+Allow different logins for destination/machine/sites:
+```bash
+# ~/.netrc
+machine url.or.ip.org
+	login <uname>
+	password <password>
+
+machine 192.168.0.123
+	login <uname>
+	password <password>
+```
+
+
+## wget
+Credentials for `wget`:
+
+```bash
+# Tell wget that it should use a proxy
+use_proxy=yes
+
+http_proxy=http://<uname>:<password>@192.0.1.123:1234
+https_proxy=https://<uname>:<password>@192.0.1.123:1234
+
+proxy_user=<uname>
+proxy_password=<password>
+
+# Credentials for access
+http_user=<uname>
+http_password=<password>
 ```
