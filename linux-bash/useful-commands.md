@@ -15,7 +15,7 @@
 14. [Get abs. filepath](#readlink)
 15. [Tee; split outputs](#tee)
 16. [Find path of executables](#get-path-of-executable)
-17. [curl][#curl]
+17. [curl](#curl)
 
 ------------------------
 
