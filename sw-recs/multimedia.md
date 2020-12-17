@@ -4,6 +4,7 @@
 * MusicBrainz Picard (`picard`)
     * Auto audio file tagging (flac, mp3, ...)
     * Supports **acoust ID** (audio fingerprint)
+    * [Settings](https://picard-docs.musicbrainz.org/en/faq/faq_config.html) stored here (Picard needs to be started at least once): Win: `C:\Users\<Name>\AppData\Roaming\MusicBrianz\Picard.ini` Linux: ~/.config/MusicBrainz/Picard.ini
 * Audacity
     * Audio file editing/processing
 * Mixxx
