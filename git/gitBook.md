@@ -10,6 +10,7 @@
             2. [Cloning via ssh](#cloning-via-ssh)
         2. [Existing local data](#existing-local-data)
     2. [Split subfolder of a repository into a separate repository](#Split-subfolder-of-a-repository-into-a-separate-repository)
+    3. [Merge two repositories together for the same project](#Merge-two-repositories-together-for-the-same-project)
 5. [Contribute](#contribute)
     1. [Basic Workflow](#basic-workflow)
     2. [Stashing](#stashing)
@@ -130,6 +131,18 @@ Basically you apply `git filter-branch` on the desired branch and (sub)folder, c
 4. Check: `git remote -v`
 5. Push: `git push -u origin branch`
 
+
+## Merge two repositories together for the same project
+Say you have an old repository and due to infrastructure it gets pushed to a new one but without preserving the history. You want to combine those two afterwards.
+
+```text
+old repo:   A-B-C-D-E
+new repo:             F-G-H-I-J-K
+
+combined:   A-B-C-D-E-F-G-H-I-J-K
+```
+
+How this is done is described [here](https://stackoverflow.com/a/17127180/4773274)
 
 -------------------------------------
 
