@@ -9,6 +9,7 @@
             1. [Cloning via https](#cloning-via-https)
             2. [Cloning via ssh](#cloning-via-ssh)
         2. [Existing local data](#existing-local-data)
+    2. [Split subfolder of a repository into a separate repository](#Split-subfolder-of-a-repository-into-a-separate-repository)
 5. [Contribute](#contribute)
     1. [Basic Workflow](#basic-workflow)
     2. [Stashing](#stashing)
@@ -117,6 +118,18 @@ git add .               # Add all files
 git commit              # Commit files to repo
 git push -u origin master   # Push and set upstream (-> `-u`)
 ```
+
+## Split subfolder of a repository into a separate repository
+Follow this guide: https://docs.github.com/en/free-pro-team@latest/github/using-git/splitting-a-subfolder-out-into-a-new-repository
+
+Basically you apply `git filter-branch` on the desired branch and (sub)folder, change the origin and push to the new repository:
+
+1. Filter: `git filter-branch --prune-empty --subdirectory-filter dir/to/keep/ branchToKeep`
+2. Check: `git log`
+3. Create new repository and add it as the new origin: `git remote set-url origin git@new-repo.org/repo.git`
+4. Check: `git remote -v`
+5. Push: `git push -u origin branch`
+
 
 -------------------------------------
 
