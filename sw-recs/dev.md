@@ -37,3 +37,5 @@
 
 ## Embedded Development
 * [Saleae logic analyser software](https://www.saleae.com/downloads/)
+* [Fritzing](https://fritzing.org/)
+    * Breadboard layouts, schematics, PCB layout, ...
