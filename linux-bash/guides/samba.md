@@ -11,25 +11,36 @@ sudo apt-get install samba-common samba tdb-tools
 # Shares <my-network>
 # #################################
 [share]
-    path = /home/marcel/share/
-    comment = Folder for sharing within sharkwork (no password needed)
+    path = /home/admin/share/
+    comment = Some share folder (no password needed)
     public = yes
     guest ok = yes
     
     # Not forcing a user was causing problems for my as guest
-    force user = marcel
+    force user = admin
     writeable = yes
     browsable = yes
     printable = no
 
-[datamaster]
+[data]
     path = /mnt/data-disk-mount-path/
     comment = Data hard drive
-    valid users = marcel
-    force user = marcel
+    valid users = admin
+    force user = admin
     writeable = yes
     browsable = yes
     printable = no
+
+# This share grants user `vids` read access while `admin` still has read/write access
+[hdd2]
+   path = /mnt/vids/
+   comment = Videos etc.
+   valid users = vids admin
+   force user = admin
+   read only = yes
+   write_list admin
+   browsable = yes
+   printable = no
 ```
 
 ## Test the config
