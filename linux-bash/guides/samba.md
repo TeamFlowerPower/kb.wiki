@@ -38,7 +38,7 @@ sudo apt-get install samba-common samba tdb-tools
    valid users = vids admin
    force user = admin
    read only = yes
-   write_list admin
+   write list admin
    browsable = yes
    printable = no
 ```
