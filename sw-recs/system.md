@@ -10,6 +10,9 @@
     * `sudo pacman -S virtualbox`
     * Activate kernel modules: `sudo modprobe vboxdrv`
     * Download (https://www.virtualbox.org/wiki/Downloads) and import in VBox Extensions
+* [`rmlint`](http://rmlint.readthedocs.org/en/latest/)
+    * Finds duplicates, empty files etc.
+    * Provides an editable shell script as output that will do the clean-up
 
 ## HDD related
 * badblocks
