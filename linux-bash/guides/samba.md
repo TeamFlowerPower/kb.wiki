@@ -56,7 +56,7 @@ systemctl status nmbd.service smbd.socket
 ```
 
 # Adding a user (for non-public/guest shares)
-This user must exist as a UNIX user (-> `useradd <uname>` + set password with: `passwd <pw>`; **note**: Set the expiration date for the user in the past (nameply 2nd Jan 1970) to prevent logins to the actual machine via SSH, login, ...: `usermod --expiredate 1 <uname>`).
+This user must exist as a UNIX user (-> `sudo adduser --no-create-home --disabled-password --disabled-login <uname>` (**Without these options to prevent login via other channels (i.e. ssh, ...) you might introduce security risks**) + set password with: `passwd <pw>`).
 
 Samba has its own user database for access control:
 ```bash
