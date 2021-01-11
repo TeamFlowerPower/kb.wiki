@@ -100,6 +100,7 @@
 * [.gitconfig](gitconfig)
 * [Git lfs](gitlfs)
 * [Local git repo](localRepo)
+* [Tools and hacks](git-hacks)
 
 </details>
 
