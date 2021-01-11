@@ -1,8 +1,12 @@
 # `git`/GitHub tools and hacks
 
 ## Export GitHub issues to html
-Exports GitHub issues including comments to html (one per issue).
-*This solution involves some tools to be installed which not cool but at present the best way to do this*
+> Exports GitHub issues including comments to `.html` (one per issue).
+
+*This solution involves some tools to be installed which not cool but at present the best way to do this.*
+
+The good thing of using the GitHub CLI is that it works (unlike all other tools) with *GitHub Enterprise (`gh auth login --hostname <hostname>`)* **and** `ssh` :thumbsup:.
+
 
 ### Limitations / future work
 Attachments and embedded images will **not** be included.
