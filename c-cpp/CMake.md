@@ -62,6 +62,7 @@ target_include_directories(anotherLibTarget PUBLIC INCLUDES_MYLIB)
 
 add_executable(execName nameOfMainMain.cpp)
 target_link_libraries(execName PUBLIC libTargetName)                # Link the library to your project/executable -> Chain the targets
+                                                                    # Automatically adds include paths of the library to the target project
 target_link_libraries(execName PUBLIC anotherLibTarget)
 ```
 
