@@ -134,6 +134,7 @@
 * [General](misc)
 * [FOSS](foss)
 * [Travis CI](travis-ci)
+* [UML](uml)
 * [VirtualBox/vbox](vbox)
 * [Yocto Linux](yocto)
 
