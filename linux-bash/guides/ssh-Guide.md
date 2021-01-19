@@ -151,3 +151,4 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 * [SFTP identity file command line](https://superuser.com/questions/483593/how-do-i-use-my-keyfile-to-sftp-transfer-data-from-one-server-to-another)
 * [Convert keys for openssh/putty](https://superuser.com/questions/232362/how-to-convert-ppk-key-to-openssh-key-under-linux) (PuTTY/WinSCP can convert those files automatically into its own format)
 * [Permission denied error when writing files](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login)
+* [SFTP cmd line with key](https://superuser.com/questions/483593/how-do-i-use-my-keyfile-to-sftp-transfer-data-from-one-server-to-another)
