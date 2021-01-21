@@ -125,8 +125,8 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 2. Check in your `/etc/ssh/sshd_config` if this line is present: `Subsystem sftp /usr/lib/ssh/sftp-server` or `Subsystem sftp /usr/lib/openssh/sftp-server`
 3. If your data should lie in the home directory of the sftp user create the `jail directory` here (otherwise see [here](https://wiki.archlinux.org/index.php/SFTP_chroot#Setup_the_filesystem); only `share` and subfolders will have write access!):
 
-        sudo chown root:root /home/<username>
-        sudo chmod 0755 /home/<username>
+        sudo chown root:root /home/<username>                    # It must be owned by root for chroot to work
+        sudo chmod 0755 /home/<username>                         # Give root full access
 5. Create a subfolder (e.g. `share`) within the previously created folder and [change the permissions to in order to provide write access](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login):
 
         sudo chown root:sftponly /home/<username>/share
