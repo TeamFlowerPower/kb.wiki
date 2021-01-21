@@ -30,6 +30,7 @@
 
 ### Multiplicity
 <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" style="background-color:Grey;" width="500px">
+
 * `multiplicity`
     * `*`: 0, 1, or more
     * `1`: exactly this number
