@@ -130,7 +130,7 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 5. Create a subfolder (e.g. `share`) within the previously created folder and [change the permissions to in order to provide write access](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login):
 
         sudo chown root:sftponly /home/<username>/share
-        sudo chmod 0755 /home/<username>/share
+        sudo chmod 0755 /home/<username>/share                   # Or 0777 if all other users should be access this folder (this can cause a security risk)
 4. Optional (depends if you use `Match User` or `Match Group` later on): create a group: `sudo groupadd sftponly`
 5. Add user (within group `sftponly` (optional) and no shell login; last path is the path to the desired directory for your sftp data): `sudo useradd -g sftponly -s /usr/bin/nologin -d /home/<uname> <uname>`
 6. Set a strong (!) password to prevent potential "account is locked" error: `passwd <uname>` (we will disable password logins later)
@@ -145,6 +145,17 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 8. Follow steps in [Fixing path for authorized_keys](https://wiki.archlinux.org/index.php/SFTP_chroot#Fixing_path_for_authorized_keys) (the `echo` part must be done as `root`; `sudo` does not work here; see [here](https://askubuntu.com/a/230482/427904) why; with "'ssh-rsa <key> <username@host>'" the content of your public key is meant)
 9. Restart the `sshd.service`: `systemctrl restart sshd.service`
 10. Test your login
+
+---
+
+Alternatively to step 5 you could so something like that:
+```text
+topDir           permissions: drwxr-x--- user1 group2
+└── subDir       permissions: drwxrwsr-x user1 group1 subdir
+    ├── file1    permissions: -rw-r--r-- user1 group1 files
+    └── file2    ...
+```
+All members of group1 should be in group2 but not the opposite.
 
 ### Further reading
 * [SFTP_chroot](https://wiki.archlinux.org/index.php/SFTP_chroot)
