@@ -11,7 +11,7 @@
 |                | is entirely made of  | Association differs from aggregation only in that it does not imply any containment.                                                                                                                                        |                                                                                                                                                |
 | Composition    | has a                | = stronger form of aggregation. If the container is destroyed, its contents are also destroyed.                                                                                                                             | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/composition.png" width="auto"> </div>            |
 | Inheritance    | is a                 | A class is derived from another class.                                                                                                                                                                                      | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/inheritance+interface.png" width="auto"> </div>  |
-| Class template | is a                 | Template classes mean generic classes.                                                                                                                                                                                      | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/template.png" width="auto/2"> </div>               |
+| Class template | is a                 | Template classes mean generic classes.                                                                                                                                                                                      | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/template.png" width="0.5*auto"> </div>               |
 
 <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/class-example.png" height="300px">
 
@@ -29,8 +29,7 @@
         * Interface
 
 ### Multiplicity
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" style="background-color:grey;" width="700px">
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" style="background-color:red;" width="700px">
+<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" width="700px">
 
 * `multiplicity`
     * `*`: 0, 1, or more
