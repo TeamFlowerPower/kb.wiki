@@ -69,7 +69,7 @@
 * [rsync](rsync)
 * [samba](samba)
 * [sed](sed)
-* [ssh Guide](ssh-Guide)
+* [ssh/SFTP Guide](ssh-Guide)
 * [pandoc](pandoc)
 * [systemd / fstab](systemd)
 * [tput console formatting](tput)
