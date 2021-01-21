@@ -35,7 +35,7 @@
         * Interface
 
 ### Multiplicity
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" width="600px">
+<div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" width="600px"> </div>
 
 <br>
 
@@ -49,7 +49,7 @@
 ## Object diagram
 Object (here: `BrokenPencil`) of a certain class (here: `Junk`):
 
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/objectInstance.png" height="50px">
+<div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/objectInstance.png" height="50px"> </div>
 
 
 ## Further Reading
