@@ -15,9 +15,9 @@
 
 ---
 
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/class-example.png" height="450px">
+<div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/class-example.png" height="450px"> </div>
 
-</br>
+<br>
 
 * `void` return type can be omitted
 * Arrows are sometimes optional like in aggregation, composition, ...
