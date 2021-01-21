@@ -118,3 +118,37 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 * https://wiki.archlinux.org/index.php/Google_Authenticator
 * [qrencode command on SO](https://stackoverflow.com/a/38918351/4773274)
 * https://github.com/google/google-authenticator-libpam
+
+
+## SFTP
+1. Install and setup ssh like shown above
+2. Check in your `/etc/ssh/sshd_config` if this line is present: `Subsystem sftp /usr/lib/ssh/sftp-server` or `Subsystem sftp /usr/lib/openssh/sftp-server`
+3. If your data should lie in the home directory of the sftp user create the `jail directory` here (otherwise see [here](https://wiki.archlinux.org/index.php/SFTP_chroot#Setup_the_filesystem); only `share` and subfolders will have write access!):
+
+        sudo chown root:root /home/<username>                    # It must be owned by root for chroot to work
+        sudo chmod 0755 /home/<username>                         # Give root full access
+5. Create a subfolder (e.g. `share`) within the previously created folder and [change the permissions to in order to provide write access](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login):
+
+        sudo chown root:sftponly /home/<username>/share
+        sudo chmod 0755 /home/<username>/share
+4. Optional (depends if you use `Match User` or `Match Group` later on): create a group: `sudo groupadd sftponly`
+5. Add user (within group `sftponly` (optional) and no shell login; last path is the path to the desired directory for your sftp data): `sudo useradd -g sftponly -s /usr/bin/nologin -d /home/<uname> <uname>`
+6. Set a strong (!) password to prevent potential "account is locked" error: `passwd <uname>` (we will disable password logins later)
+7. Adapt you `/etc/ssh/sshd_config` config:
+
+        Match Group sftponly
+          ChrootDirectory %h
+          ForceCommand internal-sftp
+          AllowTcpForwarding no
+          X11Forwarding no
+          PasswordAuthentication no
+8. Follow steps in [Fixing path for authorized_keys](https://wiki.archlinux.org/index.php/SFTP_chroot#Fixing_path_for_authorized_keys) (the `echo` part must be done as `root`; `sudo` does not work here; see [here](https://askubuntu.com/a/230482/427904) why; with "'ssh-rsa <key> <username@host>'" the content of your public key is meant)
+9. Restart the `sshd.service`: `systemctrl restart sshd.service`
+10. Test your login
+
+### Further reading
+* [SFTP_chroot](https://wiki.archlinux.org/index.php/SFTP_chroot)
+* [SFTP identity file command line](https://superuser.com/questions/483593/how-do-i-use-my-keyfile-to-sftp-transfer-data-from-one-server-to-another)
+* [Convert keys for openssh/putty](https://superuser.com/questions/232362/how-to-convert-ppk-key-to-openssh-key-under-linux) (PuTTY/WinSCP can convert those files automatically into its own format)
+* [Permission denied error when writing files](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login)
+* [SFTP cmd line with key](https://superuser.com/questions/483593/how-do-i-use-my-keyfile-to-sftp-transfer-data-from-one-server-to-another)
