@@ -11,9 +11,13 @@
 |                | is entirely made of  | Association differs from aggregation only in that it does not imply any containment.                                                                                                                                        |                                                                                                                                                |
 | Composition    | has a                | = stronger form of aggregation. If the container is destroyed, its contents are also destroyed.                                                                                                                             | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/composition.png" width="auto"> </div>            |
 | Inheritance    | is a                 | A class is derived from another class.                                                                                                                                                                                      | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/inheritance+interface.png" width="auto"> </div>  |
-| Class template | is a                 | Template classes mean generic classes.                                                                                                                                                                                      | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/template.png" width="0.5*auto"> </div>               |
+| Class template | is a                 | Template classes mean generic classes.                                                                                                                                                                                      | <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/template.png" width="50%"> </div>               |
 
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/class-example.png" height="300px">
+---
+
+<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/class-example.png" height="450px">
+
+</br>
 
 * `void` return type can be omitted
 * Arrows are sometimes optional like in aggregation, composition, ...
@@ -29,7 +33,7 @@
         * Interface
 
 ### Multiplicity
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" width="700px">
+<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/multiplicity.png" width="600px">
 
 * `multiplicity`
     * `*`: 0, 1, or more
@@ -40,7 +44,8 @@
 
 ## Object diagram
 Object (here: `BrokenPencil`) of a certain class (here: `Junk`):
-<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/objectInstance.png" height="100px">
+
+<img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/objectInstance.png" height="50px">
 
 ## Further Reading
 * [Allen Holub’s UML Quick Reference](https://holub.com/uml/) - good overview
