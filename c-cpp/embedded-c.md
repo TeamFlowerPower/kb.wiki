@@ -28,6 +28,7 @@
         1. [Constructors](#constructors)
         2. [Destructors](#destructors)
         3. [Variadic templates](#variadic-templates)
+2. [RTOS](#rtos)
 ----------------------
 
 ## Types
@@ -386,3 +387,7 @@ TODO: Add + complete memory management
 TODO: Add dyn. polymorphism + RTTI
 TODO: Add + extend templates
 ––> 
+
+
+# RTOS
+* Some RTOS concepts: https://dev.ti.com/tirex/content/simplelink_academy_cc2640r2sdk_1_14_02_04/modules/rtos_concepts/rtos_concepts.html
