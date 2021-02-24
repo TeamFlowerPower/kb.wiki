@@ -3,3 +3,6 @@
 
 # Path Copy
 [PathCopyCopy](https://github.com/clechasseur/pathcopycopy/releases/)
+
+# Screenshots
+[LightShot](https://app.prntscr.com/en/index.html)
