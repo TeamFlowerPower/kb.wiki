@@ -192,6 +192,19 @@ export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no
 export BORG_PASSPHRASE="${BORG_PASSPHRASE}"
 #export BORG_REPOSITORY="${BORG_REPO}"
 TIMESTAMP="$(date +"%Y-%m-%d-%H:%M:%S")-$(hostname)"
+
+BORG_PRUNE() {
+borg prune \
+-v \
+--stats \
+--list \
+--keep-yearly=-1 \
+--keep-monthly=25 \
+--keep-weekly=53 \
+--keep-daily=90 \
+${BORG_REPO}
+}
+
 BORG_CREATE() {
 borg create \
 --stats \
@@ -275,6 +288,11 @@ fi
 
 # Print version for logging
 echo "Borg version: $(borg --version)"
+
+echo "Starting pruning. This may take some moments ..."
+printf "\tExecution string: \`$(declare -f BORG_PRUNE)\`\n\n"
+BORG_PRUNE 
+printf "Done with pruning.\n\n"
 
 echo "Starting backup for \`${TIMESTAMP}\`. This may take some moments ..."
 printf "\tExecution string: \`$(declare -f BORG_CREATE)\`\n\n"
