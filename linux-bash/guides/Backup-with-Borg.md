@@ -137,7 +137,7 @@ Borg allows you to directly mount a specific backup to be mounted. In order to w
 After the installation we are ready to go:
 
 ```bash
-borg mount /path/to/borg/backup/repo::2019-08-05-00:16:15-marcel /mnt/temp/
+borg mount /path/to/borg/backup/repo::2019-08-05-00:16:15-usr /mnt/temp/
 #                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 #                                                ||              ^^^^^^^^^
 #                               Snapshot name (from `borg list`)     ||
@@ -297,7 +297,7 @@ Description=Borg Backup
  
 [Service]
 # To avoid permission errors with the backup use the current user/group
-User=marcel
+User=yourUser
 Group=users
 
 Type=simple
