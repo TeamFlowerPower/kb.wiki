@@ -127,14 +127,20 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 
         sudo chown root:root /home/<username>                    # It must be owned by root for chroot to work
         sudo chmod 0755 /home/<username>                         # Give root full access
-5. Create a subfolder (e.g. `share`) within the previously created folder and [change the permissions to in order to provide write access](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login):
+4. Create a subfolder (e.g. `share`) within the previously created folder and [change the permissions to in order to provide write access](https://askubuntu.com/questions/280894/changing-write-permissions-for-jailed-sftp-denies-login):
 
         sudo chown root:sftponly /home/<username>/share
         sudo chmod 0755 /home/<username>/share                   # Or 0777 if all other users should be access this folder (this can cause a security risk)
-4. Optional (depends if you use `Match User` or `Match Group` later on): create a group: `sudo groupadd sftponly`
-5. Add user (within group `sftponly` (optional) and no shell login; last path is the path to the desired directory for your sftp data): `sudo useradd -g sftponly -s /usr/bin/nologin -d /home/<uname> <uname>`
-6. Set a strong (!) password to prevent potential "account is locked" error: `passwd <uname>` (we will disable password logins later)
-7. Adapt you `/etc/ssh/sshd_config` config:
+    1. If you chose that other users are able to access (see comment in code block above) you might want to add a `bind` `mount` to access this folder from outside: `sudo mount --bind /home/<username>/share/ /path/where/you/bind/mount/it/to/` (the second path will be your destination where other users could access it (e.g. inside a samba share)
+    2. Or permanently in `/etc/fstab`:
+
+            # Bind mount for SFTP jail to be accessible in smb://share directory
+            /home/<username>/share/ /path/where/you/bind/mount/it/to/   none  bind              0        0
+    3. If you have suggestions regarding best practices or the potential security risks you might want to comment to this [Stackexchange post](https://askubuntu.com/questions/1309828/permissions-of-samba-share-bind-mount-in-sftp-jailed-directory)
+5. Optional (depends if you use `Match User` or `Match Group` later on): create a group: `sudo groupadd sftponly`
+6. Add user (within group `sftponly` (optional) and no shell login; last path is the path to the desired directory for your sftp data): `sudo useradd -g sftponly -s /usr/bin/nologin -d /home/<uname> <uname>`
+7. Set a strong (!) password to prevent potential "account is locked" error: `passwd <uname>` (we will disable password logins later)
+8. Adapt you `/etc/ssh/sshd_config` config:
 
         Match Group sftponly
           ChrootDirectory %h
@@ -142,9 +148,9 @@ Optional: Generate a qrcode (or just type in your secret) manually:
           AllowTcpForwarding no
           X11Forwarding no
           PasswordAuthentication no
-8. Follow steps in [Fixing path for authorized_keys](https://wiki.archlinux.org/index.php/SFTP_chroot#Fixing_path_for_authorized_keys) (the `echo` part must be done as `root`; `sudo` does not work here; see [here](https://askubuntu.com/a/230482/427904) why; with "'ssh-rsa <key> <username@host>'" the content of your public key is meant)
-9. Restart the `sshd.service`: `systemctrl restart sshd.service`
-10. Test your login
+9. Follow steps in [Fixing path for authorized_keys](https://wiki.archlinux.org/index.php/SFTP_chroot#Fixing_path_for_authorized_keys) (the `echo` part must be done as `root`; `sudo` does not work here; see [here](https://askubuntu.com/a/230482/427904) why; with "'ssh-rsa <key> <username@host>'" the content of your public key is meant)
+10. Restart the `sshd.service`: `systemctrl restart sshd.service`
+11. Test your login
 
 ---
 
