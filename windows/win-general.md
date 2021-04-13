@@ -10,11 +10,23 @@ This page addresses mainly Windows 10
 ## Prevent all windows from being minimised by mouse gesture (window shaking)
 This is probably the most annoying Windows feature in existence. You move a window and accidentally all other windows get minimised. Afterwards you see yourself shaking windows for a few minutes (you want your windows back "unminimised" and in their previous position) since this feature almost never works when it is deliberately wanted.
 
-You can change this by **local group policy**:
+You can change this by
+* local group policy or
+* Windows registry
+
+### local group policy
 
 1. Open `Edit Group Policy`
 2. In the tree view go to: `User Configuration` > `Administrative Templates` > `Desktop`
 3. **Enable** `Turn off Aero Shake window minimizing mouse gesture`
+
+### Windows registry
+Import the following (`DWORD 32-bit`) to your registry:
+
+```ini
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"DisallowShaking"=dword:00000001
+```
 
 ## Windows clock: show seconds
 1. Open `regedit.exe`
