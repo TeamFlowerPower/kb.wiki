@@ -157,6 +157,7 @@
 
 * [Dev](dev)
 * [Edu](edu)
+* [Internet](internet)
 * [Multimedia](multimedia)
 * [System](system)
 * [Windows specific](windows-specific)
