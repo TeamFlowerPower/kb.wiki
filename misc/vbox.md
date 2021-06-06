@@ -50,3 +50,6 @@ Unter Windows it is `VBoxManage.exe` which can be found in the VirtualBox instal
 
 ## Make current dynamic VM disk smaller (release non-zeroed free memory)
 See this guide: https://www.howtogeek.com/312883/how-to-shrink-a-virtualbox-virtual-machine-and-free-up-disk-space/
+
+## Networking modes
+https://www.virtualbox.org/manual/ch06.html#networkingmodes
