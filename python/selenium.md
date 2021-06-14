@@ -15,7 +15,9 @@ pip3 install selenium
 ## Set up drivers
 Then you normally need download a driver for your desired browser:
 ~~URL: http://www.seleniumhq.org/download/ refer to **Third Party Drivers, Bindings, and Plugins**~~
+
 URL: https://www.selenium.dev/downloads/ go to **Platforms Supported by Selenium**
+
 Direct link for Chromium: https://sites.google.com/chromium.org/driver/
 
 Then copy the files to the right place & adapt permissions.
