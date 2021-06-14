@@ -18,7 +18,9 @@ Then you normally need download a driver for your desired browser:
 
 URL: https://www.selenium.dev/downloads/ go to **Platforms Supported by Selenium**
 
-Direct link for Chromium: https://sites.google.com/chromium.org/driver/
+Direct links:
+* Chromium: https://sites.google.com/chromium.org/driver/
+* Firefox/Gecko: https://github.com/mozilla/geckodriver/releases
 
 Then copy the files to the right place & adapt permissions.
 
