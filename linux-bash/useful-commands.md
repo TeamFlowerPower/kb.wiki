@@ -331,7 +331,9 @@ proxy-user = "<uname>:<password>"
 ```
 
 ### netrc
-Allow different logins for destination/machine/sites:
+* Allow different logins for destination/machine/sites
+* Save credentials for commands like `curl`
+
 ```bash
 # ~/.netrc
 machine url.or.ip.org
@@ -341,8 +343,17 @@ machine url.or.ip.org
 machine 192.168.0.123
 	login <uname>
 	password <password>
+
+# This is a comment
+# If you have the same credentials for multiple destinations/machines you have to have multiple entries
 ```
 
+Notes:
+* Use `curl -u` to use `.netrc` (`-k` to disable ssl verify)
+    * Alternatively you can use `curl -netrc-file /path/to/netrc/file`
+* Windows
+    * On Windows it is `_netrc` (not `.netrc`) **except** you use MSYS2, etc. (then it is `.netrc`).
+    * You must set the `HOME` environment variable on Windows to your home directory (where `.netrc` lies) that `-u` works
 
 ## wget
 Credentials for `wget`:
