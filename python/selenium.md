@@ -54,17 +54,40 @@ If path is not set correctly you probably get an error message like `Exception A
 ## Basic example
 
 ```python3
+import time
+
 from selenium import webdriver
-from pyvirtualdisplay import Display               # not necessarily needed
+from pyvirtualdisplay import Display               # Optional: use virtual display for use in headless env (servers without X)
 
-display = Display(visible=0, size=(800, 600))      # not necessarily needed
-display.start()                                    # not necessarily needed
+display = Display(visible=0, size=(800, 600))      # Not necessarily needed
+display.start()                                    # Not necessarily needed
 
-driver = webdriver.Chrome()
-driver.get("https://github.com/TeamFlowerPower")
-print driver.page_source.encode('utf-8')
-driver.quit()
-display.stop()
+browser= webdriver.Chrome()                        # For Firefox: browser = webdriver.Firefox()
+browser.get("https://github.com/TeamFlowerPower")   # Access page
+wait = 5
+print(f"Waiting for {wait} seconds that page is completely loaded...")
+time.sleep(wait)
+print(browser.current_url)                          # Print URL
+
+print(browser.page_source.encode('utf-8'))
+
+contentXPattern = r'//*[@id="MainPart_lbUsersInLineAheadOfYou"]'
+
+result = None
+try:
+    someVarTmp = browser.find_element_by_xpath(contentXPattern)      # Raises an NoSuchElementException when pattern not found
+    someVar = someVarTmp.text                                        # Convert to text
+    print(f"Users ahead of me: {someVar}")
+except Exception as ex:
+    exName = type(ex).__name__                                       # Get exception name for printing
+    print(f"XPath not found ({exName})")
+    #browser.quit()
+    result = None
+else:
+    result = {someVar: browser}
+
+browser.quit()
+display.stop()                                     # Not necessarily needed
 ```
 
 Note: `quit()` may raise a warning/exception in Firefox; there is also `close()` where this message does not show up using Firefox but it does not close the window either.
