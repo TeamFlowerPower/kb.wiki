@@ -1,4 +1,11 @@
 # Internet
+## Browser
+### Google Chrome
+#### Enterprise policies
+* Located in `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome`
+* Documentation: https://chromeenterprise.google/policies/
+* Check currently applied policies [chrome://policy/](chrome://policy/)
+
 ## Browser extensions
 ### AdblockPlus
 Stops ads.
