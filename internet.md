@@ -7,7 +7,9 @@
 * Check currently applied policies [chrome://policy/](chrome://policy/)
 
 ## Browser extensions
-### AdblockPlus
-Stops ads.
+* AdblockPlus - Stops ads.
+* See here how to add [custom rules](https://webapps.stackexchange.com/a/117541/259460) to **stop** appearing **"people also search for" in Google search**.
+* SessionBuddy - Save sessions from Chrome; never loose your open tabs
+* DJSON. JSON Viewer & Formatter
 
-See here how to add [custom rules](https://webapps.stackexchange.com/a/117541/259460) to stop apprearing "people also search for" in Google search.
+
