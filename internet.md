@@ -7,9 +7,8 @@
 * Check currently applied policies [chrome://policy/](chrome://policy/)
 
 ## Browser extensions
-* AdblockPlus - Stops ads.
-* See here how to add [custom rules](https://webapps.stackexchange.com/a/117541/259460) to **stop** appearing **"people also search for" in Google search**.
-* SessionBuddy - Save sessions from Chrome; never loose your open tabs
-* DJSON. JSON Viewer & Formatter
-
-
+* **AdblockPlus** - Stops ads.
+    * See here how to add [custom rules](https://webapps.stackexchange.com/a/117541/259460) to **stop** appearing **"people also search for" in Google search**.
+* **SessionBuddy** - Save sessions from Chrome; never loose your open tabs
+* **DJSON.** - JSON Viewer, Formatter, Prettifier
+* [**TabModifier**](https://chrome.google.com/webstore/detail/tab-modifier/hcbgadmbdkiilgpifjgcakjehmafcjai/related?hl=en) - Modify tab icons/title; parse/reorder titles/pages
