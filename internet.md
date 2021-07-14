@@ -1,6 +1,9 @@
 # Internet
 ## Browser
 ### Google Chrome
+### Memory consumption
+Just some note about RAM; in my unscientific observations I saw that as a rule of thumb a Chrome tab consumes between 50 and 250 MB of RAM. On average 120-150 MB.
+
 #### Enterprise policies
 * Located in `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome`
 * Documentation: https://chromeenterprise.google/policies/
