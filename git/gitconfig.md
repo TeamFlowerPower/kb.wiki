@@ -21,7 +21,10 @@ Example of adding [Notepad++](https://notepad-plus-plus.org/) as editor in Windo
 
 ```ini
 [core]
-    editor = "'C:/Program Files (x86)/Notepad++/notepad++.exe' -multiInst -nosession"	# pay attention on the single and double quotes; these are important (also their order)
+    # Pay attention on quoting!
+    editor = 'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin
+    # or
+    editor = "'C:/Program Files (x86)/Notepad++/notepad++.exe' -multiInst -nosession"
 
     # or also
     editor = 'vim'
@@ -38,21 +41,79 @@ Path names are restricted to a certain length (`4096 Bytes` by `git`; `260 Bytes
 	longpaths = true
 ```
 
-## Adding a proxy and timeout
+## Adding a proxy
 
 ```ini
 [user]
 	name = Master Git
 	email = master.git@bestboy.org
+
+# Use a proxy
 [http]
 	proxy = http://bestboy:@192.0.2.150:3128
 [https]
 	proxy = http://bestboy:@192.0.2.150:3128
+
+# Don't use a proxy for these URLs
+[http "http://some.url.com"]
+    proxy = ""
+[https "https://some.url.com"]
+    proxy = ""
+
+```
+
+### Timout for credentials
+
+```ini
 [credential]
 	helper = cache --timeout=3600
 ```
 
-# References
+### Set merge/diff tool
+```ini
+# Example for Windows
+[merge]
+    tool = kdiff3
+    guitool = kdiff3
+[mergetool "kdiff3"]
+    path = "/c/Program Files/KDiff3/kdiff3.exe"
+[diff]
+    tool = kdiff3
+    guitool = kdiff3
+    path = "/c/Program Files/KDiff3/kdiff3.exe"
+```
+
+
+## Multiple git configs
+You can define references to multiple git configs based on repository locations:
+
+```ini
+# Check config (in repo dir) with: $ git config --show-origin --get user.email
+
+# Example for Windows
+# `gitdir` paths are Windows paths (not git bash paths)
+# The slash (`/`) in the `gitdir` paths are important!
+
+[includeIf "gitdir:C:/work-repos/"]
+    path = ~/.gitconfig-priv                    # Path to the git config
+
+[includeIf "gitdir:C:/priv-repos/exception/"]
+    path = ~/.gitconfig-work
+	
+[includeIf "gitdir:C:/priv-repos/"]
+    path = ~/.gitconfig-work
+
+# Generic options for all configs:
+[credential]
+	helper = cache --timeout=3600
+# ...
+```
+
+### Checking config locations
+`cd` into a repository and execute `git config --show-origin --get user.name --get user.email` to find out the git config location and the corresponding options (in this case: `user`).
+
+
+# Further Reading
 * http://stackoverflow.com/a/17756808/4773274
 * http://stackoverflow.com/a/35670933/4773274
 * http://stackoverflow.com/a/22575737/4773274
