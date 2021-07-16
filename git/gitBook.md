@@ -264,6 +264,13 @@ git commit --amend                 # Opens the default editor for editing
 3. Another editor will open: here you can **modify the commit message**; close the editor
 4. `git push --force`
 
+### Change author and email address
+1. `git rebase -i -p HEAD~4` (say you want to edit the 4th commit message you see in `git log`)
+2. `git commit --amend --author "New Name <new-email@address.com>"`
+3. `git rebase --continue`
+4. `git push -f`
+
+
 ### Misc
 * `git reset --soft HEAD~1`: Throws your last (local) commit away (make sure you're on HEAD)
     * Regarding the `~1` see https://stackoverflow.com/a/2222920/4773274
