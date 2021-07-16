@@ -161,10 +161,29 @@ git push origin master    # origin: default remote by git clone, master: default
 
 You can do an interactive commit with:
 ```bash
-git commit -p
+git commit -p               # patch
+# or
+git commit -mp "Some commit message"
 ```
 -> You might want to select only parts of the file to be committed. For the available commands see the [table below](#stashing):
 
+Abbreviations:
+```text
+Stage this hunk [y,n,a,d,/,j,J,g,e,?]? ?
+y - stage this hunk
+n - do not stage this hunk
+a - stage this and all the remaining hunks in the file
+d - do not stage this hunk nor any of the remaining hunks in the file
+g - select a hunk to go to
+/ - search for a hunk matching the given regex
+j - leave this hunk undecided, see next undecided hunk
+J - leave this hunk undecided, see next hunk
+k - leave this hunk undecided, see previous undecided hunk
+K - leave this hunk undecided, see previous hunk
+s - split the current hunk into smaller hunks
+e - manually edit the current hunk
+? - print help
+```
 
 ## Stashing
 You may have changes that you want to "save" for later. Git stash works like a stack.
