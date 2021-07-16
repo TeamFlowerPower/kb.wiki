@@ -6,3 +6,15 @@
 
 # Screenshots
 [LightShot](https://app.prntscr.com/en/index.html)
+
+# Caffeine / keep screen on
+## Microsoft store available
+https://www.microsoft.com/en-us/p/windows-caffeinated/9pbvhhsn78bl?activetab=pivot:overviewtab
+
+-> Only available via Windows store
+
+
+## **No** Microsoft store available
+http://desmondbrand.com/caffeinated/
+
+Very minimalistic and just what you need. No install.
