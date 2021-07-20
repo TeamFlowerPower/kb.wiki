@@ -113,6 +113,15 @@ You can define references to multiple git configs based on repository locations:
 `cd` into a repository and execute `git config --show-origin --get user.name --get user.email` to find out the git config location and the corresponding options (in this case: `user`).
 
 
+### Manage multiple `ssh` keys
+Add in your sub-`.gitconfig`:
+
+```ini
+[core]
+   sshCommand = "ssh -i ~/.ssh/private_rsa_key"
+```
+
+
 # Further Reading
 * http://stackoverflow.com/a/17756808/4773274
 * http://stackoverflow.com/a/35670933/4773274
