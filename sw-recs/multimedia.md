@@ -6,7 +6,7 @@
 * [fre:ac](https://github.com/enzo1982/freac) https://www.freac.org/
     * "fre:ac is a free and open source audio converter. It supports audio CD ripping and tag editing and converts between various audio file formats."
     * [FLAC options](https://xiph.org/flac/documentation_tools_flac.html)
-*ReplayGain
+* ReplayGain
     * FLAC: `metaflac` (part of `flac` package): `metaflac --add-replay-gain ./*.flac` / `--scan-replay-gain` to just display the values without writing it
     * mp3gain: `mp3gain -s s -o -q ./*.mp3` (`-s s` only display without changing it)
 * Audacity
