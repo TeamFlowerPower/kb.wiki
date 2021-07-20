@@ -92,7 +92,7 @@ You can define references to multiple git configs based on repository locations:
 
 # Example for Windows
 # `gitdir` paths are Windows paths (not git bash paths)
-# The slash (`/`) in the `gitdir` paths are important!
+# The slashes (`/`) in the `gitdir` paths are important!
 
 [includeIf "gitdir:C:/work-repos/"]
     path = ~/.gitconfig-priv                    # Path to the git config
