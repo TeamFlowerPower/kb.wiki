@@ -1,18 +1,25 @@
 ## Audio
-* EasyTAG
-    * ID-3 Tags (convenient mp3 file tagging)
 * MusicBrainz Picard (`picard`)
     * Auto audio file tagging (flac, mp3, ...)
     * Supports **acoust ID** (audio fingerprint)
     * [Settings](https://picard-docs.musicbrainz.org/en/faq/faq_config.html) stored here (Picard needs to be started at least once): Win: `C:\Users\<Name>\AppData\Roaming\MusicBrianz\Picard.ini` Linux: ~/.config/MusicBrainz/Picard.ini
+* [fre:ac](https://github.com/enzo1982/freac) https://www.freac.org/
+    * "fre:ac is a free and open source audio converter. It supports audio CD ripping and tag editing and converts between various audio file formats."
+    * [FLAC options](https://xiph.org/flac/documentation_tools_flac.html)
 * Audacity
     * Audio file editing/processing
 * Mixxx
     * DJ-ing software
-* XCFA (not to be confused with the XFCE desktop environment)
+
+--------
+Good, but superseeded by the software mentioned above:
+
+* [XCFA](http://www.xcfa.tuxfamily.org/static2/xcfa) (not to be confused with the XFCE desktop environment)
     * CD-ripping
 * mpsyt
     * youtube command line player for music and videos uses youtube-dl and mpv for downloading and playing youtube videos
+* EasyTAG
+    * ID-3 Tags (convenient mp3 file tagging)
 
 ## Video
 * kdenlive
