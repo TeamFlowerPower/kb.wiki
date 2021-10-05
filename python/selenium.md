@@ -107,6 +107,16 @@ Most in modern Selenium with JavaScript is based on Promises: https://developer.
 
 Here also [arrow-functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) become handy.
 
+```javascript
+function (name){
+  return `hello ${name}`;
+}
+# becomes
+(name) => {
+    return `hello ${name}`;
+}
+```
+<sub>About [template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) -> ``` `${}` ```</sub>
 
 #### [Chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#chaining)
 Allows sequentiality of promises:
