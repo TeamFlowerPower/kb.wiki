@@ -51,7 +51,7 @@ If path is not set correctly you probably get an error message like `Exception A
 
 
 # Usage
-## Basic example
+## Basic example (python)
 
 ```python3
 import time
@@ -92,9 +92,44 @@ display.stop()                                     # Not necessarily needed
 
 Note: `quit()` may raise a warning/exception in Firefox; there is also `close()` where this message does not show up using Firefox but it does not close the window either.
 
+
 ## Do cool .js stuff
 ```python3
 browser.execute_script("document.getElementById('email').setAttribute('value', 'recipient@gmail.com')");
+```
+
+
+## Basic example (JavaScript)
+TODO
+
+
+
+## Some notes about Selectors
+XPath, CSS, ...
+
+### Starts-with / containment / ends-with / ...
+```python
+# XPath
+//div[starts-with(@class,'class-name-fragment-start')]
+//*[contains(@class,'class-name-fragment')]
+//div[ends-with(@class,'class-name-fragment-start')]
+# `*`: any element
+
+
+# CSS
+div[class^='class-name-fragment-startswith']
+div[class*='class-name-fragment-contains']
+div[class$='class-name-fragment-endswith']
+```
+
+### Find element by attribute
+The Attribute is `role` (with the name `button`) in this example:
+
+```python
+# XPath
+//div[@role = 'button']
+# CSS
+div[role = 'button']
 ```
 
 # Additional Resources
