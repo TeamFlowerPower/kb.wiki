@@ -102,7 +102,20 @@ browser.execute_script("document.getElementById('email').setAttribute('value', '
 ## Basic example (JavaScript)
 TODO
 
+### Promises
+Most in modern Selenium with JavaScript is based on Promises: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
 
+Here also [arrow-functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) become handy.
+
+
+#### [Chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#chaining)
+Allows sequentiality of promises:
+
+> A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step. We accomplish this by creating a promise chain.
+> 
+> Here's the magic: the then() function returns a new promise, different from the original
+
+<sub>(https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#chaining)</sub>
 
 ## Some notes about Selectors
 XPath, CSS, ...
