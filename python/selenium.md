@@ -108,13 +108,16 @@ Most in modern Selenium with JavaScript is based on Promises: https://developer.
 Here also [arrow-functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) become handy.
 
 ```javascript
+// Traditional anonymous function
 function (name){
   return `hello ${name}`;
 }
-# becomes
+# becomes:
 (name) => {
     return `hello ${name}`;
 }
+
+namedArrowFunction = (name) => `hello ${name}`;     // Only omit the `return` for one-line functions (no curly braces)
 ```
 <sub>About [template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) -> ``` `${}` ```</sub>
 
