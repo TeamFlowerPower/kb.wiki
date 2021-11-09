@@ -15,3 +15,11 @@ Just some note about RAM; in my unscientific observations I saw that as a rule o
 * **SessionBuddy** - Save sessions from Chrome; never loose your open tabs
 * **DJSON.** - JSON Viewer, Formatter, Prettifier
 * [**TabModifier**](https://chrome.google.com/webstore/detail/tab-modifier/hcbgadmbdkiilgpifjgcakjehmafcjai/related?hl=en) - Modify tab icons/title; parse/reorder titles/pages
+
+## Password manager
+* [KeePassXC](https://keepassxc.org/)
+    * Also available **without** cloud sync (for privacy reasons / potential risk of data leaks)
+    * Multiple encryption options for password database
+    * Very lightweight but feature rich
+    * No install / portable version available (even supports auto-start)
+    * Install the [Chrome extention](https://chrome.google.com/webstore/detail/keepassxc-browser/oboonakemofpalcgghocfoadofidjkkk?hl=en) for full support within the browser
