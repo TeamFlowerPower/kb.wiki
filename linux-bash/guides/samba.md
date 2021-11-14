@@ -69,9 +69,9 @@ systemctl status nmbd.service smbd.socket
 # Adding a user (for non-public/guest shares)
 This user must exist as a UNIX user (-> `sudo adduser --no-create-home --disabled-password --disabled-login <uname>` (**Without these options to prevent login via other channels (i.e. ssh, ...) you might introduce security risks**) + set password with: `passwd <pw>`).
 
-Samba has its own user database for access control:
+Samba has its own user database for access control (use this also to set a new password for an exiting user):
 ```bash
-smbpasswd -a <new_samba_user>
+sudo smbpasswd -a <new_samba_user>
 ```
 
 List samba users:
