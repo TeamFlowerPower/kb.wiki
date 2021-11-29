@@ -63,7 +63,7 @@ done
 # You can access them using echo "${arr[0]}", "${arr[1]}" also
 ```
 
-# `if` / Tests / Expression evaluation (`if` and `fi`)
+## `if` conditions (`if` and `fi`)
 
 ```bash
 if [[ "$(ls -A ${pathTemp})" ]]     # True if length of string is non-zero
@@ -73,6 +73,10 @@ if [[ "$(ls -A ${pathTemp})" ]]     # True if length of string is non-zero
     else
         echo "path is EMPTY"
         # ...
+elif [[ <cond> ]]
+    :   # Elif branch (optional)
+else
+    :   # Else branch (optional)
 fi
 ```
 
@@ -83,13 +87,43 @@ Return a status of 0 or 1 depending on the evaluation of the conditional express
 
 ## Example
 Check if folder `/tmp` is empty:
-
 ```bash
 [[ "$(ls -A /tmp)" ]] && echo "Not Empty" || echo "Empty"
 ```
 
-## Functions
+## RegEx-if condition
+```bash
+read -p "Press \`Y\` or \`y\` to continue: " -n 1 -r
+echo                           # Print newline after command was entered
+if [[ "${REPLY}" =~ ^[Yy]$ ]]
+    then
+         : # Continue
+    else
+        exit 1
+fi
+```
 
+# Strings etc.
+## Here document
+```bash
+HEADER= cat <<'EOF'
+Some longe multiline string
+       with indentations.
+EOF
+
+# or for commands:
+VAR=$(cat <<EOF
+blah
+EOF
+)
+```
+
+* `EOF` is just an arbitrary delimiter for the start/end of the here document
+* Quote (like above) your start/end sequence (e.g. `EOF` -> `'EOF'`) to avoid escaping
+* `-EOF` to lstrip any leading whitespaces
+
+
+# Functions
 ```bash
 function noParams {
     echo "blah"
@@ -115,15 +149,15 @@ res=$(noParams)
 # res = "blah"
 ```
 
-## Traps / traptest
+# Traps / traptest
 Traps react on [signals](https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_12_02.html) (show std signals with `kill -l`; `EXIT` = `0`).
 
 * Set trap: `trap 'cmdOrFctName' <SIGNAL>`
 * Signals can be ignored: `trap '' SIGINT`
 * Reset trap: `trap SIGINT` (no longer execute traps for `SIGINT`)
 
-### Examples
-#### Catch `Ctrl-C`
+## Examples
+### Catch `Ctrl-C`
 Prints and increments counter until `Ctrl-C` is pressed (kill with: `kill -s SIGKILL <PID>`).
 ```bash
 counter="0"
@@ -136,7 +170,7 @@ do
 done
 ```
 
-#### Catch non-zero exit codes and handle in function
+### Catch non-zero exit codes and handle in function
 ```bash
 #!/bin/bash
 set -e
@@ -159,31 +193,20 @@ trapFctName() {
 * `>>` : append (to file)
 * `<` : input - read (from file)
 
-## Example 1
+## Example - appending to a file
 Appends all `.txt` files in current directory:
     
 ```bash
 cat *.txt >> ~/anotherDirectoryToAvoidInfiniteAppending/all.txt
 ```
 
-## Example 2
-Pipe to "null device" (this discards everything it gets):
-
-```bash
-ls -R * > /dev/null
+## Example - store std::out to variable but keep outputting to std::out
+```
+PIP_STATUS="$(pip3 install --upgrade pip | tee /dev/tty)"
 ```
 
 
-# Printing (to Stdout, ...)
-Use `printf` in favour of `echo` ([here is why](https://unix.stackexchange.com/q/65803/116710))
-
-```bash
-# Prints var as a string
-printf '%s' "$var"
-```
-
-
-# Stderr, Stdout, Stdin
+## Stderr, Stdout, Stdin
 
 ```text
 command   identifier1>identifier2
@@ -201,8 +224,8 @@ redirect    id1     to    id2
 Redirecting stderr to stdout: `&>word`, `>word 2>&1`, and `>&word` are exactly the same.
 
 ## Examples
-
 ```bash
+# Pipe to "null device" (this discards everything it gets)
 ls -R * 2> /dev/null
 
 # or redirect output of stdout to a file (no space after the number!!)
@@ -213,6 +236,14 @@ programm 2>&1
 
 # stderr and stdout to file
 programm &> Datei.txt
+```
+
+# Printing (to Stdout, ...)
+Use `printf` in favour of `echo` ([here is why](https://unix.stackexchange.com/q/65803/116710))
+
+```bash
+# Prints var as a string
+printf '%s' "$var"
 ```
 
 
