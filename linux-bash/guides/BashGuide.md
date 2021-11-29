@@ -27,18 +27,22 @@ ls -lh -- -badName/
 ```
 
 ## Comment ( `#` )
+`#` introduceds a line comment
 
-## `$var1` / `${var1}` [(dollar sign + curly braces)](http://tldp.org/LDP/abs/html/parameter-substitution.html)
+## `$var1` vs. `${var1}` [(dollar sign + curly braces)](http://tldp.org/LDP/abs/html/parameter-substitution.html)
 Variable substitution (contents of a variable) (e.g. `var1=5; echo $var1    # outputs: 5`)
 
 Use **parameter substitution** (`${var1}`) instead (same effect but resolves some disambiguities e.g. when concatenating variables with strings).
 
 See also *Brace/Variable expansion*.
 
-## `:` / Colon / non-op command
-The `:` is a null command. It can be interpreted as a synonym for the shell builtin `true`.
+## Non-/No-op command (`:`)
+`:` is a null command. It can be interpreted as a synonym for the shell builtin `true`.
 
-Exit status is true (0).
+Exit status is `true` (/`0`).
+
+## Last exit code (`$?`)
+`$?` returns the exit code of the last command.
 
 ## `$$` / PID
 `echo "pid is $$"` prints the process ID.
