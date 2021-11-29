@@ -112,8 +112,15 @@ res=$(noParams)
 ```
 
 ## Traps / traptest
-Prints and increments counter until `Ctrl-c` is pressed. Interesting for clean-up actions when an error occured. Kill with: `kill -s SIGKILL <PID>`.
+Traps react on [signals](https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_12_02.html) (show std signals with `kill -l`; `EXIT` = `0`).
 
+* Set trap: `trap 'cmdOrFctName' <SIGNAL>`
+* Signals can be ignored: `trap '' SIGINT`
+* Reset trap: `trap SIGINT` (no longer execute traps for `SIGINT`)
+
+### Examples
+#### Catch `Ctrl-C`
+Prints and increments counter until `Ctrl-C` is pressed (kill with: `kill -s SIGKILL <PID>`).
 ```bash
 counter="0"
 trap "echo \$((counter++))" SIGINT SIGTERM
@@ -124,6 +131,21 @@ do
 	sleep 3
 done
 ```
+
+#### Catch non-zero exit codes and handle in function
+```bash
+#!/bin/bash
+set -e
+
+trap 'trapFctName $? $LINENO' EXIT
+trapFctName() {
+    if [ "$1" != "0" ]; then
+      # error handling goes here
+      printf "Error %s occurred in line %s\n" $1 $2
+    fi
+}
+
+`
 
 --------------------------------------------------------------------------------------
 
