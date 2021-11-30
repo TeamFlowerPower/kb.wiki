@@ -528,6 +528,17 @@ See [if fi chapter](#`if`\ /\ Tests\ /\ Expression\ evaluation\ (`if`\ and\ `fi`
 #more instances, ad infinitum
 ```
 
+# Debugging and useful commands
+## Exit on first failure
+```bash
+set -e
+```
+
+## Print/echo each command before execution
+```bash
+set -o xtrace
+```
+-> Also prints evaluation of 
 
 # Additional Ressources
 * http://tldp.org/LDP/abs/html/index.html
