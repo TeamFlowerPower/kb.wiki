@@ -90,6 +90,14 @@ You have to do both `start` **and** `enable` a timer:
     systemctl start serviceName.service timerName.timer
 
 
+## Restart and reload
+After a systemd file was change it has to be restarted. Also the daemon has to be reloaded (however systemd will tell you in case you forgot: `Warning: serviceName.service changed on disk. Run 'systemctl daemon-reload' to reload units.`):
+
+```bash
+systemctl restart serviceName
+systemctl daemon-reload
+```
+
 ## Additional information
 * https://wiki.ubuntuusers.de/systemd/Timer_Units/
 * https://wiki.ubuntuusers.de/systemd/Service_Units/
