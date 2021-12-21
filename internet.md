@@ -15,6 +15,7 @@ Just some note about RAM; in my unscientific observations I saw that as a rule o
 * **SessionBuddy** - Save sessions from Chrome; never loose your open tabs
 * **DJSON.** - JSON Viewer, Formatter, Prettifier
 * [**TabModifier**](https://chrome.google.com/webstore/detail/tab-modifier/hcbgadmbdkiilgpifjgcakjehmafcjai/related?hl=en) - Modify tab icons/title; parse/reorder titles/pages
+* [**Redirector**](https://chrome.google.com/webstore/detail/redirector/ocgpenflpmgnfapjedencafcfakcekcd) - changes URLs using RegEx patterns
 
 ## Password manager
 * [KeePassXC](https://keepassxc.org/)
