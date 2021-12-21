@@ -16,6 +16,7 @@ Just some note about RAM; in my unscientific observations I saw that as a rule o
 * **DJSON.** - JSON Viewer, Formatter, Prettifier
 * [**TabModifier**](https://chrome.google.com/webstore/detail/tab-modifier/hcbgadmbdkiilgpifjgcakjehmafcjai/related?hl=en) - Modify tab icons/title; parse/reorder titles/pages
 * [**Redirector**](https://chrome.google.com/webstore/detail/redirector/ocgpenflpmgnfapjedencafcfakcekcd) - changes URLs using RegEx patterns
+* [**find+ | Regex Find-in-Page Tool**](https://chrome.google.com/webstore/detail/fddffkdncgkkdjobemgbpojjeffmmofb) - use regular expressions to search on websites
 
 ## Password manager
 * [KeePassXC](https://keepassxc.org/)
