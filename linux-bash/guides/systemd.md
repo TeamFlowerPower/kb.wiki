@@ -60,6 +60,9 @@ WorkingDirectory=/home/marcel/PycharmProjects/news-emailer/
 WantedBy=multi-user.target
 ```
 
+-> [`DynamicUser` might be interesting](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=)
+
+
 # Systemd timers (cron alternative)
 Management through `.timer`-files (aka *Timer-Unit-Files*). Its structure is similar to `.ini` files. First you need a service to time it.
 
