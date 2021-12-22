@@ -60,7 +60,7 @@ WorkingDirectory=/home/marcel/PycharmProjects/news-emailer/
 WantedBy=multi-user.target
 ```
 
--> [`DynamicUser` might be interesting](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=)
+-> [`DynamicUser` might be interesting](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=) (see also [here](https://unix.stackexchange.com/questions/635027/systemd-dynamicuser-vs-user) why it also adds security)
 
 
 # Systemd timers (cron alternative)
