@@ -62,6 +62,7 @@ WantedBy=multi-user.target
 
 -> [`DynamicUser` might be interesting](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=) (see also [here](https://unix.stackexchange.com/questions/635027/systemd-dynamicuser-vs-user) why it also adds security; [here](https://0pointer.net/blog/dynamic-users-with-systemd.html) you'll find also a nice article about this keyword)
 
+**Use `systemd-analyze verify serviceFile.service` to check for errors**
 
 # Systemd timers (cron alternative)
 Management through `.timer`-files (aka *Timer-Unit-Files*). Its structure is similar to `.ini` files. First you need a service to time it.
