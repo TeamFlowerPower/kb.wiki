@@ -9,11 +9,12 @@ sudo apt-get install dstat
 
 ## Usage
 ```bash
-dstat -t --cpufreq -mds --noheaders --output log.csv -f 1800
+dstat -t -l --cpufreq -mds --noheaders --output log.csv -f 1800
 ```
 
 ## Options
 * `-t`: time
+* `-l`: load averages (1min, 5min, 15min)
 * `--cpufreq`: CPU in percent per core
 * `-m`: memory (used, free, buff, ...)
 * `-d`: disk usage
