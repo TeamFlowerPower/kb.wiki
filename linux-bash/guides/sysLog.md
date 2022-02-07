@@ -13,7 +13,7 @@ dstat -t -l --cpufreq -mds --noheaders --output log.csv -f 1800
 ```
 
 ## Options
-* `-t`: time
+* `-t`: enable date/time output
 * `-l`: load averages (1min, 5min, 15min)
 * `--cpufreq`: CPU in percent per core
 * `-m`: memory (used, free, buff, ...)
