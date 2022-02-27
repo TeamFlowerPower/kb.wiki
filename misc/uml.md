@@ -53,6 +53,13 @@ Object (here: `BrokenPencil`) of a certain class (here: `Junk`):
 
 See `BrokenPencil` as an instance of `Junk`.
 
+### Loops
+Possibilities via:
+1. decision node
+2. loop block
+
+### Decision nodes and guards
+
 
 ## Further Reading
 * [Activity diagrams - good and detailed overview](https://www.sparxsystems.eu/resources/project-development-with-uml-and-ea/activity-diagram)
