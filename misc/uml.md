@@ -53,6 +53,7 @@ Object (here: `BrokenPencil`) of a certain class (here: `Junk`):
 
 
 ## Further Reading
+* [Activity diagrams - good and detailed overview](https://www.sparxsystems.eu/resources/project-development-with-uml-and-ea/activity-diagram)
 * [Allen Holub’s UML Quick Reference](https://holub.com/uml/) - good overview
 * [Design and UML Class Diagrams](https://courses.cs.washington.edu/courses/cse403/11sp/lectures/lecture08-uml1.pdf)
 * [UML Class Diagram Explained With C++ samples](https://cppcodetips.wordpress.com/2013/12/23/uml-class-diagram-explained-with-c-samples/)
