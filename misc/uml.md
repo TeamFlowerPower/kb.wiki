@@ -46,10 +46,12 @@
     * `5..*`: range (5 or more)
 
 
-## Object diagram
+## Activity diagram
 Object (here: `BrokenPencil`) of a certain class (here: `Junk`):
 
 <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/objectInstance.png" height="50px"> </div>
+
+See `BrokenPencil` as an instance of `Junk`.
 
 
 ## Further Reading
