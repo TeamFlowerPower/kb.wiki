@@ -315,12 +315,14 @@ You are on a branch (!*) and accidentally committed and pushed a file modificati
 1. Checkout the original file state (in this case it's `master`): `git checkout master ./path/to/file/to/reset`
 2. Commit the change: `git commit -m "Reset master state of irrelevant file" .` (the message is not so important since it will be removed later on)
 3. Do interactive rebase for the last x commits (here: 4): `git rebase -i HEAD~4`
-    1. A text editor opens; make sure you move the commit of step 2 after the one introducing it and change `pick` to `squash`
+    1. A text editor opens; For the commit of step 2:
+        1. Make sure you move the commit after the one introducing it (latest commits are at the bottom)
+        1. Change `pick` to `squash`
     2. Save and close the editor
 4. Check if everything went fine (-> `git status`, `git log`, `git whatchanged`, `git log -p`)
 5. Force push: `git push --force` or `git push --force-with-lease`
 
-\* Works also in master but this solutions uses a force push which is only recommended on non-shared branches (-> not `master`); read also about the (force push with lease option)[https://salferrarello.com/never-git-push-force/]
+\* Works also on master but this solutions uses a **force push** which is **only** recommended **on non-shared branches** (-> not `master`); read also about the (force push with lease option)[https://salferrarello.com/never-git-push-force/]
 
 ## Rebase
 ### Feature branch on master
