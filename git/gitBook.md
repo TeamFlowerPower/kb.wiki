@@ -310,7 +310,7 @@ git reset 'HEAD@{1}'
 See [here](https://stackoverflow.com/a/15321456/4773274)
 
 ## Uncommit pushed file
-You are in a branch (!*) and accidentally committed and pushed a file modification.
+You are on a branch (!*) and accidentally committed and pushed a file modification.
 
 1. Checkout the original file state (in this case it's `master`): `git checkout master ./path/to/file/to/reset`
 2. Commit the change: `git commit -m "Reset master state of irrelevant file" .` (the message is not so important since it will be removed later on)
