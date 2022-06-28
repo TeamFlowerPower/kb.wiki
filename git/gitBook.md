@@ -24,7 +24,8 @@
         4. [Misc](#misc)
     7. [Undo a reset](#undo-a-reset)
     8. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
-    9. [Rebase](#rebase)
+    9. [Uncommit pushed file](#uncommit-pushed-file)
+    10. [Rebase](#rebase)
         1. [Feature branch on master](#feature-branch-on-master)
         2. [`--onto`](#--onto)
 6. [Branches](#branches)
@@ -307,6 +308,19 @@ git reset 'HEAD@{1}'
 
 ## Mark files back as unstaged (undos last commit message!)
 See [here](https://stackoverflow.com/a/15321456/4773274)
+
+## Uncommit pushed file
+You are in a branch (!*) and accidentally committed and pushed a file modification.
+
+1. Checkout the original file state (in this case it's `master`): `git checkout master ./path/to/file/to/reset`
+2. Commit the change: `git commit -m "Reset master state of irrelevant file" .` (the message is not so important since it will be removed later on)
+3. Do interactive rebase for the last x commits (here: 4): `git rebase -i HEAD~4`
+    1. A text editor opens; make sure you move the commit of step 2 after the one introducing it and change `pick` to `squash`
+    2. Save and close the editor
+4. Check if everything went fine (-> `git status`, `git log`, `git whatchanged`, `git log -p`)
+5. Force push: `git push --force` or `git push --force-with-lease`
+
+\* Works also in master but this solutions uses a force push which is only recommended on non-shared branches (-> not `master`); read also about the (force push with lease option)[https://salferrarello.com/never-git-push-force/]
 
 ## Rebase
 ### Feature branch on master
