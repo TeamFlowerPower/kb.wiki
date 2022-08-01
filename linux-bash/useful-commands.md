@@ -16,6 +16,8 @@
 15. [Tee; split outputs](#tee)
 16. [Find path of executables](#get-path-of-executable)
 17. [curl](#curl)
+18. [wget](#wget)
+19. [Get open connections - `netstat`](#get-open-connections---netstat)
 
 ------------------------
 
@@ -371,4 +373,26 @@ proxy_password=<password>
 # Credentials for access
 http_user=<uname>
 http_password=<password>
+```
+
+## Get open connections - `netstat`
+```bash
+sudo netstat -tulpn
+```
+
+Results in:
+
+```
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 127.0.0.1:631           0.0.0.0:*               LISTEN      780/cupsd           
+tcp6       0      0 ::1:631                 :::*                    LISTEN      780/cupsd           
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           6267/chromium       
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           296/avahi-daemon: r 
+udp        0      0 192.168.1.200:68        0.0.0.0:*                           298/NetworkManager  
+udp        0      0 0.0.0.0:33896           0.0.0.0:*                           296/avahi-daemon: r 
+udp6       0      0 :::5353                 :::*                                6267/chromium       
+udp6       0      0 :::5353                 :::*                                296/avahi-daemon: r 
+udp6       0      0 fe80::368:3588:6aa5:546 :::*                                298/NetworkManager  
+udp6       0      0 :::58036                :::*                                296/avahi-daemon: r
 ```
