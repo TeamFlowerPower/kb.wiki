@@ -18,3 +18,16 @@ Source: https://productforums.google.com/forum/#!topic/phone-by-google/bVVIdKUzW
 Some (probably all) phones do not correctly handle multiple networks having the same SSID (say you have the same SSID for 2 and 5 GHz). You will see instable WiFi connections.
 
 The only resolution I found out was to rename one of the two interfaces so that both networks have a different SSID.
+
+## Set local (within LAN) domain
+Edit `/etc/config/dhcp` and add the following:
+
+```ini
+config domain
+    option name 'login.sharkwork'
+    option ip '192.168.1.20'
+```
+
+Restart service or reboot: `/etc/init.d/dnsmasq restart`
+
+Domain needs to be prefixed with `http://` in the browser.
