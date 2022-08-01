@@ -54,6 +54,7 @@
 
 * [System & Kernel](System-Kernel)
 * [Useful commands](useful-commands)
+* [OpenWRT](OpenWRT)
 
 <details open>
 <summary>Guides</summary>
