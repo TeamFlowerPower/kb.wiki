@@ -131,6 +131,8 @@ Optional: Generate a qrcode (or just type in your secret) manually:
 
         sudo chown root:sftponly /home/<username>/share
         sudo chmod 0755 /home/<username>/share                   # Or 7777 if all other users should be access this folder (this can cause a security risk) - 7777 instead of 0777 since samba users only have read permissions if the sftp user adds something
+        # Seet ACL for new files (otherwise other users might not be able to delete/move new files inside this directory)
+        setfacl -R -m g::rwx /<directory>                        # See also: https://unix.stackexchange.com/a/331167/116710
     1. If you chose that other users are able to access (see comment in code block above) you might want to add a `bind` `mount` to access this folder from outside: `sudo mount --bind /home/<username>/share/ /path/where/you/bind/mount/it/to/` (the second path will be your destination where other users could access it (e.g. inside a samba share)
     2. Or permanently in `/etc/fstab`:
 
