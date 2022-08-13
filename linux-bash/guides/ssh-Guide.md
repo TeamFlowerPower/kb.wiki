@@ -148,7 +148,7 @@ Optional: Generate a qrcode (or just type in your secret) manually:
           AllowTcpForwarding no
           X11Forwarding no
           PasswordAuthentication no
-9. Follow steps in [Fixing path for authorized_keys](https://wiki.archlinux.org/index.php/SFTP_chroot#Fixing_path_for_authorized_keys) (the `echo` part must be done as `root`; `sudo` does not work here; see [here](https://askubuntu.com/a/230482/427904) why; with "'ssh-rsa <key> <username@host>'" the content of your public key is meant)
+9. Add the public keys of your peers: Follow steps in [Fixing path for authorized_keys](https://wiki.archlinux.org/index.php/SFTP_chroot#Fixing_path_for_authorized_keys) (the `echo` part must be done as `root`; `sudo` does not work here; see [here](https://askubuntu.com/a/230482/427904) why; with "'ssh-rsa <key> <username@host>'" the content of your public key is meant)
 10. Restart the `sshd.service`: `systemctrl restart sshd.service`
 11. Test your login
 
