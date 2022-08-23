@@ -14,18 +14,19 @@
 5. [Contribute](#contribute)
     1. [Basic Workflow](#basic-workflow)
     2. [Stashing](#stashing)
-    3. [Review changes before commit (show uncommitted changes)](#review-changes-before-commit-show-uncommitted-changes)
-    4. [Pull request workflow](#pull-request-workflow)
-    5. [Staying up-to-date](#staying-up-to-date)
-    6. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
+    3. [Move local commits to a branch](#move-local-commits-to-a-branch)
+    4. [Review changes before commit (show uncommitted changes)](#review-changes-before-commit-show-uncommitted-changes)
+    5. [Pull request workflow](#pull-request-workflow)
+    6. [Staying up-to-date](#staying-up-to-date)
+    7. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
         1. [Unpushed commits](#unpushed-commits)
         2. [Pushed **last** commit](#pushed-last-commit)
         3. [Pushed commit which is not the most recent](#pushed-commit-which-is-not-the-most-recent)
         4. [Misc](#misc)
-    7. [Undo a reset](#undo-a-reset)
-    8. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
-    9. [Uncommit pushed file](#uncommit-pushed-file)
-    10. [Rebase](#rebase)
+    8. [Undo a reset](#undo-a-reset)
+    9. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
+    10. [Uncommit pushed file](#uncommit-pushed-file)
+    11. [Rebase](#rebase)
         1. [Feature branch on master](#feature-branch-on-master)
         2. [`--onto`](#--onto)
 6. [Branches](#branches)
@@ -105,13 +106,11 @@ git clone https://holzkohlengrill@bitbucket.org/holzkohlengrill/yourRepo.git myM
 ```
 
 #### Cloning via ssh
-
 ```bash
 git clone git@github.com:WHOEVER/WHATEVER.git PROJECTNAME
 ```
 
 ### Existing local data
-
 ```bash
 cd existing_folder
 git init                # Initialise git "env"
@@ -223,6 +222,16 @@ git stash save -p "Name of your stash"
 | `?` | print help                                                      |
 
 
+## Move local commits to a branch
+We assume you are currently on `master`.
+1. Apply potential changes from origin/master to your (modified) master branch `git rebase origin/master` (use `rebase` to avoid merge commits)
+    1. If there are merge conflicts fix them and continue with `git rebase --continue` -> creates a merge commit in this case
+    2. If the conflicts are to bad stop (`git rebase --abort`) and try a `merge` instead
+2. Create the new branch: `git branch myNewBranch`
+3. Reset your `master` back to `origin/master`: `git reset --hard origin/master`
+4. Check the log of your branches if you did everything correct then push your branch
+
+
 ## Review changes before commit (show uncommitted changes)
 ```bash
 git diff
@@ -325,6 +334,7 @@ You are on a branch (!*) and accidentally committed and pushed a file modificati
 \* Works also on master but this solutions uses a **force push** which is **only** recommended **on non-shared branches** (-> not `master`); read also about the (force push with lease option)[https://salferrarello.com/never-git-push-force/]
 
 ## Rebase
+Nice article about `rebase`: https://nathanleclaire.com/blog/2014/09/14/dont-be-scared-of-git-rebase/
 ### Feature branch on master
 
 We assume that we are currently on the feature branch and want to rebase on top of `master`.
