@@ -10,10 +10,10 @@ Just some note about RAM; in my unscientific observations I saw that as a rule o
 * Check currently applied policies [chrome://policy/](chrome://policy/)
 
 ## Browser extensions
-* **AdblockPlus** - Stops ads.
+* [**AdblockPlus**](https://chrome.google.com/webstore/detail/adblock-plus-free-ad-bloc/cfhdojbkjhnklbpkdaibdccddilifddb) - Stops ads.
     * See here how to add [custom rules](https://webapps.stackexchange.com/a/117541/259460) to **stop** appearing **"people also search for" in Google search**.
-* **SessionBuddy** - Save sessions from Chrome; never loose your open tabs
-* **DJSON.** - JSON Viewer, Formatter, Prettifier
+* [**SessionBuddy**](https://chrome.google.com/webstore/detail/session-buddy/edacconmaakjimmfgnblocblbcdcpbko) - Save sessions from Chrome; never loose your open tabs
+* [**DJSON.**](https://chrome.google.com/webstore/detail/djson-json-viewer-formatt/chaeijjekipecdajnijdldjjipaegdjc?hl=en) - JSON Viewer, Formatter, Prettifier
 * [**TabModifier**](https://chrome.google.com/webstore/detail/tab-modifier/hcbgadmbdkiilgpifjgcakjehmafcjai/related?hl=en) - Modify tab icons/title; parse/reorder titles/pages
 * [**Redirector**](https://chrome.google.com/webstore/detail/redirector/ocgpenflpmgnfapjedencafcfakcekcd) - Changes URLs using RegEx patterns and wildcards; configs can be exported as JSON
 * [**Chrome Regex Search**](https://chrome.google.com/webstore/detail/chrome-regex-search/bpelaihoicobbkgmhcbikncnpacdbknn) - Use regular expressions to search on websites (not the best but others are worse)
