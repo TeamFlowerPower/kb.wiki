@@ -161,7 +161,8 @@
 * [Internet](internet)
 * [Multimedia](multimedia)
 * [System](system)
-* [Windows specific](windows-specific)
+* [Windows specific](Windows-specific)
+* [Mac specific](Mac-specific)
 
 </details>
 
