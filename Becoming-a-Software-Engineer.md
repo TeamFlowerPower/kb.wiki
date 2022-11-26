@@ -19,7 +19,7 @@ Check our wiki pages:
 * Check also the other pages
 
 # Workflow
-https://github.com/google/eng-practices -> Esp. interesting: Giving an be receiving code reviews
+https://github.com/google/eng-practices -> Esp. interesting: Giving and receiving code reviews
 
 
 # Other
