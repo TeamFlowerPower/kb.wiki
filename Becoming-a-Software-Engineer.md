@@ -21,10 +21,21 @@ Check our wiki pages:
 # Workflow
 https://github.com/google/eng-practices -> Esp. interesting: Giving and receiving code reviews
 
+## Learning/Best practices
+Though:
+* Pair programming
+* Receiving and or reading code reviews (via (PRs) or sites like https://codereview.stackexchange.com/)
+* Reading (and googling) about best practices
+
+
+# Programming
+Get to know commonly used style guides. A good start moving be here: https://github.com/google/styleguide
+
+Configure linters to become aware about those standards an and enforce those.
 
 # Other
 Recommendations:
 
 * Learn Regular Expressions - once you know them they'll be your best friend
-* Follow Stackexchange pages
+* Follow StackExchange pages
 * If you like puzzling sites like https://codesignal.com/ are fun; they also teach you to become a better problem solver
