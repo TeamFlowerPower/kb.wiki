@@ -18,6 +18,10 @@ Check our wiki pages:
 * https://github.com/TeamFlowerPower/kb/wiki/gitAtAMin
 * Check also the other pages
 
+# Workflow
+https://github.com/google/eng-practices -> Esp. interesting: Giving an be receiving code reviews
+
+
 # Other
 Recommendations:
 
