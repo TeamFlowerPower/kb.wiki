@@ -1,21 +1,43 @@
 # Content
-1. [Content](#content)
-2. [ddrescue](#ddrescue)
-3. [`grep`](#grep)
-4. [Easy table generation for markdown](#easy-table-generation-for-markdown)
-5. [Explore disk usage](#explore-disk-usage)
-6. [diff's](#diffs)
-7. [Find execute](#find-exec)
-8. [Wacom Intuos Dual Monitor Config (Offset)](#wacom-dual-monitor-config)
-9.  [Columnise console/bash output](#columnise-consolebash-output)
-10. [Recursive/partial copy - `cp`](#recursivepartial-copy---cp)
-11. [Linux `cut`](#cut)
-12. [Get date/time](#get-datetime)
-13. [Password generators](#password-generators)
-14. [Get abs. filepath](#readlink)
-15. [Tee; split outputs](#tee)
-16. [Find path of executables](#get-path-of-executable)
-17. [curl](#curl)
+* [Content](#content)
+    * [ddrescue](#ddrescue)
+    * [grep](#grep)
+        * [Interesting options](#interesting-options)
+            * [Invert match (exclude)](#invert-match-exclude)
+        * [Treat binary files as text](#treat-binary-files-as-text)
+        * [Extended regular expresions](#extended-regular-expresions)
+        * [Print files with prefixed line numbers with `grep`](#print-files-with-prefixed-line-numbers-with-grep)
+        * [Full-text search](#full-text-search)
+        * [Always show file name](#always-show-file-name)
+        * [Hide own grep process](#hide-own-grep-process)
+    * [Easy table generation for markdown](#easy-table-generation-for-markdown)
+    * [Explore *disk usage*](#explore-disk-usage)
+    * [diff's](#diffs)
+    * [Find exec](#find-exec)
+        * [Replace invalid NTFS characters](#replace-invalid-ntfs-characters)
+    * [Wacom dual monitor config](#wacom-dual-monitor-config)
+    * [Columnise console/bash output](#columnise-consolebash-output)
+    * [Recursive/partial copy - `cp`](#recursivepartial-copy---cp)
+    * [`cut`](#cut)
+        * [Usage](#usage)
+        * [Useful options](#useful-options)
+    * [Get date/time](#get-datetime)
+    * [Password generators](#password-generators)
+        * [`apg`](#apg)
+        * [`pwgen`](#pwgen)
+    * [`readlink`](#readlink)
+    * [`tee`](#tee)
+    * [`touch`](#touch)
+    * [watch](#watch)
+        * [Example 1](#example-1)
+    * [Example 2](#example-2)
+    * [Get path of executable](#get-path-of-executable)
+    * [`xargs`](#xargs)
+        * [Example](#example)
+    * [curl](#curl)
+        * [Proxy](#proxy)
+        * [netrc](#netrc)
+    * [wget](#wget)
 
 ------------------------
 
@@ -81,6 +103,25 @@ Performs a full text search recursivly in current folder
 # Performs a full text search recursivly in current folder 
 grep --color=auto -rnw '.' -e "$@"
 ```
+
+### Always show file name
+Grep does not show the filename when it matches only one file. Force with `/dev/null`:
+
+```bash
+$ find . -name *.tf  | grep zis-heart  | grep -v version | xargs grep CI_TYPE
+  CI_TYPE = "dummy"                                       // Define CI type
+
+$ find . -name *.tf  | grep zis-heart  | grep -v version | xargs grep CI_TYPE /dev/null
+./zis-heartbeat/main.tf:  CI_TYPE = "dummy"                                       // Define CI type
+```
+
+### Hide own grep process
+Hide your (own) grep process when you search for a process:
+```
+$ ps -e -o pid,args | grep [s]omeprocess
+```
+-> `[s]` will get resolved (TODO check why this is so) as `s` by grep but not in `ps`
+
 
 
 ## Easy table generation for markdown
