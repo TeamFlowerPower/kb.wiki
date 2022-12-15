@@ -11,7 +11,6 @@
 * [Gmailer](send_email)
 * [Human readable](humanReadable)
 * [SCout (aka pypiscout)](https://github.com/holzkohlengrill/SCout)
-* [Performance](python-performance)
 
 </details>
 
@@ -24,7 +23,8 @@
 * [Local virt env (venv)](localVirtEnv)
 * [Regex cheat sheet](regex-cheat-sheet)
 * [Call graphs & UML class diagrams](callGraphsUMLdiagrams)
-* [Links + Libs](python_links_and_nice_libs)
+* [Links + Libs](pythonLinksAndLibs)
+* [Performance](pythonPerformance)
 
 </details>
 
@@ -39,7 +39,7 @@
 * [Pdf print with QPrinter](qprinter)
 * [pytest](pytest)
 * [Selenium](selenium)
-* [SQLite3](sqlite3_example)
+* [SQLite3](SQLLite3)
 * [String formatting](strFormatting)
 * [Unit tests](unittests)
 
@@ -58,22 +58,23 @@
 <details open>
 <summary>Guides</summary>
 
-* [Compression](compression)
+* [awk](awk)
 * [Backup](Backup-with-Borg)
 * [Bash Guide](BashGuide)
 * [Bootable USB](bootableUSB)
+* [Compression](compression)
 * [ffmpeg Guide](ffmpegGuide)
-* [imagemagick](imagemagick)
 * [ghostscript (PDF compression, ...)](ghostscript)
+* [imagemagick](imagemagick)
 * [Music streaming setup](music-streaming-setup)
+* [pandoc](pandoc)
 * [rsync](rsync)
 * [samba](samba)
 * [sed](sed)
-* [ssh/SFTP Guide](ssh-Guide)
-* [pandoc](pandoc)
+* [ssh / SFTP Guide](ssh-Guide)
 * [systemd / fstab](systemd)
-* [tput console formatting](tput)
 * [tmux session manager/multiplexer](tmux)
+* [tput console formatting](tput)
 
 </details>
 
@@ -126,13 +127,24 @@
 </details>
 
 
+### Databases
+<details open>
+<summary><sup>(un)fold</sub></summary>
+
+* [PostgreSQL](psql)
+
+</details>
+
+
 ### Misc
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
-* [Regex cheat sheet](regex-cheat-sheet)
-* [General](misc)
 * [FOSS](foss)
+* [Handlebars](handlebars)
+* [Jira + Jira automation](jira)
+* [General](misc)
+* [Regex cheat sheet](regex-cheat-sheet)
 * [Travis CI](travis-ci)
 * [UML](uml)
 * [VirtualBox/vbox](vbox)
