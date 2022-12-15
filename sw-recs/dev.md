@@ -3,6 +3,7 @@
 ## Tools
 * KDiff3
     * File comparisons + up to 3-way merges
+    * (Dark) [Dracula Theme](https://draculatheme.com/kdiff3)
 * Meld
     * File comparisons + up to 3-way merges
 * [ReText](https://github.com/retext-project/retext) (`pip3 install pyqt5 markups markdown docutils pyenchant ReText`)

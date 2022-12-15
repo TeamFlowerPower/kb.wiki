@@ -14,17 +14,19 @@
 5. [Contribute](#contribute)
     1. [Basic Workflow](#basic-workflow)
     2. [Stashing](#stashing)
-    3. [Review changes before commit (show uncommitted changes)](#review-changes-before-commit-show-uncommitted-changes)
-    4. [Pull request workflow](#pull-request-workflow)
-    5. [Staying up-to-date](#staying-up-to-date)
-    6. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
+    3. [Move local commits to a branch](#move-local-commits-to-a-branch)
+    4. [Review changes before commit (show uncommitted changes)](#review-changes-before-commit-show-uncommitted-changes)
+    5. [Pull request workflow](#pull-request-workflow)
+    6. [Staying up-to-date](#staying-up-to-date)
+    7. [Damn! I forgot something in my commit message](#damn-i-forgot-something-in-my-commit-message)
         1. [Unpushed commits](#unpushed-commits)
         2. [Pushed **last** commit](#pushed-last-commit)
         3. [Pushed commit which is not the most recent](#pushed-commit-which-is-not-the-most-recent)
         4. [Misc](#misc)
-    7. [Undo a reset](#undo-a-reset)
-    8. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
-    9. [Rebase](#rebase)
+    8. [Undo a reset](#undo-a-reset)
+    9. [Mark files back as unstaged (undos last commit message!)](#mark-files-back-as-unstaged-undos-last-commit-message)
+    10. [Uncommit pushed file](#uncommit-pushed-file)
+    11. [Rebase](#rebase)
         1. [Feature branch on master](#feature-branch-on-master)
         2. [`--onto`](#--onto)
 6. [Branches](#branches)
@@ -104,13 +106,11 @@ git clone https://holzkohlengrill@bitbucket.org/holzkohlengrill/yourRepo.git myM
 ```
 
 #### Cloning via ssh
-
 ```bash
 git clone git@github.com:WHOEVER/WHATEVER.git PROJECTNAME
 ```
 
 ### Existing local data
-
 ```bash
 cd existing_folder
 git init                # Initialise git "env"
@@ -161,10 +161,29 @@ git push origin master    # origin: default remote by git clone, master: default
 
 You can do an interactive commit with:
 ```bash
-git commit -p
+git commit -p               # patch
+# or
+git commit -mp "Some commit message"
 ```
 -> You might want to select only parts of the file to be committed. For the available commands see the [table below](#stashing):
 
+Abbreviations:
+```text
+Stage this hunk [y,n,a,d,/,j,J,g,e,?]? ?
+y - stage this hunk
+n - do not stage this hunk
+a - stage this and all the remaining hunks in the file
+d - do not stage this hunk nor any of the remaining hunks in the file
+g - select a hunk to go to
+/ - search for a hunk matching the given regex
+j - leave this hunk undecided, see next undecided hunk
+J - leave this hunk undecided, see next hunk
+k - leave this hunk undecided, see previous undecided hunk
+K - leave this hunk undecided, see previous hunk
+s - split the current hunk into smaller hunks
+e - manually edit the current hunk
+? - print help
+```
 
 ## Stashing
 You may have changes that you want to "save" for later. Git stash works like a stack.
@@ -201,6 +220,16 @@ git stash save -p "Name of your stash"
 | `s` | split the current hunk into smaller hunks                       |
 | `e` | manually edit the current hunk                                  |
 | `?` | print help                                                      |
+
+
+## Move local commits to a branch
+We assume you are currently on `master`.
+1. Apply potential changes from origin/master to your (modified) master branch `git rebase origin/master` (use `rebase` to avoid merge commits)
+    1. If there are merge conflicts fix them and continue with `git rebase --continue` -> creates a merge commit in this case
+    2. If the conflicts are to bad stop (`git rebase --abort`) and try a `merge` instead
+2. Create the new branch: `git branch myNewBranch`
+3. Reset your `master` back to `origin/master`: `git reset --hard origin/master`
+4. Check the log of your branches if you did everything correct then push your branch
 
 
 ## Review changes before commit (show uncommitted changes)
@@ -245,6 +274,16 @@ git commit --amend                 # Opens the default editor for editing
 3. Another editor will open: here you can **modify the commit message**; close the editor
 4. `git push --force`
 
+-> `git reflog` might be of use here
+
+### Change author and email address
+1. `git rebase -i -p HEAD~4` (say you want to edit the 4th commit message you see in `git log`)
+2. `git commit --amend --author "New Name <new-email@address.com>"`
+3. `git rebase --continue`
+4. `git push -f`
+
+-> `git reflog` might be of use here
+
 ### Misc
 * `git reset --soft HEAD~1`: Throws your last (local) commit away (make sure you're on HEAD)
     * Regarding the `~1` see https://stackoverflow.com/a/2222920/4773274
@@ -252,6 +291,8 @@ git commit --amend                 # Opens the default editor for editing
 * `git add ./blah && git commit --amend` : Include a file to your last commit (i.e. if you have committed only for one file but forgot another which matches you commit message)
 
 ## Undo a reset
+This is also useful if your rewrote the git history (locally) and want to undo the rewrite (just checkout the hash from `git reflog`).
+
 See history:
 
 ```bash
@@ -277,7 +318,23 @@ git reset 'HEAD@{1}'
 ## Mark files back as unstaged (undos last commit message!)
 See [here](https://stackoverflow.com/a/15321456/4773274)
 
+## Uncommit pushed file
+You are on a branch (!*) and accidentally committed and pushed a file modification.
+
+1. Checkout the original file state (in this case it's `master`): `git checkout master ./path/to/file/to/reset`
+2. Commit the change: `git commit -m "Reset master state of irrelevant file" .` (the message is not so important since it will be removed later on)
+3. Do interactive rebase for the last x commits (here: 4): `git rebase -i HEAD~4`
+    1. A text editor opens; For the commit of step 2:
+        1. Make sure you move the commit after the one introducing it (latest commits are at the bottom)
+        1. Change `pick` to `squash`
+    2. Save and close the editor
+4. Check if everything went fine (-> `git status`, `git log`, `git whatchanged`, `git log -p`)
+5. Force push: `git push --force` or `git push --force-with-lease`
+
+\* Works also on master but this solutions uses a **force push** which is **only** recommended **on non-shared branches** (-> not `master`); read also about the (force push with lease option)[https://salferrarello.com/never-git-push-force/]
+
 ## Rebase
+Nice article about `rebase`: https://nathanleclaire.com/blog/2014/09/14/dont-be-scared-of-git-rebase/
 ### Feature branch on master
 
 We assume that we are currently on the feature branch and want to rebase on top of `master`.

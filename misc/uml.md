@@ -46,13 +46,23 @@
     * `5..*`: range (5 or more)
 
 
-## Object diagram
+## Activity diagram
 Object (here: `BrokenPencil`) of a certain class (here: `Junk`):
 
 <div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/objectInstance.png" height="50px"> </div>
 
+See `BrokenPencil` as an instance of `Junk`.
+
+### Loops
+Possibilities via:
+1. decision node
+2. loop block
+
+### Decision nodes and guards
+
 
 ## Further Reading
+* [Activity diagrams - good and detailed overview](https://www.sparxsystems.eu/resources/project-development-with-uml-and-ea/activity-diagram)
 * [Allen Holub’s UML Quick Reference](https://holub.com/uml/) - good overview
 * [Design and UML Class Diagrams](https://courses.cs.washington.edu/courses/cse403/11sp/lectures/lecture08-uml1.pdf)
 * [UML Class Diagram Explained With C++ samples](https://cppcodetips.wordpress.com/2013/12/23/uml-class-diagram-explained-with-c-samples/)

@@ -7,7 +7,8 @@
 4. [Systemd timers (cron alternative)](#systemd-timers-cron-alternative)
    1. [`.timer` example](#timer-example)
    2. [Enable & Start service+timer](#enable--start-servicetimer)
-   3. [Additional information](#additional-information)
+   3. [Restart and reload](#restart-and-reload)
+   5. [Additional information](#additional-information)
 5. [Automount](#automount)
       1. [`mnt-data.mount`](#mnt-datamount)
       2. [`mnt-data.automount`](#mnt-dataautomount)
@@ -59,6 +60,10 @@ WorkingDirectory=/home/marcel/PycharmProjects/news-emailer/
 WantedBy=multi-user.target
 ```
 
+-> [`DynamicUser` might be interesting](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=) (see also [here](https://unix.stackexchange.com/questions/635027/systemd-dynamicuser-vs-user) why it also adds security; [here](https://0pointer.net/blog/dynamic-users-with-systemd.html) you'll find also a nice article about this keyword)
+
+**Use `systemd-analyze verify serviceFile.service` to check for errors**
+
 # Systemd timers (cron alternative)
 Management through `.timer`-files (aka *Timer-Unit-Files*). Its structure is similar to `.ini` files. First you need a service to time it.
 
@@ -89,6 +94,14 @@ You have to do both `start` **and** `enable` a timer:
     systemctl enable serviceName.service timerName.timer
     systemctl start serviceName.service timerName.timer
 
+
+## Restart and reload
+After a systemd file was change it has to be restarted. Also the daemon has to be reloaded (however systemd will tell you in case you forgot: `Warning: serviceName.service changed on disk. Run 'systemctl daemon-reload' to reload units.`):
+
+```bash
+systemctl restart serviceName
+systemctl daemon-reload
+```
 
 ## Additional information
 * https://wiki.ubuntuusers.de/systemd/Timer_Units/

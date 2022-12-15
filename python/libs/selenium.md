@@ -51,7 +51,7 @@ If path is not set correctly you probably get an error message like `Exception A
 
 
 # Usage
-## Basic example
+## Basic example (python)
 
 ```python3
 import time
@@ -92,9 +92,70 @@ display.stop()                                     # Not necessarily needed
 
 Note: `quit()` may raise a warning/exception in Firefox; there is also `close()` where this message does not show up using Firefox but it does not close the window either.
 
+
 ## Do cool .js stuff
 ```python3
 browser.execute_script("document.getElementById('email').setAttribute('value', 'recipient@gmail.com')");
+```
+
+
+## Basic example (JavaScript)
+TODO
+
+### Promises
+Most in modern Selenium with JavaScript is based on Promises: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
+
+Here also [arrow-functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) become handy.
+
+```javascript
+// Traditional anonymous function
+function (name){
+  return `hello ${name}`;
+}
+# becomes:
+(name) => {
+    return `hello ${name}`;
+}
+
+namedArrowFunction = (name) => `hello ${name}`;     // Only omit the `return` for one-line functions (no curly braces)
+```
+<sub>About [template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) -> ``` `${}` ```</sub>
+
+#### [Chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#chaining)
+Allows sequentiality of promises:
+
+> A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step. We accomplish this by creating a promise chain.
+> 
+> Here's the magic: the then() function returns a new promise, different from the original
+
+<sub>(https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#chaining)</sub>
+
+## Some notes about Selectors
+XPath, CSS, ...
+
+### Starts-with / containment / ends-with / ...
+```python
+# XPath
+//div[starts-with(@class,'class-name-fragment-start')]
+//*[contains(@class,'class-name-fragment')]
+//div[ends-with(@class,'class-name-fragment-start')]
+# `*`: any element
+
+
+# CSS
+div[class^='class-name-fragment-startswith']
+div[class*='class-name-fragment-contains']
+div[class$='class-name-fragment-endswith']
+```
+
+### Find element by attribute
+The Attribute is `role` (with the name `button`) in this example:
+
+```python
+# XPath
+//div[@role = 'button']
+# CSS
+div[role = 'button']
 ```
 
 # Additional Resources

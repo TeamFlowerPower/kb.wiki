@@ -54,6 +54,7 @@
 
 * [System & Kernel](System-Kernel)
 * [Useful commands](useful-commands)
+* [OpenWRT](OpenWRT)
 
 <details open>
 <summary>Guides</summary>
@@ -172,7 +173,8 @@
 * [Internet](internet)
 * [Multimedia](multimedia)
 * [System](system)
-* [Windows specific](windows-specific)
+* [Windows specific](Windows-specific)
+* [Mac specific](Mac-specific)
 
 </details>
 
@@ -187,3 +189,6 @@
 * [Help resources](angular-help)
 
 </details>
+
+
+### [Becoming a Software Eng](becoming-a-software-engineer)

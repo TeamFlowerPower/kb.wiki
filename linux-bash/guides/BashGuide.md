@@ -27,18 +27,22 @@ ls -lh -- -badName/
 ```
 
 ## Comment ( `#` )
+`#` introduceds a line comment
 
-## `$var1` / `${var1}` [(dollar sign + curly braces)](http://tldp.org/LDP/abs/html/parameter-substitution.html)
+## `$var1` vs. `${var1}` [(dollar sign + curly braces)](http://tldp.org/LDP/abs/html/parameter-substitution.html)
 Variable substitution (contents of a variable) (e.g. `var1=5; echo $var1    # outputs: 5`)
 
 Use **parameter substitution** (`${var1}`) instead (same effect but resolves some disambiguities e.g. when concatenating variables with strings).
 
 See also *Brace/Variable expansion*.
 
-## `:` / Colon / non-op command
-The `:` is a null command. It can be interpreted as a synonym for the shell builtin `true`.
+## Non-/No-op command (`:`)
+`:` is a null command. It can be interpreted as a synonym for the shell builtin `true`.
 
-Exit status is true (0).
+Exit status is `true` (/`0`).
+
+## Last exit code (`$?`)
+`$?` returns the exit code of the last command.
 
 ## `$$` / PID
 `echo "pid is $$"` prints the process ID.
@@ -59,7 +63,7 @@ done
 # You can access them using echo "${arr[0]}", "${arr[1]}" also
 ```
 
-# `if` / Tests / Expression evaluation (`if` and `fi`)
+## `if` conditions (`if` and `fi`)
 
 ```bash
 if [[ "$(ls -A ${pathTemp})" ]]     # True if length of string is non-zero
@@ -69,6 +73,10 @@ if [[ "$(ls -A ${pathTemp})" ]]     # True if length of string is non-zero
     else
         echo "path is EMPTY"
         # ...
+elif [[ <cond> ]]
+    :   # Elif branch (optional)
+else
+    :   # Else branch (optional)
 fi
 ```
 
@@ -79,13 +87,43 @@ Return a status of 0 or 1 depending on the evaluation of the conditional express
 
 ## Example
 Check if folder `/tmp` is empty:
-
 ```bash
 [[ "$(ls -A /tmp)" ]] && echo "Not Empty" || echo "Empty"
 ```
 
-## Functions
+## RegEx-if condition
+```bash
+read -p "Press \`Y\` or \`y\` to continue: " -n 1 -r
+echo                           # Print newline after command was entered
+if [[ "${REPLY}" =~ ^[Yy]$ ]]
+    then
+         : # Continue
+    else
+        exit 1
+fi
+```
 
+# Strings etc.
+## Here document
+```bash
+HEADER= cat <<'EOF'
+Some longe multiline string
+       with indentations.
+EOF
+
+# or for commands:
+VAR=$(cat <<EOF
+blah
+EOF
+)
+```
+
+* `EOF` is just an arbitrary delimiter for the start/end of the here document
+* Quote (like above) your start/end sequence (e.g. `EOF` -> `'EOF'`) to avoid escaping
+* `-EOF` to lstrip any leading whitespaces
+
+
+# Functions
 ```bash
 function noParams {
     echo "blah"
@@ -111,9 +149,16 @@ res=$(noParams)
 # res = "blah"
 ```
 
-## Traps / traptest
-Prints and increments counter until `Ctrl-c` is pressed. Interesting for clean-up actions when an error occured. Kill with: `kill -s SIGKILL <PID>`.
+# Traps / traptest
+Traps react on [signals](https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_12_02.html) (show std signals with `kill -l`; `EXIT` = `0`).
 
+* Set trap: `trap 'cmdOrFctName' <SIGNAL>`
+* Signals can be ignored: `trap '' SIGINT`
+* Reset trap: `trap SIGINT` (no longer execute traps for `SIGINT`)
+
+## Examples
+### Catch `Ctrl-C`
+Prints and increments counter until `Ctrl-C` is pressed (kill with: `kill -s SIGKILL <PID>`).
 ```bash
 counter="0"
 trap "echo \$((counter++))" SIGINT SIGTERM
@@ -125,6 +170,21 @@ do
 done
 ```
 
+### Catch non-zero exit codes and handle in function
+```bash
+#!/bin/bash
+set -e
+
+trap 'trapFctName $? $LINENO' EXIT
+trapFctName() {
+    if [ "$1" != "0" ]; then
+      # error handling goes here
+      printf "Error %s occurred in line %s\n" $1 $2
+    fi
+}
+
+`
+
 --------------------------------------------------------------------------------------
 
 
@@ -133,31 +193,20 @@ done
 * `>>` : append (to file)
 * `<` : input - read (from file)
 
-## Example 1
+## Example - appending to a file
 Appends all `.txt` files in current directory:
     
 ```bash
 cat *.txt >> ~/anotherDirectoryToAvoidInfiniteAppending/all.txt
 ```
 
-## Example 2
-Pipe to "null device" (this discards everything it gets):
-
-```bash
-ls -R * > /dev/null
+## Example - store std::out to variable but keep outputting to std::out
+```
+PIP_STATUS="$(pip3 install --upgrade pip | tee /dev/tty)"
 ```
 
 
-# Printing (to Stdout, ...)
-Use `printf` in favour of `echo` ([here is why](https://unix.stackexchange.com/q/65803/116710))
-
-```bash
-# Prints var as a string
-printf '%s' "$var"
-```
-
-
-# Stderr, Stdout, Stdin
+## Stderr, Stdout, Stdin
 
 ```text
 command   identifier1>identifier2
@@ -175,8 +224,8 @@ redirect    id1     to    id2
 Redirecting stderr to stdout: `&>word`, `>word 2>&1`, and `>&word` are exactly the same.
 
 ## Examples
-
 ```bash
+# Pipe to "null device" (this discards everything it gets)
 ls -R * 2> /dev/null
 
 # or redirect output of stdout to a file (no space after the number!!)
@@ -187,6 +236,14 @@ programm 2>&1
 
 # stderr and stdout to file
 programm &> Datei.txt
+```
+
+# Printing (to Stdout, ...)
+Use `printf` in favour of `echo` ([here is why](https://unix.stackexchange.com/q/65803/116710))
+
+```bash
+# Prints var as a string
+printf '%s' "$var"
 ```
 
 
@@ -471,6 +528,17 @@ See [if fi chapter](#`if`\ /\ Tests\ /\ Expression\ evaluation\ (`if`\ and\ `fi`
 #more instances, ad infinitum
 ```
 
+# Debugging and useful commands
+## Exit on first failure
+```bash
+set -e
+```
+
+## Print/echo each command before execution
+```bash
+set -o xtrace
+```
+-> Also prints evaluation of 
 
 # Additional Ressources
 * http://tldp.org/LDP/abs/html/index.html
