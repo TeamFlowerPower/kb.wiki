@@ -40,3 +40,7 @@
 * [Saleae logic analyser software](https://www.saleae.com/downloads/)
 * [Fritzing](https://fritzing.org/)
     * Breadboard layouts, schematics, PCB layout, ...
+
+
+## Misc
+* [Convert curl to X (Python, Rust, Ansible, ...)](https://curlconverter.com/rust/)
