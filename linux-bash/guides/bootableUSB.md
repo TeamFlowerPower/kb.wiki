@@ -1,4 +1,6 @@
 # Using `dd`
+*According to the user base this seems to work on Windows too via Cygwin.*
+
 1. Unmount **partition(s)**
 
 ```bash
@@ -24,6 +26,7 @@ See:
 
 
 # UNetbootin command line options for local `.iso` files
+*There is also a Windows and Mac version available.*
 GUI alone does not work under Ubuntu (at the time of writing this guide):
 
 ```bash
@@ -31,3 +34,7 @@ unetbootin installtype=USB targetdrive=/dev/sdb2 method=diskimage isofile="/path
 ```
 
 Partition have to be mounted somewhere. F.ex.: `sudo mount /dev/sdc2 ~/mount/`.
+
+
+# [Rufus](https://github.com/pbatard/rufus/releases)
+Similar to UNetbootin. **Windows-only.**
