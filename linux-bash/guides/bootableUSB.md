@@ -24,6 +24,10 @@ See:
 * [Differences between volume, partition and drive](https://unix.stackexchange.com/questions/87300/differences-between-volume-partition-and-drive)
 * [Persistent block device naming](https://wiki.archlinux.org/index.php/persistent_block_device_naming)
 
+## Manual formatting
+Allows to use `dd` to write on a partition and similar use-cases.
+Follow this guide: https://wiki.archlinux.org/title/USB_flash_installation_medium#Using_manual_formatting
+
 
 # UNetbootin command line options for local `.iso` files
 *There is also a Windows and Mac version available.*
