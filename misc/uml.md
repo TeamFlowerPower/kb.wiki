@@ -1,7 +1,7 @@
 # UML
 
 
-## CLass diagram
+## Class diagram
 ### Class diagrams and common meanings in programming
 
 | Type           | Relation             | Implementation                                                                                                                                                                                                              | UML                                                                                                                                          |
