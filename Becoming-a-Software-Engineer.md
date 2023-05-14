@@ -35,6 +35,10 @@ Get to know commonly used style guides. A good start moving be here: https://git
 
 Configure linters to become aware about those standards an and enforce those.
 
+## Python
+* [Python visualised as roadmap](https://roadmap.sh/python)
+* [Learning Python](https://www.oreilly.com/library/view/learning-python-5th/9781449355722/) -> long, but good
+
 # Being a software developer (interesting also for non-developers)
 * [What developers hate and how to get rid of motivated ones](https://levelup.gitconnected.com/demotivating-a-skilled-programmer-6465cae26d2a)
 
