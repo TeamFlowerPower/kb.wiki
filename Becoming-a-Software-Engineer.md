@@ -24,7 +24,7 @@ Check our wiki pages:
 https://github.com/google/eng-practices -> Esp. interesting: Giving and receiving code reviews
 
 ## Learning/Best practices
-Though:
+Through:
 * Pair programming
 * Receiving and or reading code reviews (via (PRs) or sites like https://codereview.stackexchange.com/)
 * Reading (and googling) about best practices
