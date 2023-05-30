@@ -90,3 +90,19 @@ Actually this is not really JIT since you compile before you run.
 * [HowTo using setuptools | 1](https://blog.easyaspy.org/post/16/2019-05-15-compiling-python-code-with-cython)
 * [HowTo using setuptools | 2](https://luminousmen.com/post/resolve-cython-and-numpy-dependencies)
 * Set compiler via `python.exe setup.py build_ext --inplace --compiler=msvc` (Windows example with MSVC)
+
+
+## Linux
+### Process monitoring
+```bash
+top -p PID
+```
+-> However only live results (no history)
+
+## Windows
+### Windows Perfmon
+* [MS Windows perfmon cmd line usage](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/perfmon)
+* [Blog about perfmon](https://www.groovypost.com/howto/use-performance-monitor-on-windows-11/)
+
+### Perf equivalents
+https://stackoverflow.com/questions/34641644/is-there-a-windows-equivalent-of-the-linux-command-perf-stat
