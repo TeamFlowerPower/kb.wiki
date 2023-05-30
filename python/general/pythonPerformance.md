@@ -106,3 +106,6 @@ top -p PID
 
 ### Perf equivalents
 https://stackoverflow.com/questions/34641644/is-there-a-windows-equivalent-of-the-linux-command-perf-stat
+
+### Tracing
+Windows performance toolkit and analyser: https://learn.microsoft.com/en-us/windows-hardware/test/wpt/
