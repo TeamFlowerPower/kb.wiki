@@ -1,4 +1,20 @@
 # AWK
+
+Great resources:
+* [Cheat sheet and support for awk variants](https://github.com/pkrumins/awk-cheat-sheet) -> [textual form](http://www.catonmat.net/download/awk.cheat.sheet.txt)
+* [Guide/book](https://www.grymoire.com/Unix/Awk.html)
+* [String manipulation](https://www.gnu.org/software/gawk/manual/html_node/String-Functions.html)
+* [Regular expressions in awk](https://web.archive.org/web/20200217110316/https://kirste.userpage.fu-berlin.de/chemnet/use/info/gawk/gawk_5.html)
+* [Variable scope](https://www.gnu.org/software/gawk/manual/html_node/Variable-Scope.html)
+* [`BEGIN`/`END` - startup and clean-up functions](https://www.gnu.org/software/gawk/manual/html_node/Using-BEGIN_002fEND.html)
+* [awk programs -> putting it into a file](https://www.gnu.org/software/gawk/manual/html_node/Long.html)
+* Book: [Effective awk Programming](https://learning.oreilly.com/library/view/effective-awk-programming/9781491904930)
+
+
+<br><br><br>
+**This page is still work in progress**
+
+
 `awk` is a powerful *line-by-line* text processor.
 
 There exists some flavours:
