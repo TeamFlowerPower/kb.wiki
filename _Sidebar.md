@@ -149,6 +149,7 @@
 * [Travis CI](travis-ci)
 * [UML](uml)
 * [VirtualBox/vbox](vbox)
+* [Vim Cheat Sheet](vim)
 * [Yocto Linux](yocto)
 
 </details>
