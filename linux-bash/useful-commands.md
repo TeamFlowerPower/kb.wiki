@@ -1,6 +1,6 @@
 # Content
 * [Content](#content)
-    * [ddrescue](#ddrescue)
+    * [ddrescue](#ddrescue) - Recover hard disks, scratched CDs, DVDs, ...
     * [grep](#grep)    
         * [Interesting options](#interesting-options)
             * [Invert match (exclude)](#invert-match-exclude)
@@ -24,10 +24,10 @@
     * [Password generators](#password-generators)
         * [`apg`](#apg)
         * [`pwgen`](#pwgen)
-    * [`readlink`](#readlink)
-    * [`tee`](#tee)
-    * [`touch`](#touch)
-    * [watch](#watch)
+    * [`readlink`](#readlink) - get absolute path
+    * [`tee`](#tee) - use a pipe for two consumer simultaneously
+    * [`touch`](#touch) - touch or create file
+    * [watch](#watch) - monitor commands
         * [Example 1](#example-1)
     * [Example 2](#example-2)
     * [Get path of executable](#get-path-of-executable)
