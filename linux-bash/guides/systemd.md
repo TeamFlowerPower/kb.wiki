@@ -166,7 +166,7 @@ Where=/mnt/data
 WantedBy=multi-user.target
 ```
 
-Reload the deamon to notify about new files via: `systemctl daemon-reload`
+**Reload the daemon to notify about new files** via: `systemctl daemon-reload`
 
 Finally `start` and `enable` the `*.automount` file: `systemctl enable mnt-data.automount` (`*.mount` can stay disabled)).
 
