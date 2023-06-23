@@ -86,10 +86,12 @@ The file `~/.ssh/authorized_keys` should appear **on the host system (`server`)*
 
 
 ## Other nice things
-* ssh x-forwarding (but it is slow)
+* ssh x-forwarding (but it might be slow)
     * edit `/etc/ssh/sshd_config` and uncomment `X11Forwarding yes` (possibly you have to change `no` to `yes`)
     * restart the ssh service: `systemctl restart `sshd.service`
-    * Now try to start your application: `ssh -X <user>@<hostnameOrIP> thunar`
+    * Now try to start your application: `ssh -X <user>@<hostnameOrIP> thunar` (or a generic session without the application name)
+        * To verify your successful X11 connection run on the remote host `xauth list` and see if any entry appears
+        * If you get a "cannot open display" error but running programs like `xclock` works try: (`export XAUTHORITY=$HOME/.Xauthority`)[https://unix.stackexchange.com/a/709789/116710]
 * sshfs (install it via: `sudo apt-get install sshfs`):
 
     you can mount folders (via `fullPath`) from `server` as `localFolder` (must exist) on `guest` using:
