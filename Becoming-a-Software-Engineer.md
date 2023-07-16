@@ -54,5 +54,3 @@ Recommendations:
 * ~~StackOverflow Jobs~~ (no longer operating)
 * LinkedIn Jobs
 * Google Job Alerts
-
-* 
