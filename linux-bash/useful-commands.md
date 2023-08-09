@@ -15,6 +15,7 @@
     * [diff's](#diffs)
     * [Find exec](#find-exec)
         * [Replace invalid NTFS characters](#replace-invalid-ntfs-characters)
+        * [Rm files smaller than x KiB](#find-files-smaller-than-x-kib)
     * [Wacom dual monitor config](#wacom-dual-monitor-config)
     * [Get open connections - `netstat`](#get-open-connections---netstat)
     * [`cut`](#cut)
@@ -177,6 +178,19 @@ find ./ -iname "*:*" -exec perl-rename -n 's/:/-/' {} \;
 #                           dry-run ---^^  ^^^^^^----- perl substitute pattern
 ```
 For perl substitute patterns see also https://perldoc.perl.org/perlre.html.
+
+
+### Find files smaller than x KiB
+Here we also specify the file type (via `-name`) to make sure we don't delete anything else:
+
+```bash
+find . -type f -name "*.jpg" -size -2k -delete
+```
+
+* `-2k`: Smaller than 2 KiB
+* `2k`: Exactly 2 KiB
+* `+2k`: Greater than 2 KiB
+
 
 ## Wacom dual monitor config
 Say your monitor is right to your other (main) display and you only want to use your graphics tablet on your right monitor:
