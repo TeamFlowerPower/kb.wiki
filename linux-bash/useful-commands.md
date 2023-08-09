@@ -146,6 +146,10 @@ parallel -j20 -k  'echo {}; sleep 2' ::: {a..g}
 * `--progress`: shows progress and duration of each job
 * `--dry-run`: shows the commands which would be executed
 
+### Run commands on remote machines / clusters
+See [here](https://www.gnu.org/software/parallel/parallel_examples.html#example-using-remote-computers). This allows to distribute tasks on several remote machines considering CPU count and memory just by using `ssh` and `parallel`.
+
+
 ### Examples
 
 ```bash
