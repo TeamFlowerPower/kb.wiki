@@ -63,6 +63,14 @@ done
 # You can access them using echo "${arr[0]}", "${arr[1]}" also
 ```
 
+## Examples
+### Using ranges with leading zeros:
+```bash
+for i in {000..999}; do
+    echo ${i}
+done
+```
+
 ## `if` conditions (`if` and `fi`)
 
 ```bash
