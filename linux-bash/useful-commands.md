@@ -160,6 +160,7 @@ seq -w 0 9999 | parallel touch pict{}.jpg
 # 2| -X spawns jobs groups -> command must support multiple arguments as input
 seq -w 0 9999 | parallel -X touch pict{}.jpg
 ```
+-> more about speed-ups see here: https://www.gnu.org/software/parallel/parallel_examples.html#example-speeding-up-fast-jobs
 
 > On a normal GNU/Linux system you can spawn 32000 jobs using this technique with no problems. To raise the 32000 jobs limit raise `/proc/sys/kernel/pid_max` to 4194303.
 
