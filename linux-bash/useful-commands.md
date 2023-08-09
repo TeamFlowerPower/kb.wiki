@@ -10,6 +10,7 @@
         * [Full-text search](#full-text-search)
         * [Always show file name](#always-show-file-name)
         * [Hide own grep process](#hide-own-grep-process)
+    * [GNU `parallel`](#parallelise-with-gnu-parallel)
     * [Easy table generation for markdown](#easy-table-generation-for-markdown)
     * [Explore *disk usage*](#explore-disk-usage)
     * [diff's](#diffs)
@@ -131,6 +132,63 @@ Install [`csv2md`](https://github.com/mplewis/csvtomd): `pip3 install csv2md`.
 1. Create your table via LibreOffice Calc or MS Excel, ...
 2. Save it as `.csv`
 3. Run `csv2md -d ';' filename` (`-d`: use `;` as delimiter)
+
+
+## Parallelise with GNU `parallel`
+```bash
+# apt-get install parallel
+# pacman -S parallel
+parallel -j20 -k  'echo {}; sleep 2' ::: {a..g}
+```
+
+* `-j`: max number of parallel jobs (`j0` spawns 252 jobs; `j10` spawns 2520 jobs)
+* `-k`: Keep order of output sorted like input (if not set it prints the outputs immediately when one finishes (order can be mixed) -> no slow-down but it needs 4 file handles for each job; if it runs out of file handles, it will wait until it can fetch new handles
+* `--progress`: shows progress and duration of each job
+* `--dry-run`: shows the commands which would be executed
+
+### Examples
+
+```bash
+# Nested for loops
+parallel echo {1} {2} ::: red green blue ::: S M L XL XXL | sort
+```
+
+### Speed-up fast jobs
+```bash
+# 1| fast job - lots of overhead due to process spawning
+seq -w 0 9999 | parallel touch pict{}.jpg
+# 2| -X spawns jobs groups -> command must support multiple arguments as input
+seq -w 0 9999 | parallel -X touch pict{}.jpg
+```
+
+> On a normal GNU/Linux system you can spawn 32000 jobs using this technique with no problems. To raise the 32000 jobs limit raise `/proc/sys/kernel/pid_max` to 4194303.
+
+from https://www.gnu.org/software/parallel/parallel_examples.html#example-speeding-up-fast-jobs
+
+Output of 1 and 2 in a dry run:
+```
+$ seq -w 0 3 | parallel --dry-run touch pict{}.jpg
+touch pict0.jpg
+touch pict1.jpg
+touch pict2.jpg
+touch pict3.jpg
+$ seq -w 0 10 | parallel --dry-run -X touch pict{}.jpg
+touch pict00.jpg pict01.jpg
+touch pict02.jpg pict03.jpg
+touch pict04.jpg pict05.jpg
+touch pict06.jpg pict07.jpg
+touch pict08.jpg pict09.jpg
+touch pict10.jpg
+$ seq -w 0 30 | parallel --dry-run -X touch pict{}.jpg
+touch pict00.jpg pict01.jpg pict02.jpg pict03.jpg
+touch pict04.jpg pict05.jpg pict06.jpg pict07.jpg
+touch pict08.jpg pict09.jpg pict10.jpg pict11.jpg
+touch pict12.jpg pict13.jpg pict14.jpg pict15.jpg
+touch pict16.jpg pict17.jpg pict18.jpg pict19.jpg
+touch pict20.jpg pict21.jpg pict22.jpg pict23.jpg
+touch pict24.jpg pict25.jpg pict26.jpg pict27.jpg
+touch pict28.jpg pict29.jpg pict30.jpg
+```
 
 
 ## Explore *disk usage*
