@@ -145,14 +145,18 @@ parallel -j20 -k  'echo {}; sleep 2' ::: {a..g}
 * `-k`: Keep order of output sorted like input (if not set it prints the outputs immediately when one finishes (order can be mixed) -> no slow-down but it needs 4 file handles for each job; if it runs out of file handles, it will wait until it can fetch new handles
 * `--progress`: shows progress and duration of each job
 * `--dry-run`: shows the commands which would be executed
+* `--pipe`: splits an input file in (by default 1 MB; change with `--block 100m` -> 100 MB blocks (basically the maximum possible)) blocks; by default it detects `\n` as block ends (can be overwritten by using `--recend`
 
 ### Run commands on remote machines / clusters
 See [here](https://www.gnu.org/software/parallel/parallel_examples.html#example-using-remote-computers). This allows to distribute tasks on several remote machines considering CPU count and memory just by using `ssh` and `parallel`.
 
 ### Sudo
-https://www.gnu.org/software/parallel/parallel_examples.html#example-running-sudo-on-remote-computers
+
+* [On localhost](https://www.gnu.org/software/parallel/parallel_examples.html#example-running-sudo)
+* [On remote machines](https://www.gnu.org/software/parallel/parallel_examples.html#example-running-sudo-on-remote-computers)
 
 ### Examples
+See also here: https://www.gnu.org/software/parallel/parallel_examples.html
 
 ```bash
 # Nested for loops
