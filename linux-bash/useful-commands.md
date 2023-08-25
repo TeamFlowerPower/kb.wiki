@@ -17,6 +17,7 @@
     * [Find exec](#find-exec)
         * [Replace invalid NTFS characters](#replace-invalid-ntfs-characters)
         * [Rm files smaller than x KiB](#find-files-smaller-than-x-kib)
+    * [Remove files from file](#remove-files-from-file)
     * [Wacom dual monitor config](#wacom-dual-monitor-config)
     * [Get open connections - `netstat`](#get-open-connections---netstat)
     * [`cut`](#cut)
@@ -259,6 +260,12 @@ find . -type f -name "*.jpg" -size -2k -delete
 * `-2k`: Smaller than 2 KiB
 * `2k`: Exactly 2 KiB
 * `+2k`: Greater than 2 KiB
+
+
+## Remove files from file
+```bash
+while IFS= read -r file ; do rm -- "$file" ; done < /path/to/file/which/contains/files/to/delete.txt
+```
 
 
 ## Wacom dual monitor config
