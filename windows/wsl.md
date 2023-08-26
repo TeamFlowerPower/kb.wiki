@@ -30,6 +30,8 @@ LABEL=cloudimg-rootfs     /                  ext4     defaults    0       0
 //network/share/unc/path  /mnt/mount-point   drvfs    metadata    0       0
 ```
 
+**Make sure the mount points are existing (= folders created => `mkdir ...`)**
+
 **DrvFs** is a file system plugin for WSL to interoperate between the WSL and the Windows file system.
 
 Finally reload fstab: `sudo mount -av`.
