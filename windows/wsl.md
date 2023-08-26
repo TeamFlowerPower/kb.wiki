@@ -1,6 +1,7 @@
 # WSL (Windows Subsystem for Linux)
 On this page we are targeting the Ubuntu WSL. Most of this page should work for others too.
 
+
 ## Installation
 Installation has to be done on a per user level.
 
@@ -12,12 +13,13 @@ Installation has to be done on a per user level.
     * Kali Linux
     * Debian GNU/Linux
 
-## Distribution Update
 
+## Distribution Update
 ```bash
 $sudo do-release-upgrade
 ```
 The default is a LTS release cycle. If you do not want to wait for the releases appear in LTS you can change to the normal release cycle by modifying: `/etc/update-manager/release-upgrades`.
+
 
 ## Network shares in WSL
 Mounted network shares are not automatically accessible in WSL.
@@ -35,3 +37,7 @@ LABEL=cloudimg-rootfs     /                  ext4     defaults    0       0
 **DrvFs** is a file system plugin for WSL to interoperate between the WSL and the Windows file system.
 
 Finally reload fstab: `sudo mount -av`.
+
+
+## Read an `ext4` partition in Windows via wsl
+See here: https://superuser.com/a/1630438/591879
