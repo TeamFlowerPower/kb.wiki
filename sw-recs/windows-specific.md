@@ -25,3 +25,7 @@ Very minimalistic and just what you need. No install.
 
 # CD/DVD/BD burning
 [cdrtfe](https://cdrtfe.sourceforge.io/) -> Windows "frontend for the [cdrtools](https://sourceforge.net/projects/cdrtools/) (cdrecord, mkisofs, readcd, cdda2wav), Mode2CDMaker, VCDImager and other well-known tools."
+
+
+# Disk cloning
+https://www.elby.ch/en/download.html
