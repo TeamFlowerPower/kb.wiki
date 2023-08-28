@@ -5,6 +5,7 @@
 4. `docker build`
 5. `docker run`
 
+
 ## Useful commands
 ### Init docker files and templates
 ```bash
@@ -32,7 +33,11 @@ docker run -it myImage /bin/bash
 ### Build docker image
 ```bash
 docker build --tag someTag .
+
+# or to show the full output (will create a lot of output in your terminal):
+docker build --progress=plain .
 ```
+
 
 ## Dockerfile
 Dockerfile reference guide: https://docs.docker.com/engine/reference/builder/
