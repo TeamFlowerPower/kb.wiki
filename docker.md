@@ -19,6 +19,10 @@ docker image pull mcr.microsoft.com/powershell:latest
 docker run -it mcr.microsoft.com/powershell
 ```
 
+### Build docker image
+```bash
+docker build --tag someTag .
+```
 
 ## Dockerfile
 Dockerfile reference guide: https://docs.docker.com/engine/reference/builder/
