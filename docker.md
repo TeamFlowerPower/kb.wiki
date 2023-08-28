@@ -63,6 +63,7 @@ RUN adduser \
     appuser
 
 # Add env variable to disable interactive dialogues (for dpkg tools like apt)
+# OPTIONAL: Use, if you get interactive prompts during `apt-get install` etc.
 ARG DEBIAN_FRONTEND=noninteractive
 
 # Download dependencies as a separate step to take advantage of Docker's caching.
