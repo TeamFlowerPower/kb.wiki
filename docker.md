@@ -1,4 +1,10 @@
 # Docker
+1. Choose base image
+2. `docker init`
+3. Edit created files by previous step
+4. `docker build`
+5. `docker run`
+
 ## Useful commands
 ### Init docker files and templates
 ```bash
@@ -17,6 +23,10 @@ docker image pull mcr.microsoft.com/powershell:latest
 ### Run interactive shell in docker container
 ```bash
 docker run -it mcr.microsoft.com/powershell
+
+# or (with own image):
+# Runs the image and opens a bash; useful to manually execute a failing step (comment this out in your Dockerfile beforehand):
+docker run -it myImage /bin/bash
 ```
 
 ### Build docker image
