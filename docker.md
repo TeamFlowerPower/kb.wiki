@@ -62,6 +62,9 @@ RUN adduser \
     --uid "${UID}" \
     appuser
 
+# Add env variable to disable interactive dialogues (for dpkg tools like apt)
+ARG DEBIAN_FRONTEND=noninteractive
+
 # Download dependencies as a separate step to take advantage of Docker's caching.
 # Leverage a cache mount to /root/.cache/pip to speed up subsequent builds.
 # Leverage a bind mount to requirements.txt to avoid having to copy them into into this layer.
@@ -82,3 +85,8 @@ COPY utils/helper_script.ps1 /app/utils/
 # What the container should run when it is started.
 ENTRYPOINT [ "python", "my_script.py", "someArg" ]
 ```
+
+### Some comments
+#### `ARG` vs. `ENV`
+* `ARG` only visible during build time of the image
+* `ENV` visible during build of the image **and** run of the application (within the container)
