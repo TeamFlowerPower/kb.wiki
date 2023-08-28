@@ -1,4 +1,24 @@
 # Docker
+## Useful commands
+### Init docker files and templates
+```bash
+docker init
+```
+Generates templates to use docker for several use-cases in an interactive way.
+
+### Pull docker image
+Before using a docker image it has to be pulled from the docker hub. E.g.:
+```bash
+docker image pull mcr.microsoft.com/powershell
+# or with specified tag:
+docker image pull mcr.microsoft.com/powershell:latest
+```
+
+### Run interactive shell in docker container
+```bash
+docker run -it mcr.microsoft.com/powershell
+```
+
 
 ## Dockerfile
 Dockerfile reference guide: https://docs.docker.com/engine/reference/builder/
