@@ -78,12 +78,16 @@ ARG DEBIAN_FRONTEND=noninteractive
 # Download dependencies as a separate step to take advantage of Docker's caching.
 # Leverage a cache mount to /root/.cache/pip to speed up subsequent builds.
 # Leverage a bind mount to requirements.txt to avoid having to copy them into into this layer.
-RUN apt-get update -y && apt-get install -y \
+# 
+# For MacOS the mode must be inserted to set the permissions properly: https://github.com/moby/buildkit/issues/1463#issuecomment-620892736
+RUN --mount=type=cache,target=/root/.cache/pip \
+    --mount=type=bind,source=requirements.txt,target=requirements.txt \
+    apt-get update -y && apt-get install -y \
+    python3 \
+    python3-pip \
     calibre \
     ghostscript && \
-	--mount=type=cache,target=/root/.cache/pip \
-    --mount=type=bind,source=requirements.txt,target=requirements.txt \
-    python -m pip install -r requirements.txt
+    python3 -m pip install -r requirements.txt
 
 # Switch to the non-privileged user to run the application (all subsequent commands cannot be executed as root)
 USER appuser
