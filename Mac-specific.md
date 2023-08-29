@@ -27,3 +27,11 @@ sudo spctl --status
 defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 ```
 -> Reboot afterwards
+
+
+## Apps move to different screens after reconnecting displays
+If you reconnect your displays and applications are not in were they supposed to be but switched to another display. Move the devault display bar in **arrange displays** so that they fit again (somehow for me it worked best to circle it).
+
+> https://superuser.com/a/1220526/591879
+> 
+> ![](https://i.stack.imgur.com/LLQOl.gif)
