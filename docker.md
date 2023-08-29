@@ -21,6 +21,15 @@ docker image pull mcr.microsoft.com/powershell
 docker image pull mcr.microsoft.com/powershell:latest
 ```
 
+### Inspect docker image
+```bash
+$ docker images    
+REPOSITORY                     TAG       IMAGE ID       CREATED       SIZE
+mcr.microsoft.com/powershell   latest    3914ce801a11   6 weeks ago   296MB
+$ docker image inspect 3914ce801a11
+# displays a long JSON with all the information about the image
+```
+
 ### Run interactive shell in docker container
 ```bash
 docker run -it mcr.microsoft.com/powershell
