@@ -97,7 +97,7 @@ COPY my_script.py /app/
 COPY utils/helper_script.ps1 /app/utils/
 
 # What the container should run when it is started.
-ENTRYPOINT [ "python", "my_script.py", "someArg" ]
+ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 ```
 
 ### Some comments
