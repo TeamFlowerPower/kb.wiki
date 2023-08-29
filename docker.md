@@ -96,6 +96,7 @@ USER appuser
 COPY my_script.py /app/
 COPY utils/helper_script.ps1 /app/utils/
 
+WORKDIR Books
 # What the container should run when it is started.
 ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 ```
