@@ -127,6 +127,9 @@ ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 * `ARG` only visible during build time of the image
 * `ENV` visible during build of the image **and** run of the application (within the container)
 
+#### Single vs. multiple `RUN`
+https://stackoverflow.com/questions/39223249/multiple-run-vs-single-chained-run-in-dockerfile-which-is-better
+
 
 ## Gotchas
 ### Mac
