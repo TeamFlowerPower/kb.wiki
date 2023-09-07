@@ -107,7 +107,8 @@ USER appuser
 COPY my_script.py /app/
 COPY utils/helper_script.ps1 /app/utils/
 
-WORKDIR Books
+# Set working directory; will create the directory if not existing
+WORKDIR app/Books
 # What the container should run when it is started.
 ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 ```
