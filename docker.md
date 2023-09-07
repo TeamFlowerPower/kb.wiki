@@ -29,6 +29,14 @@ mcr.microsoft.com/powershell   latest    3914ce801a11   6 weeks ago   296MB
 $ docker image inspect 3914ce801a11
 # displays a long JSON with all the information about the image
 ```
+Shows something like:
+* Architecture
+* OS type/flavour
+* Size
+* Tags
+* Users
+* ...
+
 
 ### Run interactive shell in docker container
 #### Basic use
