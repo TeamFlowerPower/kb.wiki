@@ -125,3 +125,19 @@ ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 #### `ARG` vs. `ENV`
 * `ARG` only visible during build time of the image
 * `ENV` visible during build of the image **and** run of the application (within the container)
+
+
+## Gotchas
+### Mac
+#### qemu: uncaught target signal 6 (Aborted) - core dumped
+```text
+An error has occurred that was not properly handled. Additional information is shown below. The PowerShell process will exit.
+Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
+   at lambda_method7(Closure)
+qemu: uncaught target signal 6 (Aborted) - core dumped
+Aborted
+```
+This can happen if you run a container on a Mac with the Apple silicon (M1).
+
+[Install](https://docs.docker.com/desktop/install/mac-install/#system-requirements) `softwareupdate --install-rosetta` and rebuild the container.
+
