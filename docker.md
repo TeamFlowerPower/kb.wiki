@@ -130,6 +130,7 @@ ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 ## Gotchas
 ### Mac
 #### qemu: uncaught target signal 6 (Aborted) - core dumped
+When you try running something in a container (in this case it was a PowerShell/`pwsh` script):
 ```text
 An error has occurred that was not properly handled. Additional information is shown below. The PowerShell process will exit.
 Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
