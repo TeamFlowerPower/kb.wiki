@@ -113,7 +113,8 @@ USER appuser
 
 # Copy data to image (if a directory does not exist it will be created)
 COPY my_script.py /app/
-COPY utils/helper_script.ps1 /app/utils/
+# COPY and set file owner
+COPY --chown=appuser utils/helper_script.ps1 /app/utils/
 
 # Set working directory; will create the directory if not existing
 WORKDIR app/Books
