@@ -31,6 +31,7 @@ $ docker image inspect 3914ce801a11
 ```
 
 ### Run interactive shell in docker container
+#### Basic use
 ```bash
 docker run -it mcr.microsoft.com/powershell
 
@@ -38,6 +39,16 @@ docker run -it mcr.microsoft.com/powershell
 # Runs the image and opens a bash; useful to manually execute a failing step (comment this out in your Dockerfile beforehand):
 docker run -it myImage /bin/bash
 ```
+
+#### Run as admin
+```bash
+docker run -it --user root myImage /bin/bash
+# or for Windows Server Core:
+docker exec --user ContainerAdministrator -it myImage cmd
+# or for WindowsNanoServer
+docker exec --user ContainerUser -it myImage cmd
+```
+
 
 ### Build docker image
 ```bash
