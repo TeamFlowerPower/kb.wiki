@@ -66,6 +66,8 @@ docker build --tag someTag .
 docker build --progress=plain .
 ```
 
+* Use `--no-cache` to start a clean build
+
 
 ## Dockerfile
 Dockerfile reference guide: https://docs.docker.com/engine/reference/builder/
