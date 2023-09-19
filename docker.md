@@ -103,7 +103,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 # For MacOS the mode must be inserted to set the permissions properly: https://github.com/moby/buildkit/issues/1463#issuecomment-620892736
 RUN --mount=type=cache,target=/root/.cache/pip \
     --mount=type=bind,source=requirements.txt,target=requirements.txt \
-    apt-get update -y && apt-get install -y \
+    apt-get update && apt-get install -y \
     python3 \
     python3-pip \
     calibre \
