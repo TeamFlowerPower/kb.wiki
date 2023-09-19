@@ -142,6 +142,23 @@ Make sure you choose your layers wisely to reduce build-time.
 docker image history --no-trunc myImage
 ```
 
+### Multi-stage builds
+* Separate build-time dependencies
+* Reduce overall image size (by mainly excluding intermedidate steps)
+
+Each `FROM` in the `Dockerfile` introduces a new stage. Only the final stage constitues the resulting image.
+
+#### Copy files from stages
+Use image name in `COPY` command: 
+```dockerfile
+FROM ubuntu:latest AS buildStage1
+# so something
+RUN yarn run build
+
+FROM nginx:alpine
+COPY --from=buildStage1 /app/build /opt/myapp
+```
+
 
 ## Misc
 ### Docker ignore
@@ -149,6 +166,7 @@ docker image history --no-trunc myImage
 vim .dockerignore
 ```
 Like `.gitignore`; omit files that you want to exclude from your docker image (e.g. temporary folders should be omitted but you still want to add a `COPY . .` or so to your `Dockerfile`).
+
 
 ## Gotchas
 ### Mac
