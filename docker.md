@@ -132,6 +132,23 @@ ENTRYPOINT [ "python3", "my_script.py", "someArg" ]
 #### Single vs. multiple `RUN`
 https://stackoverflow.com/questions/39223249/multiple-run-vs-single-chained-run-in-dockerfile-which-is-better
 
+## Docker best practices
+### Layering
+> Once a layer changes, all downstream layers have to be recreated as well.
+Make sure you choose your layers wisely to reduce build-time.
+
+#### Check your layers and commands producing it
+```bash
+docker image history --no-trunc myImage
+```
+
+
+## Misc
+### Docker ignore
+```bash
+vim .dockerignore
+```
+Like `.gitignore`; omit files that you want to exclude from your docker image (e.g. temporary folders should be omitted but you still want to add a `COPY . .` or so to your `Dockerfile`).
 
 ## Gotchas
 ### Mac
