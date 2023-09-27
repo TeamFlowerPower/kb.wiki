@@ -1,9 +1,6 @@
 # SSH Guide
 Following scenario:
-
 You have one PC (let's call it host or `server`) and another mobile PC (called `guest`), you want to access your PC from your `guest` via `ssh`.
-
------------------------------------------------------------------------------------------------------------
 
 ## Short version
 ### Server (to be accessed)
