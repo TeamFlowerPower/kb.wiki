@@ -117,7 +117,7 @@ Assumes that you have google authenticator installed on a mobile device
     1. `yay -S libpam-google-authenticator`
     2. Optional (to display the QR code) `sudo apt-get install libqrencode` (or `qrencode`)
 2. Edit `sudo nano /etc/pam.d/sshd`
-    * Add here `auth      required  pam_google_authenticator.so` at the top
+    * Add here `auth      required  pam_google_authenticator.so` at the top (the order influences the order of password and 2nd factor; here 2nd factor will be asked first)
 3. Edit `/etc/ssh/sshd_confg`
     * Set `ChallengeResponseAuthentication yes`
 4. Reload sshd service (`systemctl reload sshd.service`)
