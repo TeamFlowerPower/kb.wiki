@@ -14,6 +14,8 @@
     * Finds duplicates, empty files etc.
     * Provides an editable shell script as output that will do the clean-up
 * [`remmina`](https://remmina.org/): RDP connections in Linux
+* [`caffeine`](https://launchpad.net/caffeine): Prevent display to turn-off (temporarily)
+    * `sudo apt-get install caffeine`
 
 ## HDD/SSD/... related
 * badblocks
