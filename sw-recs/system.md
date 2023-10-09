@@ -13,6 +13,7 @@
 * [`rmlint`](http://rmlint.readthedocs.org/en/latest/)
     * Finds duplicates, empty files etc.
     * Provides an editable shell script as output that will do the clean-up
+* [`remmina`](https://remmina.org/): RDP connections in Linux
 
 ## HDD/SSD/... related
 * badblocks
