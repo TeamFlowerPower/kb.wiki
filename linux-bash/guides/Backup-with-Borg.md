@@ -15,6 +15,7 @@
       3. [Unmount with](#unmount-with)
 4. [Automation](#automation)
    1. [Backup](#backup)
+   1. [Portable Backup Script](#portable-backup-script)
    2. [Systemd Unit File](#systemd-unit-file)
    3. [Systemd Timer](#systemd-timer)
 
@@ -311,30 +312,6 @@ export BORG_PASSPHRASE=""
 sync
 ```
 
-### Systemd Unit File
-```ini
-#/etc/systemd/system/borg-backup.service
-
-[Unit]
-Description=Borg Backup
- 
-[Service]
-# To avoid permission errors with the backup use the current user/group
-User=yourUser
-Group=users
-
-Type=simple
-
-# We do not want to interrupt other important tasks so we set the scheduling parameters accordingly
-Nice=19
-IOSchedulingClass=2
-IOSchedulingPriority=7
-
-# In case something went wrong during the last backup try to unlock the repository
-ExecStartPre=/usr/bin/borg break-lock /mnt/test_2
-ExecStart=/opt/borg-automation.sh
-```
-
 
 #### Portable backup script
 
@@ -434,6 +411,31 @@ echo "Done with backup \`${TIMESTAMP}\`."
 
 # Just be sure that something was still cached but not written to disk
 sync
+```
+
+
+### Systemd Unit File
+```ini
+#/etc/systemd/system/borg-backup.service
+
+[Unit]
+Description=Borg Backup
+ 
+[Service]
+# To avoid permission errors with the backup use the current user/group
+User=yourUser
+Group=users
+
+Type=simple
+
+# We do not want to interrupt other important tasks so we set the scheduling parameters accordingly
+Nice=19
+IOSchedulingClass=2
+IOSchedulingPriority=7
+
+# In case something went wrong during the last backup try to unlock the repository
+ExecStartPre=/usr/bin/borg break-lock /mnt/test_2
+ExecStart=/opt/borg-automation.sh
 ```
 
 
