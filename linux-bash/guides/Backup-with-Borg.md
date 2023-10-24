@@ -55,6 +55,10 @@ Initialises a backup repository with a repository key - it will be asked for a k
 | BLAKE2b   | `authenticated-blake2` | `repokey-blake2`                         | `keyfile-blake2`                              |
 
 * To automate backups with passphrase set the `BORG_PASSPHRASE` env variable
+* Or use `--encryption none` for not encryption
+* If no encryption is wanted but still to detect malicious tampering
+    * Use `--encryption authenticated`
+    * To work with authenticated repos you will need the passphrase, but there is an emergency workaround: `BORG_WORKAROUNDS=authenticated_no_key`
 * Keyfiles will be stored in `.config/borg/keys`
 * Speed
     * Generally `BLAKE2b` is faster than `SHA-256` (Intel/AMD 64-bit CPUs)
