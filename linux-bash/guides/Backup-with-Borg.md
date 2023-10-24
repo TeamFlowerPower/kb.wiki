@@ -64,6 +64,7 @@ Initialises a backup repository with a repository key - it will be asked for a k
     * Generally `BLAKE2b` is faster than `SHA-256` (Intel/AMD 64-bit CPUs)
     * `authenticated-blake2` is faster than `none` & `authenticated`
     * `--encryption` can be `none` (no passphrase, no keyfile) -> however `SHA-256` is used as chunk ID hash -> **not** the fastest option
+    * See also [here](https://borgbackup.readthedocs.io/en/stable/usage/benchmark.html) in the benchmarking section of the borg docs
 
 If you use keyfiles export them via: `borg key export /path/to/borg/repo /export/location/borg-repo.keyfile` (you must state a file not a folder).
 
