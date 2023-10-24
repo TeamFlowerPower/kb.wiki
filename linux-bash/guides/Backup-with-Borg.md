@@ -335,6 +335,108 @@ ExecStartPre=/usr/bin/borg break-lock /mnt/test_2
 ExecStart=/opt/borg-automation.sh
 ```
 
+
+#### Portable backup script
+
+```bash
+#!/bin/bash
+##################################
+# Borg backup automation script
+##################################
+# Note, this script does NOT:
+# * mount any disk/partitions
+# * initially create your Borg repository
+
+
+## INIT
+# Command used
+# borg init --encryption=none /mnt/h/my_backup
+
+echo "Make sure the backup is mounted as /mnt/h and the disk to backup is mounted as /mnt/x"
+read -r -p "Are you sure? [y/N] " response
+if ! [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
+    echo "Exiting..."
+    exit
+fi
+
+##################################
+# User Configuration
+PATH_TO_BACKUP="/mnt/x"                                 # This path will be backed-up
+BORG_REPO="/mnt/h/my_backup"                            # Path to Borg repository
+
+BORG_COMPRESSION="lz4"                                  # Compression method used for backup
+#BORG_COMPRESSION="lzma"
+# See also: https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO
+
+
+##################################
+# Predefined Configuration
+export BORG_RELOCATED_REPO_ACCESS_IS_OK=no
+export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no
+TIMESTAMP="$(date +"%Y-%m-%d-%H:%M:%S")-$(hostname)"
+
+BORG_PRUNE() {
+borg prune \
+-v \
+--stats \
+--list \
+--keep-yearly=-1 \
+--keep-monthly=25 \
+--keep-weekly=53 \
+--keep-daily=90 \
+${BORG_REPO}
+}
+
+BORG_CREATE() {
+borg create \
+--stats \
+--progress \
+--one-file-system \
+--compression ${BORG_COMPRESSION} \
+--exclude-caches \
+--exclude '/mnt/x/paths/to/exclude/' \
+${BORG_REPO}::${TIMESTAMP} \
+${PATH_TO_BACKUP}
+}
+
+
+####################################################################
+SEPARATOR="-------------------------------"
+SEPARATOR_LONG="---------------------------------------------------------------------------------------------"
+
+HEADING="#################################
+# BORG BACKUP AUTOMATION SCRIPT #
+#################################"
+
+echo "${HEADING}"
+
+# Check if directory to backup is not empty (then it is possibly not mounted)
+if [ -n "$(ls -A ${PATH_TO_BACKUP} 2>/dev/null)" ]
+then
+    echo "All clear; directory to backup is not empty."
+else
+    echo "Directory to backup is empty. Exiting..."
+    exit 0
+fi
+
+# Print version for logging
+echo "Borg version: $(borg --version)"
+
+echo "Starting pruning. This may take some moments ..."
+printf "\tExecution string: \`$(declare -f BORG_PRUNE)\`\n\n"
+BORG_PRUNE 
+printf "Done with pruning.\n\n"
+
+echo "Starting backup for \`${TIMESTAMP}\`. This may take some moments ..."
+printf "\tExecution string: \`$(declare -f BORG_CREATE)\`\n\n"
+BORG_CREATE
+echo "Done with backup \`${TIMESTAMP}\`."
+
+# Just be sure that something was still cached but not written to disk
+sync
+```
+
+
 ### Systemd Timer
 It suffice that `.timer` and `.service` components have the same name.
 
