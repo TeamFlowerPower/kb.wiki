@@ -140,7 +140,15 @@ Notes:
 Borg allows you to directly mount a specific backup to be mounted. In order to work you have to **install** another dependency: `pip3 install llfuse`.
 
 #### Mount
-After the installation we are ready to go:
+After the installation we are ready to go.
+
+Get the list of available backups:
+
+```bash
+borg list /path/to/borg/repo
+```
+
+Do the actual mount:
 
 ```bash
 borg mount /path/to/borg/backup/repo::2019-08-05-00:16:15-usr /mnt/temp/
