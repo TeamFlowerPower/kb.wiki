@@ -174,8 +174,8 @@ For automation this handy scripts might be useful:
 Copy this file to your prefered location like. For example:
 
 ```bash
-cp borg-automation.sh /opt/borg-automation.sh
-sudo chmod 770 /opt/borg-automation.sh
+cp borg-automation.sh /opt/borg-backup/borg-automation.sh
+sudo chmod 770 /opt/borg-backup/borg-automation.sh
 ```
 
 ```bash
@@ -443,7 +443,7 @@ IOSchedulingPriority=7
 
 # In case something went wrong during the last backup try to unlock the repository
 ExecStartPre=/usr/bin/borg break-lock /mnt/test_2
-ExecStart=/opt/borg-automation.sh
+ExecStart=/opt/borg-backup/borg-automation.sh
 ```
 
 
