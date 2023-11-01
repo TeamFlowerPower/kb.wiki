@@ -229,9 +229,11 @@ borg create \
 --exclude '/mnt/some/path/TEMP' \                 # edit excludes
 --exclude '/dev' \                                # The following are excludes for a complete system backup
 --exclude '/home/*/.cache' \
---exclude '/root/*/.cache' \
+--exclude '/root' \
+--exclude '/home/<user>/share' \                  # Add username!!
 --exclude '/home/*/.config/borg/security' \
 --exclude '/lost+found' \
+--exclude '/tmp' \
 --exclude '/mnt' \
 --exclude '/proc' \
 --exclude '/run' \
@@ -241,11 +243,14 @@ borg create \
 --exclude '/var/lib/container' \
 --exclude '/var/lib/lxcfs' \
 --exclude '/var/lib/ooni' \
+--exclude '/var/lib/snapd' \
+--exclude '/var/lib/ubuntu-advantage' \
 --exclude '/var/run' \
 --exclude '/var/lock' \
 --exclude '/var/spool' \
 --exclude '/var/log' \
 --exclude '/var/tmp' \
+--exclude '/var/snap' \
 --exclude '/etc/pacman.d/' \
 --exclude '/etc/.pwd.lock' \
 --exclude '/usr/bin' \
