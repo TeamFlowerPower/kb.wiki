@@ -1,6 +1,6 @@
 # UML
 Diagram types and short description of each:
-<div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/uml-diagram-types.png" height="600px"> </div>
+<div align="center"> <img src="https://github.com/TeamFlowerPower/kb/blob/master/images/uml/uml-diagram-types.png" height="500px"> </div>
 
 
 
