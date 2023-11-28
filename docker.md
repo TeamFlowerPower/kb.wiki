@@ -183,3 +183,9 @@ This can happen if you run a container on a Mac with the Apple silicon (M1).
 
 [Install](https://docs.docker.com/desktop/install/mac-install/#system-requirements) `softwareupdate --install-rosetta` and rebuild the container.
 
+## Docker commands
+* **View processes** (`-a` = all): `sudo docker ps -a`
+* **Run** docker container **deamonised** (docker container would run in the background completely detached from your current shell): `sudo docker run -d <image_name>`
+* Run image with **`ENTRYPOINT`** command in **interactive mode** with `/bin/bash`: `sudo docker run --entrypoint /bin/bash -i -t <image_name>`
+* Run image in interactive mode with `/bin/bash` **mounting the host directory** `/opt/123/` to the container directory `/opt/456/`: `sudo docker run -i -t -v /opt/123/:/opt/456/ <image_name> /bin/bash`
+* **Set environment variables**: `...-e FOO=foo -e BAR=bar...`
