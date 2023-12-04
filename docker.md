@@ -99,6 +99,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 # Download dependencies as a separate step to take advantage of Docker's caching.
 # Leverage a cache mount to /root/.cache/pip to speed up subsequent builds.
 # Leverage a bind mount to requirements.txt to avoid having to copy them into into this layer.
+# Append `:ro` to the file path to mount as read-only
 # 
 # For MacOS the mode must be inserted to set the permissions properly: https://github.com/moby/buildkit/issues/1463#issuecomment-620892736
 RUN --mount=type=cache,target=/root/.cache/pip \
