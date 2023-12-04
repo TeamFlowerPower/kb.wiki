@@ -153,7 +153,7 @@ Each `FROM` in the `Dockerfile` introduces a new stage. Only the final stage con
 Use image name in `COPY` command: 
 ```dockerfile
 FROM ubuntu:latest AS buildStage1
-# so something
+# do something
 RUN yarn run build
 
 FROM nginx:alpine
