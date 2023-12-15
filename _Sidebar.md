@@ -10,6 +10,7 @@
 * [Coloured console output](colour)
 * [Gmailer](send_email)
 * [Human readable](humanReadable)
+* [Random snippets](py-snippets-misc)
 * [SCout (aka pypiscout)](https://github.com/holzkohlengrill/SCout)
 
 </details>
@@ -145,7 +146,7 @@
 * [FOSS](foss)
 * [Handlebars](handlebars)
 * [Jira + Jira automation](jira)
-* [General](misc)
+* [General(YubiKey, QR codes)](misc-general)
 * [Regex cheat sheet](regex-cheat-sheet)
 * [Travis CI](travis-ci)
 * [UML](uml)
@@ -175,7 +176,7 @@
 * [Internet](internet)
 * [Multimedia](multimedia)
 * [System](system)
-* [Windows specific](Windows-specific)
+* [Windows specific](windows-specific)
 * [Mac specific](Mac-specific)
 
 </details>
@@ -193,4 +194,4 @@
 </details>
 
 
-### [Becoming a Software Eng](becoming-a-software-engineer)
+### [Becoming a Software Eng](Becoming-a-Software-Engineer)
