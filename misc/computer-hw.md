@@ -41,3 +41,5 @@ Make sure it fits your
 
 ## RAM
 
+## PSU (Power Supply Unit)
+* [Single Rail vs. multi rail (OC switch/jumper)](https://www.youtube.com/watch?v=PWtKSHT2od8)

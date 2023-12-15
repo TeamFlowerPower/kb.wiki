@@ -143,6 +143,7 @@
 <summary><sup>(un)fold</sub></summary>
 
 * [Docker](docker)
+* [Computer hardware](computer-hw)
 * [FOSS](foss)
 * [Handlebars](handlebars)
 * [Jira + Jira automation](jira)
