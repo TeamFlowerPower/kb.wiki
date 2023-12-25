@@ -2,6 +2,7 @@ Contents:
 1. [SSH Guide](#ssh-guide)
     1. [Short version](#short-version)
     1. [Initial setup](#initial-setup)
+    1. [Maintenance](#maintenance)
 1. [Other nice things](#other-nice-things)
     1. [ssh x-forwarding](#ssh-x-forwarding)
     1. [sshfs](#sshfs)
@@ -24,7 +25,7 @@ You have one PC (let's call it host or `server`) and another mobile PC (called `
 
 -----------------------------------------------------------------------------------------------------------
 
-## Initital Setup
+## Initial Setup
 First you need ssh-server installed on `server` via:
 
 ```bash
@@ -89,6 +90,15 @@ ssh user@earthUrl
 ```
 
 The file `~/.ssh/authorized_keys` should appear **on the host system (`server`)** which contains one line per key followed by `username@computerName`.
+
+
+## Maintenance
+### Removal and management of ssh keys
+#### Authorised Keys - who can access me
+In `~/.ssh/authorized_keys` you'll find systems having access (one host each line) to your current machine; maintain those lists (this is the part where the public keys are copied via `ssh-copy-id` are pasted).
+
+#### Known hosts - to whom I connected
+In `~/.ssh/known_hosts` you'll find systems you accesses (one host each line). When connecting via `ssh` to a known host and the identity changed somehow  you might need to remove some entries here (or you were hacked via a MITM and should not continue the connection attempt).
 
 
 ## Other nice things
