@@ -49,6 +49,16 @@ Exit status is `true` (/`0`).
 
 
 # Control structures
+## while
+```bash
+inputFile="./diff.txt"
+
+while read file; do
+    cp ${file}  "./diffedFiles"
+done < ${inputFile}
+```
+Note that we also use our variable to redirect the contents to the loop (works also to store loop outputs in a variable). 
+
 ## for
 Example using an array:
     
@@ -62,6 +72,7 @@ for i in "${arr[@]}"; do
 done
 # You can access them using echo "${arr[0]}", "${arr[1]}" also
 ```
+
 
 ## Examples
 ### Using ranges with leading zeros:
