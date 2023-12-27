@@ -147,6 +147,7 @@
 * [FOSS](foss)
 * [Handlebars](handlebars)
 * [Jira + Jira automation](jira)
+* [John & Hashcat](hashcat-john)
 * [General(YubiKey, QR codes)](misc-general)
 * [Regex cheat sheet](regex-cheat-sheet)
 * [Travis CI](travis-ci)
