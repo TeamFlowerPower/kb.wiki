@@ -21,7 +21,7 @@ Penetration testing and password cracking tool. Computation more GPU-based compa
 https://hashcat.net/wiki/doku.php?id=example_hashes
 
 
-## Example use
+# Example use
 ## Recover pdf password
 ```bash
 /snap/john-the-ripper/<version>/run/pdf2john.pl /path/to/pdf
