@@ -20,6 +20,9 @@ Penetration testing and password cracking tool. Computation more GPU-based compa
 ## Available hashes
 https://hashcat.net/wiki/doku.php?id=example_hashes
 
+## WPA/WPA2
+https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2
+
 
 # Example use
 ## Recover pdf password
