@@ -4,4 +4,4 @@
 * [Finicky](https://github.com/johnste/finicky) -> Choose a browser based on an URL naming pattern (regex)
 * [Maccy](https://github.com/p0deje/Maccy) -> Clipboard history (free if installed via `brew`)
 * [Linear Mouse](https://github.com/linearmouse/linearmouse) -> Configure (each) mouse (individually) => best thing: when using a normal mouse you can disable the the mouse acceleration while scrolling (a big relief 🙌)
-* [UTM](https://github.com/utmapp/UTM) -> OSS virtualisation SW (so far VirtualBox does not work with the M1 processor; even with the beta version for the Apple silicon)
+* [UTM](https://github.com/utmapp/UTM) -> FOSS virtualisation SW based on Qemu (so far VirtualBox does not work with the M1 processor; even with the beta version for the Apple silicon)
