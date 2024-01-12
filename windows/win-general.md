@@ -1,6 +1,7 @@
 This page addresses mainly Windows 10+
 
 ## Power management
+### Disable Windows auto-power up:
 Disable Windows from automatically power up/boot:
 Got to `Start` -> `Edit power plan` -> `Advanced Settings` -> in the tree search for `Sleep` -> expand and search for `Allow wake timers` -> change it to `Disable`.
 
