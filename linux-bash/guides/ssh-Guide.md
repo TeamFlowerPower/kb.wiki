@@ -1,9 +1,19 @@
+Contents:
+1. [SSH Guide](#ssh-guide)
+    1. [Short version](#short-version)
+    1. [Initial setup](#initial-setup)
+    1. [Maintenance](#maintenance)
+1. [Other nice things](#other-nice-things)
+    1. [ssh x-forwarding](#ssh-x-forwarding)
+    1. [sshfs](#sshfs)
+1. [2fa ssh](#2fa-ssh)
+1. [SFTP](#sftp)
+    1. [Further reading](#further-reading)
+
+
 # SSH Guide
 Following scenario:
-
 You have one PC (let's call it host or `server`) and another mobile PC (called `guest`), you want to access your PC from your `guest` via `ssh`.
-
------------------------------------------------------------------------------------------------------------
 
 ## Short version
 ### Server (to be accessed)
@@ -15,7 +25,7 @@ You have one PC (let's call it host or `server`) and another mobile PC (called `
 
 -----------------------------------------------------------------------------------------------------------
 
-## Initital Setup
+## Initial Setup
 First you need ssh-server installed on `server` via:
 
 ```bash
@@ -82,20 +92,33 @@ ssh user@earthUrl
 The file `~/.ssh/authorized_keys` should appear **on the host system (`server`)** which contains one line per key followed by `username@computerName`.
 
 
-----------------------------------------------
+## Maintenance
+### Removal and management of ssh keys
+#### Authorised Keys - who can access me
+In `~/.ssh/authorized_keys` you'll find systems having access (one host each line) to your current machine; maintain those lists (this is the part where the public keys are copied via `ssh-copy-id` are pasted).
+
+#### Known hosts - to whom I connected
+In `~/.ssh/known_hosts` you'll find systems you accesses (one host each line). When connecting via `ssh` to a known host and the identity changed somehow  you might need to remove some entries here (or you were hacked via a MITM and should not continue the connection attempt).
 
 
 ## Other nice things
-* ssh x-forwarding (but it is slow)
-    * edit `/etc/ssh/sshd_config` and uncomment `X11Forwarding yes` (possibly you have to change `no` to `yes`)
-    * restart the ssh service: `systemctl restart `sshd.service`
-    * Now try to start your application: `ssh -X <user>@<hostnameOrIP> thunar`
-* sshfs (install it via: `sudo apt-get install sshfs`):
+### ssh x-forwarding
+ssh x-forwarding allows to forward X11 GUI applications via ssh (but it might be slow)
+* edit `/etc/ssh/sshd_config` and uncomment `X11Forwarding yes` (possibly you have to change `no` to `yes`)
+* restart the ssh service: `systemctl restart sshd.service`
+* Now try to start your application: `ssh -X <user>@<hostnameOrIP> thunar` (or a generic session without the application name)
+    * To verify your successful X11 connection run on the remote host `xauth list` and see if any entry appears
+    * If you get a "cannot open display" error but running programs like `xclock` works try: [`export XAUTHORITY=$HOME/.Xauthority`]
+(https://unix.stackexchange.com/a/709789/116710)
 
-    you can mount folders (via `fullPath`) from `server` as `localFolder` (must exist) on `guest` using:
-    ```
-    sshfs user@earthUrl:/fullPath localFolder
-    ```
+### sshfs
+Install via: `sudo apt-get install sshfs`
+
+You can mount folders (via `fullPath`) from `server` as `localFolder` (must exist) on `guest` using:
+```
+sshfs user@earthUrl:/fullPath localFolder
+```
+
     
 ## 2fa ssh
 Assumes that you have google authenticator installed on a mobile device
@@ -104,7 +127,7 @@ Assumes that you have google authenticator installed on a mobile device
     1. `yay -S libpam-google-authenticator`
     2. Optional (to display the QR code) `sudo apt-get install libqrencode` (or `qrencode`)
 2. Edit `sudo nano /etc/pam.d/sshd`
-    * Add here `auth      required  pam_google_authenticator.so` at the top
+    * Add here `auth      required  pam_google_authenticator.so` at the top (the order influences the order of password and 2nd factor; here 2nd factor will be asked first)
 3. Edit `/etc/ssh/sshd_confg`
     * Set `ChallengeResponseAuthentication yes`
 4. Reload sshd service (`systemctl reload sshd.service`)

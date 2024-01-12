@@ -1,4 +1,41 @@
-This page addresses mainly Windows 10
+This page addresses mainly Windows 10+
+
+## Power management
+### Disable Windows auto-power up:
+Disable Windows from automatically power up/boot:
+Got to `Start` -> `Edit power plan` -> `Advanced Settings` -> in the tree search for `Sleep` -> expand and search for `Allow wake timers` -> change it to `Disable`.
+
+
+## Disk management
+### Remove EFI partition
+The *Disk Management* software (default in Windows) will not allow to delete an EFI partition. Therefore you have to use the tool `Diskpart` (comes with Windows):
+```
+DISKPART> list disk
+
+  Disk ###  Status         Size     Free     Dyn  Gpt
+  --------  -------------  -------  -------  ---  ---
+  Disk 0    Online          931 GB      0 B        *
+  Disk 1    Online          111 GB   111 GB        *
+
+DISKPART> sel disk 1
+
+Disk 1 is now the selected disk.
+
+DISKPART> list partition
+
+  Partition ###  Type              Size     Offset
+  -------------  ----------------  -------  -------
+  Partition 2    System             244 MB  1024 KB
+
+DISKPART> sel partition 2
+
+Partition 2 is now the selected partition.
+
+DISKPART> delete partition override
+
+DiskPart successfully deleted the selected partition.
+```
+
 
 ## Locations & Paths
 * **UUID**s for mounted drives: execute the `mountvol` command (after the help message all drives will be shown)

@@ -1,6 +1,6 @@
 # Content
 * [Content](#content)
-    * [ddrescue](#ddrescue)
+    * [ddrescue](#ddrescue) - Recover hard disks, scratched CDs, DVDs, ...
     * [grep](#grep)    
         * [Interesting options](#interesting-options)
             * [Invert match (exclude)](#invert-match-exclude)
@@ -10,11 +10,14 @@
         * [Full-text search](#full-text-search)
         * [Always show file name](#always-show-file-name)
         * [Hide own grep process](#hide-own-grep-process)
+    * [GNU `parallel`](#parallelise-with-gnu-parallel)
     * [Easy table generation for markdown](#easy-table-generation-for-markdown)
     * [Explore *disk usage*](#explore-disk-usage)
     * [diff's](#diffs)
     * [Find exec](#find-exec)
         * [Replace invalid NTFS characters](#replace-invalid-ntfs-characters)
+        * [Rm files smaller than x KiB](#find-files-smaller-than-x-kib)
+    * [Remove files from file](#remove-files-from-file)
     * [Wacom dual monitor config](#wacom-dual-monitor-config)
     * [Get open connections - `netstat`](#get-open-connections---netstat)
     * [`cut`](#cut)
@@ -24,10 +27,10 @@
     * [Password generators](#password-generators)
         * [`apg`](#apg)
         * [`pwgen`](#pwgen)
-    * [`readlink`](#readlink)
-    * [`tee`](#tee)
-    * [`touch`](#touch)
-    * [watch](#watch)
+    * [`readlink`](#readlink) - get absolute path
+    * [`tee`](#tee) - use a pipe for two consumer simultaneously
+    * [`touch`](#touch) - touch or create file
+    * [watch](#watch) - monitor commands
         * [Example 1](#example-1)
     * [Example 2](#example-2)
     * [Get path of executable](#get-path-of-executable)
@@ -132,6 +135,74 @@ Install [`csv2md`](https://github.com/mplewis/csvtomd): `pip3 install csv2md`.
 3. Run `csv2md -d ';' filename` (`-d`: use `;` as delimiter)
 
 
+## Parallelise with GNU `parallel`
+```bash
+# apt-get install parallel
+# pacman -S parallel
+parallel -j20 -k  'echo {}; sleep 2' ::: {a..g}
+```
+
+* `-j`: max number of parallel jobs (`j0` spawns 252 jobs; `j10` spawns 2520 jobs)
+* `-k`: Keep order of output sorted like input (if not set it prints the outputs immediately when one finishes (order can be mixed) -> no slow-down but it needs 4 file handles for each job; if it runs out of file handles, it will wait until it can fetch new handles
+* `--progress`: shows progress and duration of each job
+* `--dry-run`: shows the commands which would be executed
+* `--pipe`: splits an input file in (by default 1 MB; change with `--block 100m` -> 100 MB blocks (basically the maximum possible)) blocks; by default it detects `\n` as block ends (can be overwritten by using `--recend`
+
+### Run commands on remote machines / clusters
+See [here](https://www.gnu.org/software/parallel/parallel_examples.html#example-using-remote-computers). This allows to distribute tasks on several remote machines considering CPU count and memory just by using `ssh` and `parallel`.
+
+### Sudo
+
+* [On localhost](https://www.gnu.org/software/parallel/parallel_examples.html#example-running-sudo)
+* [On remote machines](https://www.gnu.org/software/parallel/parallel_examples.html#example-running-sudo-on-remote-computers)
+
+### Examples
+See also here: https://www.gnu.org/software/parallel/parallel_examples.html
+
+```bash
+# Nested for loops
+parallel echo {1} {2} ::: red green blue ::: S M L XL XXL | sort
+```
+
+### Speed-up fast jobs
+```bash
+# 1| fast job - lots of overhead due to process spawning
+seq -w 0 9999 | parallel touch pict{}.jpg
+# 2| -X spawns jobs groups -> command must support multiple arguments as input
+seq -w 0 9999 | parallel -X touch pict{}.jpg
+```
+-> more about speed-ups see here: https://www.gnu.org/software/parallel/parallel_examples.html#example-speeding-up-fast-jobs
+
+> On a normal GNU/Linux system you can spawn 32000 jobs using this technique with no problems. To raise the 32000 jobs limit raise `/proc/sys/kernel/pid_max` to 4194303.
+
+from https://www.gnu.org/software/parallel/parallel_examples.html#example-speeding-up-fast-jobs
+
+Output of 1 and 2 in a dry run:
+```
+$ seq -w 0 3 | parallel --dry-run touch pict{}.jpg
+touch pict0.jpg
+touch pict1.jpg
+touch pict2.jpg
+touch pict3.jpg
+$ seq -w 0 10 | parallel --dry-run -X touch pict{}.jpg
+touch pict00.jpg pict01.jpg
+touch pict02.jpg pict03.jpg
+touch pict04.jpg pict05.jpg
+touch pict06.jpg pict07.jpg
+touch pict08.jpg pict09.jpg
+touch pict10.jpg
+$ seq -w 0 30 | parallel --dry-run -X touch pict{}.jpg
+touch pict00.jpg pict01.jpg pict02.jpg pict03.jpg
+touch pict04.jpg pict05.jpg pict06.jpg pict07.jpg
+touch pict08.jpg pict09.jpg pict10.jpg pict11.jpg
+touch pict12.jpg pict13.jpg pict14.jpg pict15.jpg
+touch pict16.jpg pict17.jpg pict18.jpg pict19.jpg
+touch pict20.jpg pict21.jpg pict22.jpg pict23.jpg
+touch pict24.jpg pict25.jpg pict26.jpg pict27.jpg
+touch pict28.jpg pict29.jpg pict30.jpg
+```
+
+
 ## Explore *disk usage*
 ncdu is a command line tool to explore the current disk usage:
 
@@ -177,6 +248,25 @@ find ./ -iname "*:*" -exec perl-rename -n 's/:/-/' {} \;
 #                           dry-run ---^^  ^^^^^^----- perl substitute pattern
 ```
 For perl substitute patterns see also https://perldoc.perl.org/perlre.html.
+
+
+### Find files smaller than x KiB
+Here we also specify the file type (via `-name`) to make sure we don't delete anything else:
+
+```bash
+find . -type f -name "*.jpg" -size -2k -delete
+```
+
+* `-2k`: Smaller than 2 KiB
+* `2k`: Exactly 2 KiB
+* `+2k`: Greater than 2 KiB
+
+
+## Remove files from file
+```bash
+while IFS= read -r file ; do rm -- "$file" ; done < /path/to/file/which/contains/files/to/delete.txt
+```
+
 
 ## Wacom dual monitor config
 Say your monitor is right to your other (main) display and you only want to use your graphics tablet on your right monitor:

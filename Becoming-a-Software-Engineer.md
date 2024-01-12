@@ -48,3 +48,9 @@ Recommendations:
 * Learn Regular Expressions - once you know them they'll be your best friend
 * Follow StackExchange pages
 * If you like puzzling sites like https://codesignal.com/ are fun; they also teach you to become a better problem solver
+
+
+# Job Search
+* ~~StackOverflow Jobs~~ (no longer operating)
+* LinkedIn Jobs
+* Google Job Alerts

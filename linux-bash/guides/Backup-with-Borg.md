@@ -15,6 +15,7 @@
       3. [Unmount with](#unmount-with)
 4. [Automation](#automation)
    1. [Backup](#backup)
+   1. [Portable Backup Script](#portable-backup-script)
    2. [Systemd Unit File](#systemd-unit-file)
    3. [Systemd Timer](#systemd-timer)
 
@@ -55,11 +56,16 @@ Initialises a backup repository with a repository key - it will be asked for a k
 | BLAKE2b   | `authenticated-blake2` | `repokey-blake2`                         | `keyfile-blake2`                              |
 
 * To automate backups with passphrase set the `BORG_PASSPHRASE` env variable
+* Or use `--encryption none` for not encryption
+* If no encryption is wanted but still to detect malicious tampering
+    * Use `--encryption authenticated`
+    * To work with authenticated repos you will need the passphrase, but there is an emergency workaround: `BORG_WORKAROUNDS=authenticated_no_key`
 * Keyfiles will be stored in `.config/borg/keys`
 * Speed
     * Generally `BLAKE2b` is faster than `SHA-256` (Intel/AMD 64-bit CPUs)
     * `authenticated-blake2` is faster than `none` & `authenticated`
     * `--encryption` can be `none` (no passphrase, no keyfile) -> however `SHA-256` is used as chunk ID hash -> **not** the fastest option
+    * See also [here](https://borgbackup.readthedocs.io/en/stable/usage/benchmark.html) in the benchmarking section of the borg docs
 
 If you use keyfiles export them via: `borg key export /path/to/borg/repo /export/location/borg-repo.keyfile` (you must state a file not a folder).
 
@@ -134,7 +140,15 @@ Notes:
 Borg allows you to directly mount a specific backup to be mounted. In order to work you have to **install** another dependency: `pip3 install llfuse`.
 
 #### Mount
-After the installation we are ready to go:
+After the installation we are ready to go.
+
+Get the list of available backups:
+
+```bash
+borg list /path/to/borg/repo
+```
+
+Do the actual mount:
 
 ```bash
 borg mount /path/to/borg/backup/repo::2019-08-05-00:16:15-usr /mnt/temp/
@@ -160,8 +174,8 @@ For automation this handy scripts might be useful:
 Copy this file to your prefered location like. For example:
 
 ```bash
-cp borg-automation.sh /opt/borg-automation.sh
-sudo chmod 770 /opt/borg-automation.sh
+cp borg-automation.sh /opt/borg-backup/borg-automation.sh
+sudo chmod 770 /opt/borg-backup/borg-automation.sh
 ```
 
 ```bash
@@ -215,9 +229,11 @@ borg create \
 --exclude '/mnt/some/path/TEMP' \                 # edit excludes
 --exclude '/dev' \                                # The following are excludes for a complete system backup
 --exclude '/home/*/.cache' \
---exclude '/root/*/.cache' \
+--exclude '/root' \
+--exclude '/home/<user>/share' \                  # Add username!!
 --exclude '/home/*/.config/borg/security' \
 --exclude '/lost+found' \
+--exclude '/tmp' \
 --exclude '/mnt' \
 --exclude '/proc' \
 --exclude '/run' \
@@ -227,11 +243,14 @@ borg create \
 --exclude '/var/lib/container' \
 --exclude '/var/lib/lxcfs' \
 --exclude '/var/lib/ooni' \
+--exclude '/var/lib/snapd' \
+--exclude '/var/lib/ubuntu-advantage' \
 --exclude '/var/run' \
 --exclude '/var/lock' \
 --exclude '/var/spool' \
 --exclude '/var/log' \
 --exclude '/var/tmp' \
+--exclude '/var/snap' \
 --exclude '/etc/pacman.d/' \
 --exclude '/etc/.pwd.lock' \
 --exclude '/usr/bin' \
@@ -306,6 +325,108 @@ export BORG_PASSPHRASE=""
 sync
 ```
 
+
+#### Portable backup script
+
+```bash
+#!/bin/bash
+##################################
+# Borg backup automation script
+##################################
+# Note, this script does NOT:
+# * mount any disk/partitions
+# * initially create your Borg repository
+
+
+## INIT
+# Command used
+# borg init --encryption=none /mnt/h/my_backup
+
+echo "Make sure the backup is mounted as /mnt/h and the disk to backup is mounted as /mnt/x"
+read -r -p "Are you sure? [y/N] " response
+if ! [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
+    echo "Exiting..."
+    exit
+fi
+
+##################################
+# User Configuration
+PATH_TO_BACKUP="/mnt/x"                                 # This path will be backed-up
+BORG_REPO="/mnt/h/my_backup"                            # Path to Borg repository
+
+BORG_COMPRESSION="lz4"                                  # Compression method used for backup
+#BORG_COMPRESSION="lzma"
+# See also: https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO
+
+
+##################################
+# Predefined Configuration
+export BORG_RELOCATED_REPO_ACCESS_IS_OK=no
+export BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no
+TIMESTAMP="$(date +"%Y-%m-%d-%H:%M:%S")-$(hostname)"
+
+BORG_PRUNE() {
+borg prune \
+-v \
+--stats \
+--list \
+--keep-yearly=-1 \
+--keep-monthly=25 \
+--keep-weekly=53 \
+--keep-daily=90 \
+${BORG_REPO}
+}
+
+BORG_CREATE() {
+borg create \
+--stats \
+--progress \
+--one-file-system \
+--compression ${BORG_COMPRESSION} \
+--exclude-caches \
+--exclude '/mnt/x/paths/to/exclude/' \
+${BORG_REPO}::${TIMESTAMP} \
+${PATH_TO_BACKUP}
+}
+
+
+####################################################################
+SEPARATOR="-------------------------------"
+SEPARATOR_LONG="---------------------------------------------------------------------------------------------"
+
+HEADING="#################################
+# BORG BACKUP AUTOMATION SCRIPT #
+#################################"
+
+echo "${HEADING}"
+
+# Check if directory to backup is not empty (then it is possibly not mounted)
+if [ -n "$(ls -A ${PATH_TO_BACKUP} 2>/dev/null)" ]
+then
+    echo "All clear; directory to backup is not empty."
+else
+    echo "Directory to backup is empty. Exiting..."
+    exit 0
+fi
+
+# Print version for logging
+echo "Borg version: $(borg --version)"
+
+echo "Starting pruning. This may take some moments ..."
+printf "\tExecution string: \`$(declare -f BORG_PRUNE)\`\n\n"
+BORG_PRUNE 
+printf "Done with pruning.\n\n"
+
+echo "Starting backup for \`${TIMESTAMP}\`. This may take some moments ..."
+printf "\tExecution string: \`$(declare -f BORG_CREATE)\`\n\n"
+BORG_CREATE
+echo "Done with backup \`${TIMESTAMP}\`."
+
+# Just be sure that something was still cached but not written to disk
+sync
+```
+
+
 ### Systemd Unit File
 ```ini
 #/etc/systemd/system/borg-backup.service
@@ -327,8 +448,9 @@ IOSchedulingPriority=7
 
 # In case something went wrong during the last backup try to unlock the repository
 ExecStartPre=/usr/bin/borg break-lock /mnt/test_2
-ExecStart=/opt/borg-automation.sh
+ExecStart=/opt/borg-backup/borg-automation.sh
 ```
+
 
 ### Systemd Timer
 It suffice that `.timer` and `.service` components have the same name.

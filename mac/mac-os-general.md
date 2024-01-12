@@ -1,4 +1,5 @@
 # Mac OS
+* [Linear Mouse](https://github.com/linearmouse/linearmouse) -> Configure (each) mouse (individually) => best thing: when using a normal mouse you can disable the the mouse acceleration while scrolling (a big relief 🙌)
 ## Fix error: `can't be opened because Apple cannot check it for malicious software.`
 ```bash
 xattr -d com.apple.quarantine /Applications/<appName>.app
@@ -20,3 +21,11 @@ sudo spctl --status
 defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 ```
 -> Reboot afterwards
+
+
+## Apps move to different screens after reconnecting displays
+If you reconnect your displays and applications are not in were they supposed to be but switched to another display. Move the devault display bar in **arrange displays** so that they fit again (somehow for me it worked best to circle it).
+
+> https://superuser.com/a/1220526/591879
+> 
+> ![](https://i.stack.imgur.com/LLQOl.gif)

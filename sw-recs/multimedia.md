@@ -6,6 +6,8 @@
 * [fre:ac](https://github.com/enzo1982/freac) https://www.freac.org/
     * "fre:ac is a free and open source audio converter. It supports audio CD ripping and tag editing and converts between various audio file formats."
     * [FLAC options](https://xiph.org/flac/documentation_tools_flac.html)
+* [xcfa](https://www.xcfa.tuxfamily.org/) Similar to `fre:ac` but only available for Linux
+    * `fre:ac` is probably the better alternative since it is better maintained but both are great tools
 * ReplayGain
     * FLAC: `metaflac` (part of `flac` package): `metaflac --add-replay-gain ./*.flac` / `--scan-replay-gain` to just display the values without writing it
     * mp3gain: `mp3gain -s s -o -q ./*.mp3` (`-s s` only display without changing it)
@@ -44,3 +46,16 @@ Good, but superseeded by the software mentioned above:
     * Create 2D pixel graphics
 * [Weasis](https://nroduit.github.io/en/)
     * Read DICOM files (2D/3D, measurement, ...)
+
+
+## Docs
+### PDF
+* [`pdfarranger`](https://github.com/pdfarranger/pdfarranger?tab=readme-ov-file): great GUI tool to create bookmarks, mix and match pdf's
+    * Great alternative for `pdfmod` and `pdfshuffler`; both are either not always stable or no longer available on the official repositories (e.g. Ubuntu)
+    * Also available on Windows! (not only via WSL)
+* `pdfmod`: great GUI tool to create bookmarks, mix and match pdf's
+* `ghostscript`: pdf Swiss Army Knife
+
+### LaTeX
+* `texlive-full`: LaTeX packages (all; makes it easier instead of finding and installing each package individually)
+* `texstudio`: Best LaTeX IDE

@@ -51,6 +51,11 @@ Open `Settings Editor` (or via `xfce4-settings-manager` in terminal) -> `xfwm4` 
 
 If you did click reset you can add it again by adding a new entry `/general/easy_click`; type=`Ssring`.
 
+
+## Update SSD driver
+https://wiki.archlinux.org/title/Solid_state_drive#Update_under_Linux
+
+
 ## Filesystem information
 * `df -T` : Report file system for every mount point
     ```text
