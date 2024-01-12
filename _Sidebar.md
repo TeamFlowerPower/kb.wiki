@@ -165,6 +165,15 @@
 </details>
 
 
+### Mac
+<details open>
+<summary><sup>(un)fold</sub></summary>
+
+* [General](mac-os-general)
+
+</details>
+
+
 ### SW recommendations
 <details open>
 <summary><sup>(un)fold</sub></summary>
@@ -174,8 +183,8 @@
 * [Internet](internet)
 * [Multimedia](multimedia)
 * [System](system)
-* [Windows specific](Windows-specific)
-* [Mac specific](Mac-specific)
+* [Windows specific](windows-specific)
+* [Mac specific](mac-specific)
 
 </details>
 

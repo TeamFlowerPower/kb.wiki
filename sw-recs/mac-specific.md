@@ -3,26 +3,4 @@
 * [Easy Move+Resize](https://github.com/dmarcotte/easy-move-resize) -> XFCE-like window resize and move (click and draw (anywhere on the window))
 * [Finicky](https://github.com/johnste/finicky) -> Choose a browser based on an URL naming pattern (regex)
 * [Maccy](https://github.com/p0deje/Maccy) -> Clipboard history (free if installed via `brew`)
-
-# Misc
-## Fix error: `can't be opened because Apple cannot check it for malicious software.`
-```bash
-xattr -d com.apple.quarantine /Applications/<appName>.app
-```
-
-## Stop Mac from stopping me opening files
-```
-# Check status with
-sudo spctl --status
-
-sudo spctl --master-disable
-
-# Check status with
-sudo spctl --status
-```
-
-## Stop creating `DS_STORE` files
-```
-defaults write com.apple.desktopservices DSDontWriteNetworkStores true
-```
--> Reboot afterwards
+* [UTM](https://github.com/utmapp/UTM) -> OSS virtualisation SW (so far VirtualBox does not work with the M1 processor; even with the beta version for the Apple silicon)
