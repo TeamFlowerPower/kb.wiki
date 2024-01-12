@@ -1,5 +1,4 @@
 # Mac OS
-* [Linear Mouse](https://github.com/linearmouse/linearmouse) -> Configure (each) mouse (individually) => best thing: when using a normal mouse you can disable the the mouse acceleration while scrolling (a big relief 🙌)
 ## Fix error: `can't be opened because Apple cannot check it for malicious software.`
 ```bash
 xattr -d com.apple.quarantine /Applications/<appName>.app
