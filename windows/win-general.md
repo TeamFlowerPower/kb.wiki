@@ -1,5 +1,10 @@
 This page addresses mainly Windows 10+
 
+## Power management
+Disable Windows from automatically power up/boot:
+Got to `Start` -> `Edit power plan` -> `Advanced Settings` -> in the tree search for `Sleep` -> expand and search for `Allow wake timers` -> change it to `Disable`.
+
+
 ## Disk management
 ### Remove EFI partition
 The *Disk Management* software (default in Windows) will not allow to delete an EFI partition. Therefore you have to use the tool `Diskpart` (comes with Windows):
