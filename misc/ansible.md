@@ -1,0 +1,257 @@
+# Ansible
+is an automation framework that works agentless by leveraging SSH to access remote machines.
+
+Main components:
+* Control node: where Ansible is installed (you run commands like `ansible`, `ansible-inventory` or `ansible-vault` from here)
+    * Multiple are possible but Ansible does not coordinate across them (see *AAP* if this is desired)
+* Inventory (aka hostfile): one or more lists of managed nodes
+* Managed nodes (aka hosts): systems to manage via Ansible
+
+
+## Installation
+```bash
+pip install ansible
+```
+
+
+## Inventory
+An inventory manages your nodes (e.g. hosts).
+
+* Nodes are specified by **FQDN** or **IP address**
+* Make sure you added the **SSH key** of the control node to all of your managed nodes
+
+The inventory consists of a `.ini` or `.yml` file structure:
+
+### `ini`
+```ini
+[someHostGroup]
+myhost.lan
+102.23.02.01
+```
+We'll focus, however, on the `yml` format.
+
+### `yml`
+```yml
+---
+someHostGroup:
+  hosts:
+    a_host:                                 # Reachable via this name as hostname
+    my_host:
+      ansible_host: host_alias_fqdn.lan
+    another_host:
+      ansible_host: 192.168.1.222
+      ansible_user: user_used_to_log_in_via_ssh
+    webserver:
+      ansible_host: 102.23.02.01:5555       # To define a non-standard SSH port
+      # or via:
+      ansible_port: 5555
+      # Some variable for a specific host
+      http_port: 443                        # Has precedence over http_port in vars below
+    # Variables valid for all hosts in a group
+  vars:
+      a_group_variable: 1234
+      http_port: 443
+      http_port: 999                      # Variables can be overwritten (order matters!)
+
+someOtherHostGroup:
+  hosts:
+    another_host:
+      ansible_host: another_host.lan
+    www[01:10:2].helloworld.com:             # Matches www01.helloworld.com, www03.helloworld.com, www05.helloworld.com, ... (01 until 10 (inclusive); step size = 2); see also: https://docs.ansible.com/ansible/2.7/user_guide/intro_patterns.html#working-with-patterns
+    ~(sftp|portal)\.helloworld\.com:         # Tell ansible you are using a RegEx by prefixing `~`
+  
+someMetaGroup:
+  children:
+    someHostGroup:
+    someOtherHostGroup:
+```
+
+* **2 spaces per indent level**
+* `ansible_*`, `hosts` are reserved keywords
+* More about [host patterns](https://docs.ansible.com/ansible/latest/inventory_guide/intro_patterns.html#intro-patterns)
+* **groups** are usually clustered as what (topology, type, ...) / where (geographic location) or when (stage)
+* **metagroups** are used to organise multiple groups
+    * `children` is a reserved keyword to include groups (notice the trailing `:` after the group names)
+    * Circular relationships are not allowed
+* **default groups** created by Ansible
+    * `all`: Every host in the inventory
+        * If you want to set variables for the `all` group inside the inventory file, the all group must be the first entry in the file
+    * `ungrouped`: Any host which does not belong to a group
+
+### Inventory commands
+#### Verify the inventory
+```bash
+ansible-inventory -i inventory.ini --list
+```
+
+#### Run playbook for one inventory
+```bash
+# Run only on region1:
+ansible-playbook site.yml -i ./inventory.yml --limit region1
+# or on a local host file:
+ansible-playbook site.yml --limit @my_local_host_list.txt   # Note the prefix: `@`; file needs to be comma separated
+```
+
+#### Execute commands on an inventory without a playbook
+Ping a inventory group (here `someHostGroup`):
+```bash
+ansible -u myUsername someHostGroup -m ping -i inventory.ini
+```
+-> you only need `-u` if your user name on the managed node(s) is different from the username from the control node
+
+### Inventory structure
+```text
+└── inventory
+    ├── 01-inventory-loaded-first.yml
+    ├── 02-inventory-loaded-second.yml
+    └── 03-inventory-groups-loaded-third.yml
+```
+* Internally Ansible merges all inventories into one
+* **Load order** is based on the **ASCII** character **sequence**
+* If you **cross-file reference** hosts or groups make sure they are already loaded (-> **check load order**)
+    * *In our example we define groups in the last file (loaded) to ensure that all hosts mentioned in the group definitions are already loaded*
+
+
+## Playbooks
+= automation blueprints in `.yml`
+
+### Build a playbook
+* `Play`: ordered list of Tasks *mapped to nodes* in a playbook
+    * `Roles`: Reusable Ansible content (tasks, handlers, variables, plugins, templates and files) to be used inside a Play
+* `Task`: call to an Ansible module (without host information to be called on)
+    * `Handlers`: special form of a Task: executes only when notified by a previous Task (status change to `changed`)
+* `Module`: code or binary that Ansible runs on the managed nodes
+    * Each Module has one particular use
+    * Included [Collections](https://docs.ansible.com/ansible/latest/collections/index.html#list-of-collections)
+    * `Collections`: Groups Modules
+        * Can contain playbooks, roles, modules and plugins
+        * Install via [Ansible Galaxy](https://galaxy.ansible.com/)
+* `Plugins`: Code that expands Ansible's core capabilities
+
+```yml
+---
+- name: My first play       # Start of Play
+  hosts: someHostGroup
+  tasks:
+  - name: Ping my hosts     # Tasks
+    ansible.builtin.ping:
+  - name: Print message
+    ansible.builtin.debug:
+    msg: Hello world
+- name Second play
+  hosts: someOtherHostGroup
+  tasks:
+  - name: Run equivalent of `apt-get update` as a separate step
+    become: true            # Do something as root (see also: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_privilege_escalation.html)
+    ansible.builtin.apt:
+      update_cache: yes
+  - block:                  # Use a `block` (reserved keyword) to apply certain parameters to all tasks (here: become)
+    - name: Update the repo cache and install the package `pwgen`
+    ansible.builtin.apt:
+      name: pwgen
+      update_cache: yes
+    - name: Install the package `pwgen` with a more or less (due to the wildcard) specific version or below and allow downgrade
+    ansible.builtin.apt:
+      name: pwgen=2.08*
+      allow_downgrade: yes    # Allow downgrading the package
+      autoremove: true        # Automatically invoke `apt autoremove`
+    - name: Install multiple packages
+      ansible.builtin.apt:
+        pkg:
+        - pwgen               # Here attributes like above are not allowed
+        - git>=2.4*
+    become: true
+```
+
+* Using [blocks for error handling](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_blocks.html#handling-errors-with-blocks)
+
+
+### [Facts](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html)
+Get information (=facts) about a host remotely via a task in a playbook:
+```yml
+# ...
+  tasks:
+    - name: Print all available facts
+      ansible.builtin.debug:
+        var: ansible_facts
+```
+or on the machine itself via:
+```bash
+ansible <hostname> -m ansible.builtin.setup
+```
+when: ansible_facts['distribution'] == 'CentOS'
+
+
+
+### Run
+```bash
+ansible-playbook -i ./inventory.yml hello.yml
+# Multiple inventories
+# ... mentioned individually
+ansible-playbook -i ./inventory-eu.yml -i ./inventory-na.yml hello.yml
+# ... or a whole folder
+
+ansible-playbook -i ./inventory hello.yml
+# Ask for become password
+ansible-playbook install.yml -i ./inventory.yml -K              # -K == --ask-become-pass; -k == --ask-pass (connection password)
+```
+* More about [`become`](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_privilege_escalation.html)
+
+
+## Best practises
+### Directory Layout
+```text
+production                # inventory file for production servers
+staging                   # inventory file for staging environment
+
+group_vars/
+   group1.yml             # here we assign variables to particular groups
+   group2.yml
+host_vars/
+   hostname1.yml          # here we assign variables to particular systems
+   hostname2.yml
+
+library/                  # if any custom modules, put them here (optional)
+module_utils/             # if any custom module_utils to support modules, put them here (optional)
+filter_plugins/           # if any custom filter plugins, put them here (optional)
+
+site.yml                  # master playbook
+webservers.yml            # playbook for webserver tier
+dbservers.yml             # playbook for dbserver tier
+
+roles/
+    common/               # this hierarchy represents a "role"
+        tasks/            #
+            main.yml      #  <-- tasks file can include smaller files if warranted
+        handlers/         #
+            main.yml      #  <-- handlers file
+        templates/        #  <-- files for use with the template resource
+            ntp.conf.j2   #  <------- templates end in .j2
+        files/            #
+            bar.txt       #  <-- files for use with the copy resource
+            foo.sh        #  <-- script files for use with the script resource
+        vars/             #
+            main.yml      #  <-- variables associated with this role
+        defaults/         #
+            main.yml      #  <-- default lower priority variables for this role
+        meta/             #
+            main.yml      #  <-- role dependencies
+        library/          # roles can also include custom modules
+        module_utils/     # roles can also include custom module_utils
+        lookup_plugins/   # or other types of plugins, like lookup in this case
+
+    webtier/              # same kind of structure as "common" was above, done for the webtier role
+    monitoring/           # ""
+    fooapp/               # ""
+```
+(from https://docs.ansible.com/ansible/2.8/user_guide/playbooks_best_practices.html#content-organization)
+
+
+## Misc
+* [Special variables](https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html)
+* [Ansible configuration](https://docs.ansible.com/ansible/latest/reference_appendices/config.html)
+    * Special command line options and other things can be configured statically in Ansible via the `ansible.cfg` file
+
+## Troubleshooting
+* `[WARNING]: Could not match supplied host pattern, ignoring: myhosts`
+    * The host group mentioned in your playbook might not be in the inventory

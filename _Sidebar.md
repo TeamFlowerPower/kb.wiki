@@ -142,8 +142,9 @@
 <details open>
 <summary><sup>(un)fold</sub></summary>
 
-* [Docker](docker)
+* [Ansible](ansible)
 * [Computer hardware](computer-hw)
+* [Docker](docker)
 * [FOSS](foss)
 * [Handlebars](handlebars)
 * [Jira + Jira automation](jira)
