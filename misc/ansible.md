@@ -174,13 +174,25 @@ Get information (=facts) about a host remotely via a task in a playbook:
     - name: Print all available facts
       ansible.builtin.debug:
         var: ansible_facts
+    - name: Print Ansible fact via dict access
+      ansible.builtin.debug:
+        var: ansible_facts.distribution
+    - name: Print Ansible fact via Unsafe Text Access
+      ansible.builtin.debug:
+        var: ansible_facts["distribution"]
+    - name: Print Ansible fact via Unsafe Text and list access
+      ansible.builtin.debug:
+        var: ansible_facts["all_ipv6_addresses"][1]
+    - name: Print Ansible fact type we try to access via type_debug filter
+      ansible.builtin.debug:
+        var: ansible_facts["all_ipv6_addresses"][1]|type_debug
 ```
-or on the machine itself via:
+The syntax is exactly how you would expect it in Python (lists: `[2]`, dict: `ansible_facts.memory.mb_real` or `["key access"]`).
+
+Directly access fact on local host:
 ```bash
 ansible <hostname> -m ansible.builtin.setup
 ```
-when: ansible_facts['distribution'] == 'CentOS'
-
 
 
 ### Run
