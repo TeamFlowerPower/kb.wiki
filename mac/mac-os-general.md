@@ -28,3 +28,11 @@ If you reconnect your displays and applications are not in were they supposed to
 > https://superuser.com/a/1220526/591879
 > 
 > ![](https://i.stack.imgur.com/LLQOl.gif)
+
+## Python
+### [pip apps auto-completion](https://pip.pypa.io/en/stable/user_guide/#command-completion)
+To enable run:
+```bash
+python -m pip completion --bash >> ~/.zprofile
+```
+Usually `~/.zprofile` is empty.
