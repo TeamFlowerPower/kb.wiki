@@ -76,3 +76,7 @@ scanned 1 barcode symbols from 1 images in 0.33 seconds
 * [~~Size and payload table~~ (no longer available)](http://www.denso-wave.com/QRCode/en/vertable1.html)
 * [Printing + size](https://web.archive.org/web/20180421080614/http://www.qrcode.com/en/howto/cell.html)
 * [Capacity + versions](https://www.qrcode.com/en/about/version.html)
+
+
+# Bit Fiddling/Operations
+https://graphics.stanford.edu/%7Eseander/bithacks.html
