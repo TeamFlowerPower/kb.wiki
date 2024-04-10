@@ -6,6 +6,9 @@ This script will create a compressed file "output.pdf" of the original PDF hande
 gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dDownsampleColorImages=true -dColorImageResolution=150 -dNOPAUSE  -dBATCH -sOutputFile=output.pdf input.pdf
 ```
 
+-> This works also for documents which do not allow text highlighting/markup, ...
+
+
 ## Other pdf tools
 ### Requirements
 * gs (`sudo apt-get install ghostscript`)
