@@ -145,6 +145,7 @@
 * [Ansible](ansible)
 * [Computer hardware](computer-hw)
 * [Docker](docker)
+* [Design Patterns](design-patterns)
 * [FOSS](foss)
 * [Handlebars](handlebars)
 * [Jira + Jira automation](jira)

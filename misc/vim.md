@@ -1,9 +1,11 @@
 # Vim
-## Exit/save
+## Load/exit/save
 * Exit: `:q`
     * If there are changes you want to discard - *exit without saving*: `:q!`
 * Save: `:w`
     * Exit and save: `:wq`
+* Reload: `:e` / `:edit` (reloads the current file)
+    * `:e!`: discard current changes and reload
 
 
 ## Navigation
@@ -63,6 +65,19 @@ For more commands see: https://www.cyberciti.biz/faq/vim-undo/
 * Indent current line: `>>`
 * Unindent current line: `<<`
 * Indent multiple lines: `5>>` (indents 5 lines by one level)
+
+
+## Search & Substitution
+### Search
+* Fwd: `/keyword`
+* Bckw: `?keyword`
+* Repeat (same direction): `n`
+* Repeat (opposite direction): `N`
+
+* Stop text highlighting from search: `:noh`
+
+### Substitution
+* Search/replace globally in file (-> `*`): `:%s/searchPattern/replacePattern/g`
 
 
 ## `~/.vimrc`

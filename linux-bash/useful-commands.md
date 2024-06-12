@@ -1,7 +1,7 @@
 # Content
 * [Content](#content)
-    * [ddrescue](#ddrescue) - Recover hard disks, scratched CDs, DVDs, ...
-    * [grep](#grep)    
+    * [ddrescue](#ddrescue)
+    * [grep](#grep)
         * [Interesting options](#interesting-options)
             * [Invert match (exclude)](#invert-match-exclude)
         * [Treat binary files as text](#treat-binary-files-as-text)
@@ -10,16 +10,21 @@
         * [Full-text search](#full-text-search)
         * [Always show file name](#always-show-file-name)
         * [Hide own grep process](#hide-own-grep-process)
-    * [GNU `parallel`](#parallelise-with-gnu-parallel)
     * [Easy table generation for markdown](#easy-table-generation-for-markdown)
+    * [Parallelise with GNU `parallel`](#parallelise-with-gnu-parallel)
+        * [Run commands on remote machines / clusters](#run-commands-on-remote-machines--clusters)
+        * [Sudo](#sudo)
+        * [Examples](#examples)
+        * [Speed-up fast jobs](#speed-up-fast-jobs)
     * [Explore *disk usage*](#explore-disk-usage)
     * [diff's](#diffs)
     * [Find exec](#find-exec)
         * [Replace invalid NTFS characters](#replace-invalid-ntfs-characters)
-        * [Rm files smaller than x KiB](#find-files-smaller-than-x-kib)
+        * [Find files smaller than x KiB](#find-files-smaller-than-x-kib)
     * [Remove files from file](#remove-files-from-file)
     * [Wacom dual monitor config](#wacom-dual-monitor-config)
-    * [Get open connections - `netstat`](#get-open-connections---netstat)
+    * [Columnise console/bash output](#columnise-consolebash-output)
+    * [Recursive/partial copy - `cp`](#recursivepartial-copy---cp)
     * [`cut`](#cut)
         * [Usage](#usage)
         * [Useful options](#useful-options)
@@ -27,10 +32,10 @@
     * [Password generators](#password-generators)
         * [`apg`](#apg)
         * [`pwgen`](#pwgen)
-    * [`readlink`](#readlink) - get absolute path
-    * [`tee`](#tee) - use a pipe for two consumer simultaneously
-    * [`touch`](#touch) - touch or create file
-    * [watch](#watch) - monitor commands
+    * [`readlink`](#readlink)
+    * [`tee`](#tee)
+    * [`touch`](#touch)
+    * [watch](#watch)
         * [Example 1](#example-1)
     * [Example 2](#example-2)
     * [Get path of executable](#get-path-of-executable)
@@ -40,6 +45,14 @@
         * [Proxy](#proxy)
         * [netrc](#netrc)
     * [wget](#wget)
+    * [Get open connections - `netstat`](#get-open-connections---netstat)
+    * [`socat`](#socat)
+        * [Transfer messages](#transfer-messages)
+        * [Transfer files](#transfer-files)
+        * [Protocol converter / Port forwarding](#protocol-converter--port-forwarding)
+        * [ssh via HTTPS/OPENSSH](#ssh-via-httpsopenssh)
+        * [Troubleshooting](#troubleshooting)
+            * [`no shared cipher`](#no-shared-cipher)
 
 ------------------------
 
@@ -523,4 +536,130 @@ udp6       0      0 :::5353                 :::*                                
 udp6       0      0 :::5353                 :::*                                296/avahi-daemon: r 
 udp6       0      0 fe80::368:3588:6aa5:546 :::*                                298/NetworkManager  
 udp6       0      0 :::58036                :::*                                296/avahi-daemon: r
+```
+
+
+## [`socat`](https://linux.die.net/man/1/socat)
+Enables data transfers between two addresses using multiple protocols (e.g. TCP, UDP, SOCKS4, RAW IP, OpenSSL, other ifaces, ...).
+
+```text                                                               
+  ┌──────────────────────┐             ┌──────────────────────┐   
+  │      <Connector>     │             │      <Listener>      │   
+  │  PROTO:ADDRESS:PORT  │◄──►socat◄──►│  PROTO:ADDRESS:PORT  │   
+  │                      │             │                      │   
+  └──────────────────────┘             └──────────────────────┘   
+
+Syntax:
+socat [GENERAL_OPTIONS] <PROTO>:<PORT> <AddressType>:<ARGS>, <OPTIONS>
+
+ARGS are usually prefixed by `CW` in the documentation (you need to strip away the `CW` part)
+
+e.g.
+socat -d -d TCP-LISTEN:2223 OPEN:inputDump.txt, creat
+```
+
+
+### Transfer messages
+Create TCP listener to std::out
+```bash
+socat -d -d TCP-LISTEN:2223 -
+```
+* `-d`: verbosity (repeat to increase: `-d -d`: fatal, error, notice)
+* `-`: print to std::out
+
+Connect to listener via IP and port and use std::in
+```bash
+socat -d -d TCP-CONNECT:191.1.1.123:2223 -
+Send message to listener: hello listener
+```
+
+### Transfer files
+Create a file:
+```bash
+socat -d -d TCP-LISTEN:2223 OPEN:inputDump.txt, creat
+#                           <CMD>:<ARGS>, <OPTION>
+```
+* flags
+    * `creat`: Creat file
+    * `trunc`: Overwrite file if present
+    * `excl`: Do not overwrite if file present
+    * `append`: Append to file
+
+Transfer file to listener
+```bash
+socat -d -d TCP-CONNECT:191.1.1.123:2223 FILE:/path/to/some/file/to/transfer.txt
+```
+
+### Protocol converter / Port forwarding
+Use-cases:
+* Circumvent firewall protocol/port restrictions (e.g. proxy UDP to TPC connection)
+* Encryption
+
+Create an openssl key: 
+```bash
+openssl req -newkey rsa:2048 -nodes -keyout cert.key -x509 -days 1000 -out cert.crt
+
+# Combine both files to make it usable for socat:
+cat cert.key cert.crt > sslkey.pem
+```
+
+Add OpenSsl listener:
+```bash
+socat -d -d OPENSSL-LISTEN:2223, cert=sslkey.pem, verify=0
+```
+* `verify=0`: since it's self-signed
+
+Connector (create a bash shell on the other host):
+```bash
+socat -d -d OPENSSL-CONNECT:191.1.1.123:2223, verify=0 EXEC:/bin/bash
+```
+
+### ssh via HTTPS/OPENSSH
+```bash
+# Create cert
+openssl req -newkey rsa:2048 -nodes -keyout sshsocatcert.key -x509 -days 1000 -out sshsocatcert.crt
+# Combine both files to make it usable for socat:
+cat sshsocatcert.key sshsocatcert.crt > sshsocatcert.pem
+
+# Listener
+sudo socat -ddd OPENSSL-LISTEN:443,fork,cipher=aNULL,verify=0,cert=sshsocatcert.pem,compress=auto TCP-CONNECT:localhost:22
+# Connector
+ssh -o ProxyCommand='socat -dd STDIO OPENSSL-CONNECT:%h:443,compress=auto,cipher=HIGH,verify=0' 192.1.1.123
+```
+
+Alternatively put the proxy config in the `~/.ssh.config` file:
+```s
+Host 192.1.1.123
+        ProxyCommand    socat STDIO OPENSSL-CONNECT:%h:443,cipher=aNULL,verify=0,compress=auto
+```
+
+Now you could mount a folder via `sshfs` like this (requires that you added the config (-> `~/.ssh/config`) options like before):
+```bash
+sshfs 192.1.1.123:/ /tmp/mountFolder
+```
+
+Verify that port 443 is used:
+```bash
+sudo tcpdump -ni any port 443
+# Now do something (like navigating within your mounted folder)
+# Assuming you don't have any other traffic on 443 it should be very silent otherwise (in comparison to scanning port 22)
+```
+
+
+### Troubleshooting
+#### `no shared cipher`
+No cert is provided; create a cert and add the relevant option. I.e.:
+
+Create openssl key (if you haven't already):
+```bash
+openssl req -newkey rsa:2048 -nodes -keyout socatsshcert.key -x509 -days 100 -out socatsshcert.crt
+
+# Combine both files to make it usable for socat:
+cat socatsshcert.key socatsshcert.crt > socatsshcert.pem
+```
+
+For the OpenSsl listener run with `cert`:
+```bash
+socat OPENSSL-LISTEN:2223, cert=socatsshcert.pem, verify=0
+# or similar
 ```

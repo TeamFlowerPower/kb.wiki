@@ -1,34 +1,39 @@
 # (Embedded) C/C++ cheat sheet
 
-1. [(Embedded) C/C++ cheat sheet](#embedded-cc-cheat-sheet)
-    1. [Types](#types)
-        1. [Casting](#casting)
-            1. [C-style cast](#c-style-cast)
-            2. [New style casts](#new-style-casts)
-    2. [Forward declarations](#forward-declarations)
-        1. [Performance](#performance)
-    3. [Pointer & references](#pointer--references)
-        1. [`const` references](#const-references)
-    4. [Memory management](#memory-management)
-        1. [`malloc` & `free`](#malloc--free)
-        2. [`new` & `delete`](#new--delete)
-            1. [Arrays](#arrays)
-    5. [`struct`](#struct)
-        1. [Define a `struct`:](#define-a-struct)
-        2. [Access a `struct`](#access-a-struct)
-    6. [`extern`](#extern)
-    7. [Linkage](#linkage)
-        1. [Weak linkage](#weak-linkage)
-    8. [Namespaces](#namespaces)
-        1. [Global and local scope](#global-and-local-scope)
-        2. [Aliases](#aliases)
-        3. [Annonymous](#annonymous)
-        4. [Performance](#performance-1)
-    9. [Inheritance](#inheritance)
-        1. [Constructors](#constructors)
-        2. [Destructors](#destructors)
-        3. [Variadic templates](#variadic-templates)
-2. [RTOS](#rtos)
+* [(Embedded) C/C++ cheat sheet](#embedded-cc-cheat-sheet)
+    * [Types](#types)
+        * [Casting](#casting)
+            * [C-style cast](#c-style-cast)
+            * [New style casts](#new-style-casts)
+    * [Forward declarations](#forward-declarations)
+        * [Performance](#performance)
+    * [Pointer \& references](#pointer--references)
+        * [`const` references](#const-references)
+    * [Function Objects and Callbacks](#function-objects-and-callbacks)
+        * [`std::function` and `std::bind`](#stdfunction-and-stdbind)
+    * [Memory management](#memory-management)
+        * [`malloc` \& `free`](#malloc--free)
+        * [`new` \& `delete`](#new--delete)
+            * [Arrays](#arrays)
+    * [`struct`](#struct)
+        * [Define a `struct`:](#define-a-struct)
+        * [Access a `struct`](#access-a-struct)
+    * [`extern`](#extern)
+    * [Linkage](#linkage)
+        * [Weak linkage](#weak-linkage)
+    * [Namespaces](#namespaces)
+        * [Global and local scope](#global-and-local-scope)
+        * [Aliases](#aliases)
+        * [Annonymous](#annonymous)
+        * [Performance](#performance-1)
+    * [Inheritance](#inheritance)
+        * [Constructors](#constructors)
+        * [Destructors](#destructors)
+        * [`virtual` inheritance](#virtual-inheritance)
+    * [Templates](#templates)
+        * [Template specialisation](#template-specialisation)
+        * [Variadic templates](#variadic-templates)
+* [RTOS](#rtos)
 ----------------------
 
 ## Types
@@ -79,6 +84,25 @@ Pass by reference (to avoid copying big objects) but assure that it will not be 
 ```c++
 void sort(const vector<int>& a);
 ```
+
+
+## Function Objects and Callbacks
+### `std::function` and `std::bind`
+```c++
+// std::function can store, copy, and invoke any callable (func, lambda, expression, bind expression, func obj, ...)
+#include <functional>
+void someFunc(int num, int b) { /* ... */ }
+std::function<void(int, int)> func = someFunc;  // Assign function to std::function object
+
+func = { /* some lambda */ };                   // redefine std::function with constexpr
+func(10, 5);
+
+
+// std::bind creates a new function object that can adapt its function parameters (usually you bind one or more arguments to placeholders)
+auto func = std::bind(someFunc, std::placeholders::_1, 5);      // First argument (-> placeholder) still as argument but second we bind to `5`
+func(10);       // num = 10
+```
+
 
 ## Memory management
 * Set pointer to `nullptr`/`NULL` after
