@@ -1,5 +1,6 @@
 A more complete and extensive guide is [**Advanced Bash-Scripting Guide**](http://tldp.org/LDP/abs/html/index.html) Many examples are based hereof.
 
+* [Bash Google Coding Guidelines](https://google.github.io/styleguide/shellguide.html)
 
 # Command separators
 * Operator `&`
