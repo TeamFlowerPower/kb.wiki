@@ -128,23 +128,32 @@ ansible -u myUsername someHostGroup -m ping -i inventory.ini
         * Install via [Ansible Galaxy](https://galaxy.ansible.com/)
 * `Plugins`: Code that expands Ansible's core capabilities
 
+Plug-ins (executed on the control node) vs. modules (executed on the managed nodes)
+
+
+### Playbooks by example
 ```yml
 ---
 - name: My first play       # Start of Play
   hosts: someHostGroup
   tasks:
   - name: Ping my hosts     # Tasks
-    ansible.builtin.ping:
+    ansible.builtin.ping:   # Doc: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/ping_module.html
   - name: Print message
-    ansible.builtin.debug:
+    ansible.builtin.debug:  # Doc: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/debug_module.html#ansible-collections-ansible-builtin-debug-module
     msg: Hello world
-- name Second play
+  - name: Print multiple messages
+    ansible.builtin.debug:
+    msg:
+      - "Hello"
+      - "Hello again!"
+- name: Apt package management
   hosts: someOtherHostGroup
   tasks:
   - name: Run equivalent of `apt-get update` as a separate step
     become: true            # Do something as root (see also: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_privilege_escalation.html)
-    ansible.builtin.apt:
-      update_cache: yes
+    ansible.builtin.apt:    # Doc: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/apt_module.html
+      update_cache: yes     # Equivalent of apt-get update
   - block:                  # Use a `block` (reserved keyword) to apply certain parameters to all tasks (here: become)
     - name: Update the repo cache and install the package `pwgen`
     ansible.builtin.apt:
@@ -161,6 +170,17 @@ ansible -u myUsername someHostGroup -m ping -i inventory.ini
         - pwgen               # Here attributes like above are not allowed
         - git>=2.4*
     become: true
+- name: Change files
+  hosts: someOtherHostGroup
+  tasks:
+    - name: Ensure X11 forwarding is activated
+      become: yes
+      ansible.builtin.lineinfile:   # Doc: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html
+        path: /etc/ssh/sshd_config
+        regexp: '^(\s*X11Forwarding\s+)(\w+)$'
+        line: '\1yes'         # Use a backreferences in our replacement string (first group: `\1`)
+        backrefs: yes         # Use backreferences in regex (basically if you have groups in the regex you can fill in the groups as part of the result)
+        validate: 'sshd -t -f %s' # Command to verify the configuration before file replacement (%s provides the temporary file path (must be present))
 ```
 
 * Using [blocks for error handling](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_blocks.html#handling-errors-with-blocks)
@@ -267,3 +287,81 @@ roles/
 ## Troubleshooting
 * `[WARNING]: Could not match supplied host pattern, ignoring: myhosts`
     * The host group mentioned in your playbook might not be in the inventory
+
+
+## yml reference (YAML 1.1)
+* [YAML 1.1 reference card (as seen below)](https://yaml.org/refcard.html)
+* [YAML 1.2 specification](https://yaml.org/spec/1.2.2/)
+
+### Collection indicators
+* `?`: Key indicator
+* `:`: Value indicator
+* `-`: Nested series entry indicator
+* `,`: Separate in-line branch entries
+* `[]`: Surround in-line series branch
+* `{}`: Surround in-line keyed branch
+
+### Scalar indicators
+* `''` : Surround in-line unescaped scalar ('' escaped ')
+* `"`: Surround in-line escaped scalar (see escape codes below)
+* `|`: Block scalar indicator
+* `>`: Folded scalar indicator
+* `-`: Strip chomp modifier ('|-' or '>-')
+* `+`: Keep chomp modifier ('|+' or '>+')
+* `1-9`: Explicit indentation modifier ('|1' or '>2')
+         # Modifiers can be combined ('|2-', '>+1')
+
+### Alias indicators
+* `&`: Anchor property
+* `*`: Alias indicator
+
+### Tag property
+Usually unspecified
+* `none`: Unspecified tag (automatically resolved by application)
+* `!`: Non-specific tag (by default, "!!map"/"!!seq"/"!!str")
+* `!foo`: Primary (by convention, means a local "!foo" tag)
+* `!!foo`: Secondary (by convention, means "tag:yaml.org,2002:foo")
+* `!h!foo`: Requires "%TAG !h! <prefix>" (and then means "<prefix>foo")
+* `!<foo>`: Verbatim tag (always means "foo")
+
+### Document indicators
+* `%`: Directive indicator
+* `---`: Document header
+* `...`: Document terminator
+
+### Misc indicators
+* ` #`: Throwaway comment indicator
+* ``@`: Both reserved for future use
+
+### Special keys
+* `=`: Default "value" mapping key
+* `<<`: Merge keys from another mapping
+
+### Core types
+Default automatic tags
+* `!!map`: { Hash table, dictionary, mapping }
+* `!!seq`: { List, array, tuple, vector, sequence }
+* `!!str`: Unicode string
+
+### More types
+* `!!set`: { cherries, plums, apples }
+* `!!omap`: [ one: 1, two: 2 ]
+
+### Language Independent Scalar types
+  `{ ~, null }`              : Null (no value)
+  `[ 1234, 0x4D2, 02333 ]`   : [ Decimal int, Hexadecimal int, Octal int ]
+  `[ 1_230.15, 12.3015e+02 ]`: [ Fixed float, Exponential float ]
+  `[ .inf, -.Inf, .NAN ]`    : [ Infinity (float), Negative, Not a number ]
+  `{ Y, true, Yes, ON  }`    : Boolean true
+  `{ n, FALSE, No, off }`    : Boolean false
+  `? !!binary >`: e.g.: `R0lG...BADS=`
+  `: >-`: Base 64 binary value
+
+### Escape codes
+* Numeric   : ```{ "\x12": 8-bit, "\u1234": 16-bit, "\U00102030": 32-bit }```
+* Protective: ```{ "\\": '\', "\"": '"', "\ ": ' ', "\<TAB>": TAB }```
+* C         : ```{ "\0": NUL, "\a": BEL, "\b": BS, "\f": FF, "\n": LF, "\r": CR, "\t": TAB, "\v": VTAB }```
+* Additional: ```{ "\e": ESC, "\_": NBSP, "\N": NEL, "\L": LS, "\P": PS }```
+* ...
+
+from https://yaml.org/refcard.html (formatting modified)
