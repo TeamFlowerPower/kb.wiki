@@ -17,6 +17,15 @@
 * [Microsoft Visual Studio Code](https://code.visualstudio.com/docs/setup/linux)
     * `sudo snap install --classic code # or code-insiders`
     * `sudo pacman -S code`
+    * Interesting Extensions
+        * Markdown All in One; Id: yzhang.markdown-all-in-one; Fancy Markdown features
+        * Markdown Table; Id: TakumiI.markdowntable; Edit Markdown tables more easily
+        * Paste image; Id: mushan.vscode-paste-image; Paste images directly in Markdown
+        * Gremlins tracker for Visual Studio Code; Id: nhoizey.gremlins; Warns for nasty similar looking characters and else
+        * Image preview; Id: kisstkondoros.vscode-gutter-preview; Images previews on hover
+        * isort; Id: ms-python.isort; Sort Python imports
+        * Excalidraw-cj
+        * Code Spell Checker
 * [Notepad++](https://notepad-plus-plus.org/downloads/)
     * [Notepad++ Dracula (dark) theme](https://github.com/dracula/notepad-plus-plus)
 * Sublime Text
