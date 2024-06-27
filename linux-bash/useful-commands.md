@@ -538,6 +538,12 @@ udp6       0      0 fe80::368:3588:6aa5:546 :::*                                
 udp6       0      0 :::58036                :::*                                296/avahi-daemon: r
 ```
 
+## Check actual traffic
+To see if it works you can execute the following command on the listener to check on your desired port:
+```bash
+tcpdump -i eth0 -s 1500 port 443
+```
+
 
 ## [`socat`](https://linux.die.net/man/1/socat)
 Enables data transfers between two addresses using multiple protocols (e.g. TCP, UDP, SOCKS4, RAW IP, OpenSSL, other ifaces, ...).
@@ -639,6 +645,8 @@ Now you could mount a folder via `sshfs` like this (requires that you added the 
 ```bash
 sshfs 192.1.1.123:/ /tmp/mountFolder
 ```
+
+**Note:** As an alternative you could use `rsync` too; it reads the settings from `~/.ssh/config` and applies it accordingly
 
 Verify that port 443 is used:
 ```bash
