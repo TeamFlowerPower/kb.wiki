@@ -16,6 +16,9 @@
 * [`remmina`](https://remmina.org/): RDP connections in Linux
 * [`caffeine`](https://launchpad.net/caffeine): Prevent display to turn-off (temporarily)
     * `sudo apt-get install caffeine`
+* [Duplicati](https://duplicati.com/)
+    * Mac and Windows
+    * Encrypted incremental backups
 
 ## HDD/SSD/... related
 * badblocks
