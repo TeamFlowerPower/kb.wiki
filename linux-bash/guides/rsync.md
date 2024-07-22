@@ -23,7 +23,7 @@ Sync and/or backup files. This is also very useful if you need to copy/update in
 * `-P`: progress (`--progress`)
 * `-t`: preserve modification times (`--times`)
 * `--include "filePattern"
-    * Example for recursive pattern: `--include "somePath**"
+    * Example for recursive pattern: `--include "somePath**"`
 * `--exclude "filePattern"
     * You can `--include` some area of interest and `--exclude "*"` everything else (note that the order is important)
 * Compression
