@@ -3,6 +3,7 @@ Contents:
     1. [Short version](#short-version)
     1. [Initial setup](#initial-setup)
     1. [Maintenance](#maintenance)
+    1. [Misc](#misc)
 1. [Other nice things](#other-nice-things)
     1. [ssh x-forwarding](#ssh-x-forwarding)
     1. [sshfs](#sshfs)
@@ -99,6 +100,15 @@ In `~/.ssh/authorized_keys` you'll find systems having access (one host each lin
 
 #### Known hosts - to whom I connected
 In `~/.ssh/known_hosts` you'll find systems you accesses (one host each line). When connecting via `ssh` to a known host and the identity changed somehow  you might need to remove some entries here (or you were hacked via a MITM and should not continue the connection attempt).
+
+
+### Misc
+#### Fix broken pipe error caused by a time-out of the connection
+Set on the connecting machine in ``:
+```
+Host *
+ServerAliveInterval 120
+```
 
 
 ## Other nice things
