@@ -104,11 +104,19 @@ In `~/.ssh/known_hosts` you'll find systems you accesses (one host each line). W
 
 ### Misc
 #### Fix broken pipe error caused by a time-out of the connection
-Set on the connecting machine in ``:
+Set on the connecting machine (client) in `/etc/ssh/ssh_config`:
+
 ```
 Host *
 ServerAliveInterval 120
 ```
+
+OR (!) on the receiving machine (server):
+```
+Host *
+ClientAliveInterval 120
+```
+Number is the time between keep alive packets are sent.
 
 
 ## Other nice things
