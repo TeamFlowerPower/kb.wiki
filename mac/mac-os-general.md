@@ -29,6 +29,16 @@ If you reconnect your displays and applications are not in were they supposed to
 > 
 > ![](https://i.stack.imgur.com/LLQOl.gif)
 
+## Enbale terminal auto-complete
+Add these lines to `~/.inputrc`:
+
+```bash
+set completion-ignore-case on
+set show-all-if-ambiguous on
+TAB: menu-complete
+```
+
+
 ## Python
 ### [pip apps auto-completion](https://pip.pypa.io/en/stable/user_guide/#command-completion)
 To enable run:
