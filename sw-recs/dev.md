@@ -1,7 +1,7 @@
 # SW development
 
 ## Tools
-* KDiff3
+* [KDiff3](https://download.kde.org/stable/kdiff3/?C=M;O=D)
     * File comparisons + up to 3-way merges
     * (Dark) [Dracula Theme](https://draculatheme.com/kdiff3)
 * Meld
