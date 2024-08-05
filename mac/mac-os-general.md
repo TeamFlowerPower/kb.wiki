@@ -21,6 +21,9 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 ```
 -> Reboot afterwards
 
+## Windows/ISO keyboard
+If you want to have the same keys assigned as for the Mac keyboard go to `System Settings` -> `Keyboard` -> `Keyboard Shortcuts...` -> On the left side select `Modifier Keys` -> In `Select keyboard` select the right keyboard (e.g. USB keybaord) and assign: `Option key` to `Command` and `Command key` to `Option`.
+
 
 ## Apps move to different screens after reconnecting displays
 If you reconnect your displays and applications are not in were they supposed to be but switched to another display. Move the devault display bar in **arrange displays** so that they fit again (somehow for me it worked best to circle it).
