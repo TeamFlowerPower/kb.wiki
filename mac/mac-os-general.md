@@ -46,6 +46,9 @@ TAB: menu-complete
 ### [pip apps auto-completion](https://pip.pypa.io/en/stable/user_guide/#command-completion)
 To enable run:
 ```bash
+# bash
 python -m pip completion --bash >> ~/.zprofile
+# zsh
+python -m pip completion --zsh >> ~/.zprofile
 ```
 Usually `~/.zprofile` is empty.
