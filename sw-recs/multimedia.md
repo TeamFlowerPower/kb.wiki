@@ -1,3 +1,9 @@
+## Audio and Video
+* [OpenAI Whisper](https://github.com/openai/whisper)
+    * Can create transcripts/subtitles from many languages
+    * Currently all languages can be auto-translated into English
+    * My experience was that you should prefer the large dataset; smaller datasets provide much worse results
+
 ## Audio
 * MusicBrainz Picard (`picard`)
     * Auto audio file tagging (flac, mp3, ...)
