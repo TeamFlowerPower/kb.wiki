@@ -21,6 +21,13 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 ```
 -> Reboot afterwards
 
+
+## Always show hidden files in Finder
+```bash
+defaults write com.apple.finder AppleShowAllFiles TRUE
+```
+
+
 ## Windows/ISO keyboard
 If you want to have the same keys assigned as for the Mac keyboard go to `System Settings` -> `Keyboard` -> `Keyboard Shortcuts...` -> On the left side select `Modifier Keys` -> In `Select keyboard` select the right keyboard (e.g. USB keybaord) and assign: `Option key` to `Command` and `Command key` to `Option`.
 
