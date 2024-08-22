@@ -28,6 +28,12 @@ defaults write com.apple.finder AppleShowAllFiles TRUE
 ```
 
 
+## Modify banner display time
+```bash
+defaults write com.apple.notificationcenterui bannerTime 2               # Time in seconds
+```
+
+
 ## Windows/ISO keyboard
 If you want to have the same keys assigned as for the Mac keyboard go to `System Settings` -> `Keyboard` -> `Keyboard Shortcuts...` -> On the left side select `Modifier Keys` -> In `Select keyboard` select the right keyboard (e.g. USB keybaord) and assign: `Option key` to `Command` and `Command key` to `Option`.
 
