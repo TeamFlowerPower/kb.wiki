@@ -90,6 +90,12 @@ smbclient -L <share-domain> -U <usr-name>
 ## `smb.conf`
 * `guest ok = yes` == `public = yes`
 * `printable`: For printer sharing (otherwise = `no`)
+* [Veto files](https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#VETOFILES): Prevent creation of certain files on the shares (in this example MacOS auto-generated files)
+    * The share definitions can locally overwrite these settings
+    ```yaml
+    veto files = /.DS_Store/._*/
+    delete veto files = yes
+    ```
 
 ## List current users
 ```bash
