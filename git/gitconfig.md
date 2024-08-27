@@ -62,6 +62,23 @@ Path names are restricted to a certain length (`4096 Bytes` by `git`; `260 Bytes
 
 ```
 
+### Sign your commits via GPG
+```ini
+[commit]
+    gpgsign = true                  # To sign all commits by default in any local repository on your computer
+[user]
+    # Generate key: gpg --full-generate-key
+    # Show keys: gpg --list-secret-keys --keyid-format=long
+    # pub   rsa4096/<someHash> 2020-12-12 [SC]
+    #
+    # Add key (-> <someHash>) to .gitconfig manually or via: git config --global user.signingkey <Key>
+    signingkey = 55555F4C861DA238
+    # Export format for GitHub: gpg --armor --export <someHash>
+```
+
+Check if commit is signed: `git verify-commit <commitID>`
+
+
 ### Timout for credentials
 
 ```ini
