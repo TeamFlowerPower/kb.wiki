@@ -31,6 +31,7 @@ Exit: `ESC`
 ## General purpose commands
 * Repeat last command: `.`
 * Delete character (in normal mode): `x`
+* Convert tabs to spaces: `:retab` (note that the `.vimrc` option `expandtab` does not apply for existing tabs)
 
 ### Line numbers:
 * Absolute numbers: `:set number` (or: `:set nu`)
