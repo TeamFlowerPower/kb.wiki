@@ -127,8 +127,12 @@ You can define references to multiple git configs based on repository locations:
 ```
 
 ### Checking config locations
-`cd` into a repository and execute `git config --show-origin --get user.name --get user.email` to find out the git config location and the corresponding options (in this case: `user`).
+```bash
+git config --list --show-origin
+```
+to find out the git config location and the corresponding options.
 
+`cd` into a repository and execute to see repo-specific options.
 
 ### Manage multiple `ssh` keys
 Add in your sub-`.gitconfig`:
