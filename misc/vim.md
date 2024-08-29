@@ -21,8 +21,8 @@
     * **next**: `w` (`W` after the whitespace) or `Shift` + `<arrow key>`
     * **previous**: `b` (`B` before the whitespace)
 * Move **screen 1/2 page**
-    * **up**: `u` (`Ctrl/Control` + `u`)
-    * **down**: `d` (`Ctrl/Control` + `d`)
+    * **up**: `Ctrl/Control` + `u`
+    * **down**: `Ctrl/Control` + `d`
 * Move to beginning of file: `:0`
 * Move to end of file: `:$`
 
