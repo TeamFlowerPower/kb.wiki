@@ -16,6 +16,8 @@ Just some note about RAM; in my unscientific observations I saw that as a rule o
 * [**DJSON.**](https://chrome.google.com/webstore/detail/djson-json-viewer-formatt/chaeijjekipecdajnijdldjjipaegdjc?hl=en) - JSON Viewer, Formatter, Prettifier
 * [**TabModifier**](https://chrome.google.com/webstore/detail/tab-modifier/hcbgadmbdkiilgpifjgcakjehmafcjai/related?hl=en) - Modify tab icons/title; parse/reorder titles/pages
 * [**Redirector**](https://chrome.google.com/webstore/detail/redirector/ocgpenflpmgnfapjedencafcfakcekcd) - Changes URLs using RegEx patterns and wildcards; configs can be exported as JSON
+* [[Multiple Search and Highlight](https://chromewebstore.google.com/detail/doagleaopbffngpffnmnajoiablpakfj)](https://chromewebstore.google.com/detail/multiple-search-and-highl/doagleaopbffngpffnmnajoiablpakfj?hl=en) - Highlight multiple words, regex search, ...
+    * Go to [chrome://extensions/shortcuts](chrome://extensions/shortcuts) and add a shortcut if needed
 * [**Chrome Regex Search**](https://chrome.google.com/webstore/detail/chrome-regex-search/bpelaihoicobbkgmhcbikncnpacdbknn) - Use regular expressions to search on websites (not the best but others are worse)
 * [**KeePassXC-Browser**](https://chrome.google.com/webstore/detail/keepassxc-browser/oboonakemofpalcgghocfoadofidjkkk) - Browser integration plugin for password manager
 
