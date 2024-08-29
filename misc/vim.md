@@ -12,6 +12,11 @@
 * Jump to
     * beginning of line: `^`
     * end of line: `$`
+* Alternative to arrow keys ("`vim`"-way to navigate because you don't have to move your hand)
+    * `h`: ←
+    * `j`: ↓
+    * `k`: ↑
+    * `l`: →
 * Move to next word: `w` (`W` after the whitespace) or `Shift` + `<arrow key>`
 * Move to previous word: `b` (`B` before the whitespace)
 * Move 1/2 page
@@ -19,6 +24,7 @@
     * down: `Ctrl/Control` + `d`
 * Move to beginning of file: `:0`
 * Move to end of file: `:$`
+
 
 ## INSERT mode
 Enter INSERT mode with:
