@@ -9,19 +9,20 @@
 
 
 ## Navigation
-* Jump to
-    * beginning of line: `^`
-    * end of line: `$`
-* Alternative to arrow keys ("`vim`"-way to navigate because you don't have to move your hand)
+* Jump in **line** to
+    * **beginning**: `^`
+    * **end**: `$`
+* Alternative to **arrow keys** ("`vim`"-way to navigate because you don't have to move your hand)
     * `h`: ←
     * `j`: ↓
     * `k`: ↑
     * `l`: →
-* Move to next word: `w` (`W` after the whitespace) or `Shift` + `<arrow key>`
-* Move to previous word: `b` (`B` before the whitespace)
-* Move 1/2 page
-    * up: `Ctrl/Control` + `u`
-    * down: `Ctrl/Control` + `d`
+* Move to **word**:
+    * **next**: `w` (`W` after the whitespace) or `Shift` + `<arrow key>`
+    * **previous**: `b` (`B` before the whitespace)
+* Move **screen 1/2 page**
+    * **up**: `u` (`Ctrl/Control` + `u`)
+    * **down**: `d` (`Ctrl/Control` + `d`)
 * Move to beginning of file: `:0`
 * Move to end of file: `:$`
 
@@ -74,6 +75,51 @@ For more commands see: https://www.cyberciti.biz/faq/vim-undo/
 * Indent multiple lines: `5>>` (indents 5 lines by one level)
 
 
+## Visual block mode
+Enter VISUAL BLOCK mode by hitting: `Ctrl/Control + v`
+
+### Multi-line edit
+1. Place cursor
+2. Enter visual mode
+3. Navigate to select multiple lines/characters/... (via `hjkl` or `<arrow_keys>`)
+4. Press `I` to get into INSERT mode (note `i` will not work)
+    * Alternatively use other commands like deletion (e.g. `4d`, ...)
+5. Add the text you want to insert (you'll see it only for the first line)
+6. `<ESC>` to finish (**only now you'll see the changes on all lines**)
+
+
+## Vim registers
+Vim works with registers storing (temporarily) information for text processing automatically or by user interaction.
+
+* View currently assigned registers and their content: `:reg`
+* Pasting from a register is as simple as `"0p` (in command mode)
+    * You will only see the paste after hitting `p` (no leading `:`)
+
+| Register cmd | Description                                                                |
+| ------------ | -------------------------------------------------------------------------- |
+| `""`         | Unnamed reg; default for yank, delete, ... (`d`, `D`, `x`, `X`, `c`, `C`, `s`, `S`) |
+| `"0`         | Default reg: default for yank                                                       |
+| `"1`         | Slot 1 in register stack (will get the value of `"0` after next yank, ...) |
+| ...          | ...                                                                        |
+| `"9`         | Slot 9 (last slot)                                                         |
+| `"a`         | Named register `a` (possible values `a-z`)                                 |
+| `"_`         | Black hole register ()                                                     |
+| `".`         | Last inserted text                                                         |
+| `":`         | Last exec command                                                          |
+| `"%`         | Name of current file                                                       |
+| `"/`         | Last search text                                                           |
+| `"*`         | Current clipboard content                                                  |
+
+Notes:
+* For a yank `""` and `"0` have the same content
+* `p` will paste from the default register (`""`)
+* Registers persists session-wide
+* Delete a line without adding it to a register: `"_dd`
+* Clearing a register: `:let @a=@_` (assign the black whole register (`_`) to register `a`)
+* Put (store) to register `"4yy` (yank line to register `4`)
+* Append to register (only `a-z`): Use capital letters (`A-Z`)
+
+
 ## Search & Substitution
 ### Search
 * Fwd: `/keyword`
@@ -114,3 +160,7 @@ autocmd Filetype yaml setlocal ts=2 sw=2 expandtab
 " Compensate for typo `:Wq` instead of `:wq` ans silently do the right thing (-> save and exit)
 cnoreabbrev <expr> Wq ((getcmdtype() is# ':' && getcmdline() is# 'W' && getcmdline() is# q)?('Wq'):('wq'))
 ```
+
+
+## Further resources
+* [Good NeoVim doc](https://tui.ninja/neovim/)
