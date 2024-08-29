@@ -100,6 +100,15 @@ Check if commit is signed: `git verify-commit <commitID>`
     path = "/c/Program Files/KDiff3/kdiff3.exe"
 ```
 
+### Set alias
+**Note: overwriting an existing (build-in) command via an alias is not possible and will be ignored**
+```ini
+[alias]
+    log = log -p              # NOT possible since `log` is a built-in command -> git ignores this
+    lg = log -p               # This is fine
+    cmt = commit --signoff    # Also fine
+```
+
 
 ## Multiple git configs
 You can define references to multiple git configs based on repository locations:
