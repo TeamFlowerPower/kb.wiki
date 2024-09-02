@@ -1,4 +1,10 @@
 # Mac OS
+## General
+### Terminal
+* Jump to beginning of line: <kbd>control</kbd> + <kbd>a</kbd>
+* Jump to end of line: <kbd>control</kbd> + <kbd>e</kbd>
+* [Backward delete word](https://stackoverflow.com/a/327676/4773274)
+
 ## Fix error: `can't be opened because Apple cannot check it for malicious software.`
 ```bash
 xattr -d com.apple.quarantine /Applications/<appName>.app
