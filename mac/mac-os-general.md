@@ -34,6 +34,12 @@ defaults write com.apple.finder AppleShowAllFiles TRUE
 ```
 
 
+## Repeat key while holding it down
+```bash
+defaults write -g ApplePressAndHoldEnabled -bool false
+```
+
+
 ## Modify banner display time
 ```bash
 defaults write com.apple.notificationcenterui bannerTime 2               # Time in seconds
