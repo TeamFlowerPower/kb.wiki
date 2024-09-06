@@ -38,6 +38,7 @@ defaults write com.apple.finder AppleShowAllFiles TRUE
 ```bash
 defaults write -g ApplePressAndHoldEnabled -bool false
 ```
+-> A bit counter-intuitive but `false` = repeat while holding down
 
 
 ## Modify banner display time
