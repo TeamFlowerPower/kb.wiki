@@ -38,7 +38,8 @@ dot -Tsvg callingGrpah.dot > callingGrpah.svg
 # Creating UML class diagrams
 ## Installation
 ```bash
-pip3 install pylint
+pip3 install pylint                 # pyreverse is part of the pylint package
+sudo apt install graphviz           # Needed for visualisation
 ```
 ## Usage
 ```
