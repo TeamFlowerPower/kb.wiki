@@ -16,7 +16,7 @@
         * [Sudo](#sudo)
         * [Examples](#examples)
         * [Speed-up fast jobs](#speed-up-fast-jobs)
-    * [Explore *disk usage*](#explore-disk-usage)
+    * [Explore *disk usage*](#explore-disk-usage---ncdu)
     * [diff's](#diffs)
     * [Find exec](#find-exec)
         * [Replace invalid NTFS characters](#replace-invalid-ntfs-characters)
@@ -216,10 +216,14 @@ touch pict28.jpg pict29.jpg pict30.jpg
 ```
 
 
-## Explore *disk usage*
-ncdu is a command line tool to explore the current disk usage:
+## Explore *disk usage* - ncdu
+ncdu (NCurses Disk Usage) is a command line tool to explore the current disk usage:
 
-```
+```bash
+# Install
+sudo apt install ncdu
+
+# Usage
 ncdu -x .
 #    ^^ ^---------- path
 #    ||
