@@ -35,7 +35,7 @@ pattern { action }
 pattern { action }
 ...
 ```
-A pattern usually matches if parts of a line match (this can be processed later if needed).
+A pattern usually matches if parts of a line match (this can be processed later if needed) => aka. a **record**.
 
 ```awk
 /Hello/
@@ -51,7 +51,7 @@ A pattern usually matches if parts of a line match (this can be processed later 
 
 
 ### Separation
-Default separator = whitespaces.
+Default separator = whitespaces => aka. a **field**.
 ```awk
 echo "hello world" | awk '{print $2}'
 # prints: `world` ($0 = whole line, $1 = first column considering separation, ...)
@@ -63,7 +63,7 @@ echo "one|two|three" | awk -F| {print $2}'
 # or
 echo "one|two|three" | awk 'BEGIN {FS="|"} {print $2}'
 ```
-**Note: The separator used RegEx'es (regular expressions); if you want to separate for reserved regex characters you must escape them (via `\\`; e.g. for `.` -> `\\.`).**
+**Note: The separator used RegExes (regular expressions); if you want to separate for reserved regex characters you must escape them (via `\\`; e.g. for `.` -> `\\.`).**
 
 
 `FS` variable works in scripts as well:
@@ -87,9 +87,40 @@ END {
 **Execute** (aka run the `awk` file): `echo "one|two|three" | awk -f test_sep1.awk` or `awk -f test_sep1.awk input.txt`
 
 
-### RegEx matching
-match(string, regexp [, array])
+### Variables
+* `FS`: **Field** separator (default: whitespace)
+* `OFS`: Output **field** separator (default: space)
+* `RS`: **Record** separator (default: newline)
+* `ORS`: Output **record** separator (default is a newline)
+* `NR`: Number of **records** processed so far
+* `NF`: Number of **fields** in the current record
+* `$0`: The entire current **record**
+* `$1`, `$2`, …: The individual fields of the current **record**
 
+**TODO: add explanations for output parts**
+
+
+### RegEx matching
+```
+match(string, regexp [, array])
+```
+-> `array` is an array of matched groups
+* `array[0]` is the whole match,
+* array[1]`, the first group,
+* ...
+
+
+Example:
+```bash
+echo "one tw_#_o three" | awk '{match($2, /\w+(_#_)(\w+)/, ary)} { print ary[1] }'
+#              pattern -------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^------- main block (action)
+# prints: `_#_`
+
+# what would also work:
+echo "one tw_#_o three" | awk '{match($2, /\w+(_#_)(\w+)/, ary)} { some_var = ary[1]; print some_var }'
+# or:
+echo "one tw_#_o three" | awk '{match($2, /\w+(_#_)(\w+)/, ary)} { $2 = ary[1]; print $2 }'
+```
 
 
 ## Interesting functions and applications
