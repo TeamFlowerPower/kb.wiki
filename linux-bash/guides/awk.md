@@ -35,14 +35,62 @@ pattern { action }
 pattern { action }
 ...
 ```
+A pattern usually matches if parts of a line match (this can be processed later if needed).
 
-
-### Run script
-Executing an `awk` file:
-
-```bash
-awk -f myScript.awk
+```awk
+/Hello/
+# ==
+/Hello/ {print}
+# ==
+/Hello/ {print $0}
 ```
+
+**Default Behavior:**
+* *Pattern*: If it matches, the entire line is printed
+* *No pattern provided*: Every line is printed
+
+
+### Separation
+Default separator = whitespaces.
+```awk
+echo "hello world" | awk '{print $2}'
+# prints: `world` ($0 = whole line, $1 = first column considering separation, ...)
+```
+
+Changing the separator:
+```awk
+echo "one|two|three" | awk -F| {print $2}'
+# or
+echo "one|two|three" | awk 'BEGIN {FS="|"} {print $2}'
+```
+**Note: The separator used RegEx'es (regular expressions); if you want to separate for reserved regex characters you must escape them (via `\\`; e.g. for `.` -> `\\.`).**
+
+
+`FS` variable works in scripts as well:
+```awk
+# test_sep1.awk
+# BEGIN block (actions before processing)
+BEGIN {
+    FS = "|"
+}
+
+# Main block
+{
+    print $2
+}
+
+# Shown for illustration; can be omitted since empty:
+END {
+}
+```
+
+**Execute** (aka run the `awk` file): `echo "one|two|three" | awk -f test_sep1.awk` or `awk -f test_sep1.awk input.txt`
+
+
+### RegEx matching
+match(string, regexp [, array])
+
+
 
 ## Interesting functions and applications
 ### Skip an uninteresting line
