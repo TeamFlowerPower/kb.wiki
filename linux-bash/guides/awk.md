@@ -63,7 +63,7 @@ echo "one|two|three" | awk -F| {print $2}'
 # or
 echo "one|two|three" | awk 'BEGIN {FS="|"} {print $2}'
 ```
-**Note: The separator used RegExes (regular expressions); if you want to separate for reserved regex characters you must escape them (via `\\`; e.g. for `.` -> `\\.`).**
+**Note: The separator used RegExes (regular expressions); if you want to separate for reserved regex characters you must escape them (via `\`; e.g. for `.` -> `\.`).**
 
 
 `FS` variable works in scripts as well:
