@@ -52,13 +52,13 @@ A pattern usually matches if parts of a line match (this can be processed later 
 
 ### Separation
 Default separator = whitespaces => aka. a **field**.
-```awk
+```bash
 echo "hello world" | awk '{print $2}'
 # prints: `world` ($0 = whole line, $1 = first column considering separation, ...)
 ```
 
 Changing the separator:
-```awk
+```bash
 echo "one|two|three" | awk -F| {print $2}'
 # or
 echo "one|two|three" | awk 'BEGIN {FS="|"} {print $2}'
@@ -128,13 +128,14 @@ gsub(regex, replacement, [target])
 ```
 -> `target`: Input for replacement (default: `$0)
 
-```awk
+```bash
 echo "one tw_#_o three" | awk '{ gsub(/_#_/, "", $2); print $2 }'         # Here no pattern defined (takes every line)
 # prints `two`
 ```
 
 By default it always overwrites the target; if you do not want that you must assign it to a variable first:
 ```bash
+echo "one tw_#_o three" | awk '{ new_var = $2; gsub(/_#_/, "", new_var); print new_var }'
 ```
 
 
