@@ -122,6 +122,21 @@ echo "one tw_#_o three" | awk '{match($2, /\w+(_#_)(\w+)/, ary)} { some_var = ar
 echo "one tw_#_o three" | awk '{match($2, /\w+(_#_)(\w+)/, ary)} { $2 = ary[1]; print $2 }'
 ```
 
+### Substitution/Replacement
+```text
+gsub(regex, replacement, [target])
+```
+-> `target`: Input for replacement (default: `$0)
+
+```awk
+echo "one tw_#_o three" | awk '{ gsub(/_#_/, "", $2); print $2 }'         # Here no pattern defined (takes every line)
+# prints `two`
+```
+
+By default it always overwrites the target; if you do not want that you must assign it to a variable first:
+```bash
+```
+
 
 ## Interesting functions and applications
 ### Skip an uninteresting line
