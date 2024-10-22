@@ -56,7 +56,12 @@ Using [pdftk](https://wiki.ubuntuusers.de/pdftk/) with `cat` option:
 ```bash
 pdftk longPdf.pdf cat 12-15 60 65-end output outfile_p12-15+p60+65-lastPage.pdf
 ```
-    
+
+### Merge/combine pdf's together
+```bash
+gs -dNOPAUSE -sDEVICE=pdfwrite -sOUTPUTFILE=merged.pdf -dBATCH *.pdf
+```
+
 ### OCR
 The sad story: it is really hard to get pdf's with OCR generated text overlay (>> searchable pdf's).
 
