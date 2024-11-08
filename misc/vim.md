@@ -164,3 +164,24 @@ cnoreabbrev <expr> Wq ((getcmdtype() is# ':' && getcmdline() is# 'W' && getcmdli
 
 ## Further resources
 * [Good NeoVim doc](https://tui.ninja/neovim/)
+
+
+----
+# vimdiff
+Provides a kdiff3-alike 3-way merge tool within your terminal (see [here](https://stackoverflow.com/questions/14904644/how-do-i-use-vimdiff-to-resolve-a-git-merge-conflict) for an example.
+
+## Shortcuts:
+* Jump to next diff: `[c`
+* Jump to previous diff: `]c`
+* Select diff code from:
+    * local: `:diffget LO`
+        * = theirs = local changes (**current branch**) (merge)
+        * = ours = **upstream** (rebase)
+            * Explanation about the role inversion in rebase vs merge: "Note that a rebase merge works by replaying each commit from the working branch on top of the <upstream> branch." (from git man).
+    * base: `:diffget BA`
+        * = common base
+    * remote: `:diffget RE`.
+        * = ours = changes from remote/**upstream** (merge)
+        * = theirs; local changes **from** your **branch** (rebase)
+    * If you want to edit yourself select a version from above first and edit as usual.
+* Save and exit: `:wqa` (`a` for quitting all windows (3 diffs + editor)
