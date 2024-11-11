@@ -8,4 +8,7 @@
     * To access a shared folder either:
         * Click in Thunar on `Browse Network` then `Spice client folder` => a new entry in Network should appear (for some reason this does not work always)
         * In Thunar enter as address: `dav://localhost:9843`
-
+* [qView](https://github.com/jurplel/qView) `brew install qview` -> image viewer
+    * Very lightweight and fast
+    * More than enough options
+    * FOSS
