@@ -179,6 +179,7 @@ Line backgrounds:
 
 
 ## Shortcuts:
+* Cycle windows: `Ctrl + w`
 * Jump to next diff: `[c`
 * Jump to previous diff: `]c`
 * Select diff code from:
