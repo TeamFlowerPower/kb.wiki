@@ -170,6 +170,14 @@ cnoreabbrev <expr> Wq ((getcmdtype() is# ':' && getcmdline() is# 'W' && getcmdli
 # vimdiff
 Provides a kdiff3-alike 3-way merge tool within your terminal (see [here](https://stackoverflow.com/questions/14904644/how-do-i-use-vimdiff-to-resolve-a-git-merge-conflict) for an example.
 
+## Colors
+Line backgrounds:
+* Red/magenta: partial match
+    * Magenta: common text
+    * Red: differences
+* Blue: additional text
+
+
 ## Shortcuts:
 * Jump to next diff: `[c`
 * Jump to previous diff: `]c`
