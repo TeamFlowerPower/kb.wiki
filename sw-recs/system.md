@@ -43,3 +43,7 @@
     * Analyse network traffic
 * Zenmap
     * Network analysis (hosts, stats, ...)
+
+
+## Misc
+* [EurKEY](https://eurkey.steffen.bruentjen.eu/start.html) -> many keyboard layouts in one
