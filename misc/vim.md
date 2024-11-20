@@ -20,7 +20,7 @@
 * Move to **word**:
     * **next**: `w` (`W` after the whitespace) or `Shift` + `<arrow key>`
     * **previous**: `b` (`B` before the whitespace)
-* Move **screen 1/2 page**
+* Move/scroll **screen 1/2 page**
     * **up**: `Ctrl/Control` + `u`
     * **down**: `Ctrl/Control` + `d`
 * Move to beginning of file: `:0`
