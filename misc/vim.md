@@ -195,4 +195,5 @@ Line backgrounds:
         * = ours = changes from remote/**upstream** (merge)
         * = theirs; local changes **from** your **branch** (rebase)
     * If you want to edit yourself select a version from above first and edit as usual.
+    * Change **all** to local: `:%diffget LO`
 * Save and exit: `:wqa` (`a` for quitting all windows (3 diffs + editor)
