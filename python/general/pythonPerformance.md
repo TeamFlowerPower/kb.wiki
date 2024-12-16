@@ -1,4 +1,67 @@
 ## Timing Framework
+### Decorator version
+```python3
+def timeit(log_file_path: Optional[str] = None, ignore_measurement_overhead: bool = False) -> Callable:
+    """
+    Decorator to measure the execution time of a function
+
+    Args:
+        log_file_path: Log file directory; default = None. If None, no log files will be written
+        ignore_measurement_overhead: Consider measurement overhead correction factor if False
+
+    Returns:
+        Callable: The wrapped function with timing measurement.
+    """
+    measurement_overhead_correction_factor: Optional[float] = None
+
+    def measure_overhead() -> None:
+        nonlocal measurement_overhead_correction_factor
+        test_runs = 20
+        total_time = 0.0
+        for _ in range(test_runs):
+            start_time = time.time()
+            end_time = time.time()
+            total_time += (end_time - start_time)
+        measurement_overhead_correction_factor = total_time / test_runs
+
+    def decorator(func: Callable) -> Callable:
+        nonlocal measurement_overhead_correction_factor
+        if measurement_overhead_correction_factor is None and not ignore_measurement_overhead:
+            measure_overhead()
+
+        @functools.wraps(func)
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
+            start_time = time.time()
+            start_timestamp = int(start_time)
+            result = func(*args, **kwargs)
+            end_time = time.time()
+            end_timestamp = int(end_time)
+            delta = end_time - start_time
+            if not ignore_measurement_overhead:
+                delta -= measurement_overhead_correction_factor
+            runtime = time.strftime("%H:%M:%S", time.gmtime(delta))
+            fqdn = f"{func.__module__}.{func.__qualname__}"
+
+            current_time = datetime.datetime.now().strftime("%Y-%m-%d_-_%H:%M:%S")
+            log_message = f"{current_time}: Function: {fqdn}: -start + end time (Unix): {start_timestamp} - {end_timestamp} = {delta:.2f}; runtime [HH:MM:SS]: {runtime}"
+
+            print(log_message)
+
+            if log_file_path is not None:
+                if not os.path.exists(log_file_path):
+                    os.makedirs(log_file_path)
+                log_file_name = f"{func.__name__}_timing_{datetime.datetime.now().strftime('%Y-%m-%d')}.log"
+                full_log_file_path = os.path.join(log_file_path, log_file_name)
+                with open(full_log_file_path, 'a') as log_file:
+                    log_file.write(log_message + "\n")
+
+            return result
+        return wrapper
+    return decorator
+```
+
+
+### Function version
 This is a helpful snippet in order to measure and compare different implementations.
 
 ```python3
