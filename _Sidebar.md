@@ -19,6 +19,7 @@
 <details open>
 <summary>General</summary>
 
+* [Python General](python_general)
 * [Std lib / imports](stdlib)
 * [pip](pip3)
 * [Local virt env (venv)](localVirtEnv)
