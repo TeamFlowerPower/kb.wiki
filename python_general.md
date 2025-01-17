@@ -22,7 +22,7 @@ attributes = pprint.pprint(vars(PhysicalFunction()))
 ```
 
 Output:
-```json
+```python
 {'description': 'This is a detailed description of the ExampleFunction. It '
                 'includes multiple parameters and nested structures.',
  'name': 'ExampleFunction',
