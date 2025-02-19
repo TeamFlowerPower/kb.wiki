@@ -1,5 +1,16 @@
 # Python General
 ## Using the `Pdb` debugger
+### Run the Pdb debugger
+```
+python -m pdb main.py
+```
+
+### Halt at beginning of execution
+```bash
+export PYTHONBREAKPOINT=pdb.set_trace
+python main.py
+```
+
 ### Break at exception
 ```python
 import sys, pdb; sys.excepthook = lambda exctype, value, tb: (print("Unhandled exception detected. Entering debugger..."), pdb.post_mortem(tb))
@@ -28,13 +39,18 @@ return
 
 #### Break at file::line
 ```python
-break realative/path/to/script.py:10
+break relative/path/to/script.py:10
 ```
 Note that you cannot break at comments / empty lines / ...
 
 #### Break at function name
 ```python
 break my_func
+```
+
+#### Conditional breakpoints
+```python
+break relative/path/to/script.py:10, x > 5
 ```
 
 #### Disable n breakpoints
