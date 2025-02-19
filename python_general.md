@@ -1,4 +1,52 @@
 # Python General
+## Using the `Pdb` debugger
+### Break at exception
+```python
+import sys, pdb; sys.excepthook = lambda exctype, value, tb: (print("Unhandled exception detected. Entering debugger..."), pdb.post_mortem(tb))
+```
+
+### Set breakpoint
+```python
+breakpoint()
+```
+
+### Useful commands
+To be used within a debug prompt.
+
+#### Breakpoint navigation
+```python
+# Continue exec until next breakpoint
+continue
+# Step over (exec line but don't step into func)
+next
+
+# Step into (enter func & stop at 1st line inside it)
+step
+# Return from current func
+return
+```
+
+#### Break at file::line
+```python
+break realative/path/to/script.py:10
+```
+Note that you cannot break at comments / empty lines / ...
+
+#### Break at function name
+```python
+break my_func
+```
+
+#### Disable n breakpoints
+```python
+disable
+# same as:
+disable 1
+# disable all
+disable all
+```
+You need to `continue` if you don't want to stay in the current break.
+
 ## Inspect objects
 Print the structure of a whole object via `pprint.pprint(vars(...))`:
 
