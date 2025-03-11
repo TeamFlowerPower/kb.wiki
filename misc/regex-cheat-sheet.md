@@ -64,6 +64,7 @@
 | `(?<!...)`     | Negative lookbehind                                       |
 | `(?(A)B\|C)`    | `'B'` if `A` matched, else `'B'`                         |
 
+You can easily combine multiple look(ahead|behind|...) as an AND since they are not consuming any characters. If you want to match `product` and `development` in any order but both must appear: `^(?=.*product)(?=.*development).*$`.
 
 ## Search & Replace / Reference a Group
 
