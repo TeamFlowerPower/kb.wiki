@@ -20,6 +20,7 @@
 <summary>General</summary>
 
 * [Python General](python_general)
+* [Python Quickstart](python-quickstart)
 * [Std lib / imports](stdlib)
 * [pip](pip3)
 * [Local virt env (venv)](localVirtEnv)
