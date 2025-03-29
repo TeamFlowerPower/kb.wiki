@@ -35,15 +35,12 @@ We'll focus, however, on the `yml` format.
 ---
 all:                          # All hosts in the inventory (=reserved keyword); optional => group = implied automatically; no need to explicitly define it
   hosts:
-    web1.example.com:
     192.168.1.10:
-    db1.example.com:
-    db2.example.com:
+    api.example.com:
   children:                   # Define nested group (=reserved keyword)
     webservers:
       hosts:
         web1.example.com:
-        web2.example.com:
     dbservers:
       hosts:
         db1.example.com:
