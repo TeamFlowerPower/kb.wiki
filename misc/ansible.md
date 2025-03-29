@@ -33,6 +33,25 @@ We'll focus, however, on the `yml` format.
 ### `yml`
 ```yml
 ---
+all:                          # All hosts in the inventory (=reserved keyword); optional => group = implied automatically; no need to explicitly define it
+  hosts:
+    web1.example.com:
+    web2.example.com:
+    db1.example.com:
+    db2.example.com:
+  children:                   # Define nested group (=reserved keyword)
+    webservers:
+      hosts:
+        web1.example.com:
+        web2.example.com:
+    dbservers:
+      hosts:
+        db1.example.com:
+        db2.example.com:
+```
+
+```yml
+---
 someHostGroup:
   hosts:
     a_host:                                 # Reachable via this name as hostname
@@ -115,18 +134,37 @@ ansible -u myUsername someHostGroup -m ping -i inventory.ini
 ## Playbooks
 = automation blueprints in `.yml`
 
-### Build a playbook
-* `Play`: ordered list of Tasks *mapped to nodes* in a playbook
-    * `Roles`: Reusable Ansible content (tasks, handlers, variables, plugins, templates and files) to be used inside a Play
-* `Task`: call to an Ansible module (without host information to be called on)
-    * `Handlers`: special form of a Task: executes only when notified by a previous Task (status change to `changed`)
-* `Module`: code or binary that Ansible runs on the managed nodes
-    * Each Module has one particular use
-    * Included [Collections](https://docs.ansible.com/ansible/latest/collections/index.html#list-of-collections)
-    * `Collections`: Groups Modules
+Hierarchy:
+```text
+Playbook
+├── Play
+│   ├── Task
+│   │   └── Module
+│   └── Role
+│       ├── Tasks
+│       │   └── Task
+│       │       └── Module
+│       ├── Templates
+│       ├── Handlers
+│       └── Vars
+```
+
+* Module
+    * Smallest executable unit (e.g. `ansible.builtin.copy`) in Ansible
+    * = code or binary that Ansible **runs on the managed nodes**
+    * [`Collections`](https://docs.ansible.com/ansible/latest/collections/index.html#list-of-collections) => built-in "action"/module groups
         * Can contain playbooks, roles, modules and plugins
         * Install via [Ansible Galaxy](https://galaxy.ansible.com/)
-* `Plugins`: Code that expands Ansible's core capabilities
+* Task: Call of a module (setting the modules parameters if exists)
+    * `Handlers`: special form of a Task: executes only when notified by a previous Task (status change to `changed`)
+* Play: **Ordered list of tasks** to be executed on a **group of hosts** (mandatory)
+* Playbook: **Collection of plays**
+
+---
+
+* `Roles`: Reusable Ansible content (tasks, handlers, variables, plugins, templates and files) to be used inside a Play
+    * Roles can be included in plays within a playbook
+* `Plugins`: Code that expands Ansibles core capabilities
 
 Plug-ins (executed on the control node) vs. modules (executed on the managed nodes)
 
