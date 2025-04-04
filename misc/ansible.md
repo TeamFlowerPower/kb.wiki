@@ -19,6 +19,7 @@
         1. [Inventory (host/group vars)](#inventory-hostgroup-vars)
         2. [Playbook (vars/vars_files)](#playbook-varsvars_files)
         3. [Extra variables](#extra-variables)
+        4. [Module return variables](#module-return-variables)
     3. [Run](#run)
     4. [Direct Role/Task Execution](#direct-roletask-execution)
 5. [Security](#security)
@@ -339,6 +340,23 @@ file_var: "file value"
 **Via command-line (`--extra-vars`):**
 ```bash
 ansible-playbook playbook.yml --extra-vars "cli_var=cli value"
+```
+
+
+#### Module return variables
+Scope: Within the play
+
+`register` keyword:
+
+```yaml
+- hosts: localhost
+  tasks:
+    - name: Get current date
+      command: date +%Y-%m-%d
+      register: date_output                   # Register the command output
+    - name: display the date
+      debug:
+        msg: "the date is {{ date_output.stdout }}"
 ```
 
 ### Run
