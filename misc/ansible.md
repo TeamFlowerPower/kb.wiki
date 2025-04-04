@@ -1,3 +1,37 @@
+# Ansible TOC
+1. [Ansible](#ansible)
+    1. [Main components:](#main-components)
+        1. [Control node](#control-node)
+        2. [Inventory (aka hostfile)](#inventory-aka-hostfile)
+        3. [Managed nodes (aka hosts)](#managed-nodes-aka-hosts)
+2. [Installation](#installation)
+3. [Inventory](#inventory)
+    1. [`ini`](#ini)
+    2. [`yml`](#yml)
+    3. [Inventory commands](#inventory-commands)
+        1. [Verify the inventory](#verify-the-inventory)
+        2. [Run playbook for one inventory](#run-playbook-for-one-inventory)
+        3. [Execute commands on an inventory without a playbook](#execute-commands-on-an-inventory-without-a-playbook)
+    4. [Inventory structure](#inventory-structure)
+4. [Playbooks](#playbooks)
+    1. [Playbooks by example](#playbooks-by-example)
+    2. [Facts](#factshttpsdocsansiblecomansiblelatestplaybook_guideplaybooks_vars_factshtml)
+    5. [Variables](#variables)
+        1. [Inventory (host/group vars)](#inventory-hostgroup-vars)
+        2. [Playbook (vars/vars_files)](#playbook-varsvars_files)
+        3. [Extra variables](#extra-variables)
+    3. [Run](#run)
+    4. [Direct Role/Task Execution](#direct-roletask-execution)
+5. [Security](#security)
+    1. [**Passwords:** Avoid interactive password prompts.](#passwords-avoid-interactive-password-prompts)
+    2. [**`no_log: true`:** Use to prevent sensitive data from being logged.](#no_log-true-use-to-prevent-sensitive-data-from-being-logged)
+6. [Best practises](#best-practises)
+    1. [Directory Layout](#directory-layout)
+7. [Misc](#misc)
+8. [Troubleshooting](#troubleshooting)
+9. [yml reference (YAML 1.1)](#yml-reference-yaml-11)
+
+
 # Ansible
 is an automation framework that works agentless by leveraging SSH to access remote machines.
 
@@ -222,7 +256,13 @@ Plug-ins (executed on the control node) vs. modules (executed on the managed nod
 
 
 ### [Facts](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html)
-Get information (=facts) about a host remotely via a task in a playbook:
+= automatically gathered information about the managed hosts (collected by the `setup` module)
+
+* Read-only (you cannot modify facts directly)
+* Dynamically generated
+* System-specific
+
+
 ```yml
 # ...
   tasks:
@@ -249,6 +289,58 @@ Directly access fact on local host:
 ansible <hostname> -m ansible.builtin.setup
 ```
 
+### Variables
+Usage for all:
+
+```yaml
+# playbook.yml
+- hosts: localhost
+  tasks:
+    - name: Display variables
+      debug:
+        msg: "Global: {{ my_global_var }}, Host: {{ my_host_var }}"
+```
+
+#### Inventory (host/group vars)
+Scope: All hosts in the group; host variables apply to a specific host
+
+```yaml
+# inventory/group_vars/all.yml
+my_global_var: "global value"
+
+# inventory/host_vars/localhost.yml
+my_host_var: "host specific value" # Host variable, here it applies only to localhost
+```
+
+#### Playbook (vars/vars_files)
+Scope: Within the playbook
+
+```yaml
+# playbook.yml
+- hosts: localhost
+  vars:
+    playbook_var: "playbook value"
+  vars_files:
+    - vars.yml                         # Variables from external file
+  tasks:
+    - name: Display playbook variable
+      debug:
+        msg: "Playbook: {{ playbook_var }}, file: {{ file_var }}"
+```
+
+#### Extra variables
+Scope: Entire playbook run
+
+**Via file:**
+```yaml
+# vars.yml
+file_var: "file value"
+```
+
+**Via command-line (`--extra-vars`):**
+```bash
+ansible-playbook playbook.yml --extra-vars "cli_var=cli value"
+```
 
 ### Run
 ```bash
@@ -263,6 +355,43 @@ ansible-playbook -i ./inventory hello.yml
 ansible-playbook install.yml -i ./inventory.yml -K              # -K == --ask-become-pass; -k == --ask-pass (connection password)
 ```
 * More about [`become`](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_privilege_escalation.html)
+
+
+### Direct Role/Task Execution
+Testing Ansible roles and tasks without creating a dedicated test playbook:
+
+```bash
+ansible-playbook -i <inventory> <role_tasks_file> --extra-vars "<role_vars>" --check
+# or alternatively
+ansible -i <inventory> all -m ansible.builtin.include_role -a "name=<role_name> <role_vars>" --check
+```
+
+* `<inventory>`: Path to your inventory file or list of comma-separated hosts
+* `<role_tasks_file>`: Path to the role's `tasks/main.yml`
+* `--extra-vars`/`-e`: Define required role variables
+    * `<role_vars>`: Any variables needed by the role (e.g., `username=test_user`)
+    * Specifying a host with `ansible_host=<target_host>` might confuse Ansible if it's also in the inventory and might raise an error
+* `--check`: Runs in dry-run mode (simulates changes)
+
+
+**Examples:**
+```bash
+ansible-playbook -i 'ansible_test_user@ubuntu-24-10-base,' roles/some_ansible_role/tasks/main.yml -e "some_req_arg=arg_value" --check
+# or
+ansible -i 'ansible_test_user@ubuntu-24-10-base,' all -m ansible.builtin.include_role -a "name=some_ansible_role some_req_arg=arg_value" --check
+```
+
+**Limitations:**
+* Handlers are not executed
+* Role dependencies (defined in `meta/main.yml`) are not resolved
+* Behaviour might differ from execution within a full playbook
+
+
+## Security
+* **Passwords:** Avoid interactive password prompts.
+    * Use Ansible Vault for secure password storage.
+    * Use the `expect` module for unavoidable interactive prompts.
+* **`no_log: true`:** Use to prevent sensitive data from being logged.
 
 
 ## Best practises
