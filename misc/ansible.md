@@ -1,4 +1,3 @@
-# Ansible TOC
 1. [Ansible](#ansible)
     1. [Main components:](#main-components)
         1. [Control node](#control-node)
