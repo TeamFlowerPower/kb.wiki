@@ -12,3 +12,5 @@
     * Very lightweight and fast
     * More than enough options
     * FOSS
+* Caffeine: `brew install --cask domzilla-caffeine`
+    * Keep screen on
