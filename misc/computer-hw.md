@@ -7,7 +7,6 @@ Back in time I thought it's just some box to put in your hardware but I learned 
 
 Fractal design is usually a very good choice
 
-
 ### Size
 Make sure it fits your
 * VESA standard of the mainboard you chose
@@ -17,6 +16,18 @@ Make sure it fits your
 
 ### Fans
 * BeQuiet! usually good for fans (and super quiet ;-) )
+
+
+### Dust filters
+If you create your own.
+
+* Metal filters provide more airflow (wires can be manufactured thinner) and are typically more silent
+* 60 - 200 wires / inch seem to be a preferable choice (noting that 200 provides similar airflow as ~ 70)
+
+
+Sources:
+* https://www.reddit.com/r/sffpc/comments/14f94jd/ultimate_guide_for_handmade_dust_filters/
+* https://www.hwcooling.net/en/test-nylon-vs-plastic-dust-filter-which-restricts-fans-less/
 
 
 ## CPU
