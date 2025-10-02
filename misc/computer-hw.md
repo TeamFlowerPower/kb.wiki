@@ -22,7 +22,7 @@ Make sure it fits your
 If you create your own.
 
 * Metal filters provide more airflow (wires can be manufactured thinner) and are typically more silent
-* 60 - 200 wires / inch seem to be a preferable choice (noting that 200 provides similar airflow as ~ 70)
+* 60 - 200 threads / inch seem to be a preferable choice (noting that 200 provides similar airflow as ~ 70)
 
 
 Sources:
