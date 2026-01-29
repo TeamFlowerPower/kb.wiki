@@ -28,6 +28,33 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores true
 -> Reboot afterwards
 
 
+## Stop waking during the night
+* **Dominant Wake Triggers**:
+  * `ATC2.USBWakeup / USB2_wake`: USB-C charging controller polling/activity (common on M-series when plugged in; often due to charger/cable).
+  * `NUB.SPMI0.SW3.IRQ / rtc/Maintenance`: Real-time clock firing for scheduled background tasks (e.g., Calendar refresh, Spotlight, analytics).
+* **Scheduled Events (from `pmset -g sched`)**:
+  * `com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer` -> Calendar background travel data refresh.
+  * `com.apple.alarm.user-invisible-com.apple.acmd.alarm` -> Apple Content Management Daemon timer (likely updates/analytics).
+
+Check events:
+
+```zsh
+pmset -g sched
+```
+
+1. Check in Battery Settings
+    * "Wake for network access" disabled
+2. **Cancel Scheduled Wakes**: `sudo pmset schedule cancelall`
+    * Verify: `pmset -g sched` (should be empty)
+3. **Lock AutoWake Plist** (prevents re-addition): `sudo chflags schg /Library/Preferences/SystemConfiguration/com.apple.AutoWake.plist`
+    * How to revert if needed: `sudo chflags noschg /Library/Preferences/SystemConfiguration/com.apple.AutoWake.plist`
+4. **Optional: Reduce Daemon Triggers**:
+    * Turn off Calendar/iCloud sync if unused
+    * Disable "Share Mac Analytics" in Privacy settings
+5. **Test**: Sleep Mac, check logs: `pmset -g log | grep -i "wake" | tail -50`
+    * Check for absence of RTC/maintenance or USB wakes
+
+
 ## Always show hidden files in Finder
 ```bash
 defaults write com.apple.finder AppleShowAllFiles TRUE
