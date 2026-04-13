@@ -1,0 +1,24 @@
+---
+description: Run sidebar link checker after editing _Sidebar.md
+globs: _Sidebar.md
+alwaysApply: false
+---
+
+# Sidebar Link Checker
+
+After editing `_Sidebar.md`, run the link checker script to verify no broken links were introduced:
+
+```bash
+python sidebar_page_link_checker.py
+```
+
+## What the script checks
+* Links in `_Sidebar.md` pointing to `.md` files that don't exist
+* Actual `.md` files that are not linked in `_Sidebar.md`
+* Duplicate URL references
+* Duplicate file references
+
+## How to act on results
+* **"Files only in _Sidebar.md"** — the link target doesn't exist; fix the link or create the missing file
+* **"Only in actual .md files but NOT linked"** — a page exists but isn't in the sidebar; add it or confirm it's intentional
+* **Duplicate references** — remove or consolidate duplicates
