@@ -1,0 +1,119 @@
+---
+description: Guidelines for creating and editing markdown wiki articles in this knowledge base repo. Apply whenever creating or editing .md files.
+globs: *.md
+alwaysApply: false
+---
+
+# Wiki Article Guidelines (kb.wiki)
+
+## 1. Repo & File Organisation
+* Files are grouped by topic into folders (`linux-bash/guides/`, `python/libs/`, `git/`, `misc/`, `sw-recs/`, etc.)
+* File naming: **kebab-case** (`python-quickstart.md`, `design-patterns.md`, `mac-os-general.md`)
+* One topic per file; related sub-topics go under headings, not separate files
+* Every new page **must** be added to `_Sidebar.md`
+
+
+## 2. Heading Structure
+* `#` (H1): Page/document title **or** major top-level sections in notebook-style pages (multiple `#` allowed for distinct topics on one page)
+* `##` (H2): Primary sub-sections
+* `###` (H3) and deeper (`####`, `#####`): Sub-sub-sections in longer guides
+* Some pages may start without a `#` title (pure code/note dumps)
+* WIP markers: `# [WIP] Topic`
+* Linked headings OK: `# [Title](url)`
+
+## 3. Spacing & Section Breaks
+* 2 empty lines before a `##` section starts
+* 1 empty line before a `###` section starts
+* When a section starts immediately after a previous section don't add empty lines inbetween
+* Start content immediately after the heading (no extra blank line after the heading itself)
+* Horizontal rules (`---` or `------------------------`) as visual separators between major parts in longer guides
+* No trailing spaces in lines
+* No empty lines that contain only spaces
+
+
+## 4. Lists & Bullets
+* **Unordered lists: always `*`** — never `-`
+* Nesting: indent with spaces (4 spaces per level; 2 spaces for yaml/yml); sub-bullets are also `*`
+* **Numbered lists (`1.`, `2.`, ...):** Only for ordered procedures, install steps, or TOC outlines
+* `->` or `=>`: Used as informal "therefore/result" annotation lines after code blocks — not as list markers
+
+
+## 5. Code Blocks
+* Use fenced code blocks (triple backtick) — not indented code
+* **Always specify a language tag** when the language is known:
+  * Config files: `ini` (systemd units, samba, OpenWRT), `yaml`/`yml`
+  * Output/diagrams: `text`
+* txt fences directory trees, or when no language applies
+* **Inline code:** Single backticks for commands, flags, file paths, config keys, types, and short expressions
+* Comments inside code blocks used generously for annotation
+* No `$` prompt prefix in bash blocks (unless showing an interactive session)
+
+
+## 6. Links
+* **Inline markdown links:** `[label](url)` is the standard format
+* **Wiki-internal links (sidebar):** `[Page Title](Page-Name)` — no `.md` extension
+* **Bare/raw URLs:** Acceptable in "See also", "Sources", "Further reading" sections
+* **Fragment/anchor links:** `[Section](#slug)` for TOC entries and in-page cross-references
+* **Full repo wiki URLs:** `https://github.com/TeamFlowerPower/kb/wiki/Page-Name` for cross-page references from within content
+* Reference-style links (`[text][ref]`) and wiki-style `[[...]]` links are **not used**
+
+
+## 7. Table of Contents (TOC)
+* Explicit manual TOC for longer guides (~6+ sections)
+* Format: numbered `1.` list with anchor links, placed at the top
+* Often under a `# Contents` heading
+* `---` horizontal rule between the TOC and the first content section
+* Short pages: no TOC needed
+
+
+## 8. Tables
+* GitHub-flavored markdown (GFM) pipe tables for:
+  * Command reference matrices
+  * Option/parameter lists
+  * Comparison charts
+  * Keybinding registers
+* Pad pipes with spaces for readability
+* Plain-text "tables" inside ` ```text` ` blocks for informal tab-aligned data
+
+
+## 9. Emphasis & Formatting
+* **Bold `**...**`:** Key terms, labels (`**WIP**`, `**Note**`, `**Explanation:**`), warnings
+* **Italic `*...*`:** Emphasis in prose, tool/book names, variable placeholders (*n*, *before*, *after*)
+* **Strikethrough `~~...~~`:** Deprecated/obsolete content
+* **`<kbd>`:** Keyboard keys in keybinding-heavy pages (`<kbd>Ctrl</kbd>+<kbd>r</kbd>`)
+* **Blockquotes `>`:** Best-practice callouts, quoting external docs, disclaimers, man page excerpts
+
+
+## 10. Special / HTML Formatting
+* `<details>` / `<summary>`: Collapsible sections (mainly `_Sidebar.md`)
+* `<div align="center">` / `<img>`: Centered images
+* `<sub>` / `<sup>`: Footnotes or small annotations
+* `<br>`: Explicit line breaks in HTML-heavy sections
+* Images via `![alt](url)` with external URLs (GitHub raw/blob, shields.io) — no local image files in the wiki repo
+* Emoji used sparingly (`:thumbsup:`, Unicode emoji); not a core convention
+
+
+## 11. Tone & Voice
+* **Primary style: personal knowledge-base / cheat-sheet** — concise, imperative, notes-style
+* First person OK for opinions and experience ("I personally prefer...", "I had problems with...")
+* Direct/imperative for instructions ("Run...", "Edit...", "Add the following...")
+* Informal asides welcome
+* "Good/Bad" code block pairs for teaching style
+* Prefer bullets + code blocks + short connective sentences over long-form prose paragraphs
+
+
+## 12. Content Patterns
+* **"See also" / "Sources" / "Further reading":** Bare-URL list at the end of a section or page
+* **TODO/WIP markers:** `**WIP**`, `[WIP]`, `// TODO`, `TODO:` — acceptable for drafts
+* **Script pages:** A single fenced code block with no headings — acceptable for snippet libraries
+* **Troubleshooting sections:** Titled `## Troubleshooting` or `## Gotchas`
+* **Platform notes:** OS-specific caveats inline where relevant
+
+
+## 13. Sidebar Navigation (`_Sidebar.md`)
+* Structure: `<details open>` collapsible groups with `<summary>` labels
+* Items: `* [Page Title](Wiki-Page-Name)` — wiki-style links without `.md`
+* Nested `<details>` for sub-categories
+* Sidebar grouping should mirror the directory structure and vice-versa (e.g. `linux-bash/guides/` files live under the "Linux/bash > Guides" sidebar group)
+* Every new page must be added to the appropriate section
+* Rarely changed
