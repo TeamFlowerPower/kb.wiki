@@ -51,9 +51,76 @@ Open `Settings Editor` (or via `xfce4-settings-manager` in terminal) -> `xfwm4` 
 
 If you did click reset you can add it again by adding a new entry `/general/easy_click`; type=`Ssring`.
 
-
-## Update SSD driver
+## SSDs
+### Update SSD driver (primarily Samsung)
 https://wiki.archlinux.org/title/Solid_state_drive#Update_under_Linux
+
+### Wipe/erase SSDs
+#### SSD internal features - ATA iface
+1. Identify the device
+    ```bash
+    lsblk -d -o NAME,MODEL,SIZE
+    ```
+    Note the device name (e.g. /dev/sda)
+2. Check drive state & capabilities
+    ```bash
+    sudo hdparm -I /dev/sdX | grep -i -E "frozen|erase|security"
+    ```
+    You want to see:
+    `not frozen` — if it says frozen, see below
+    `supported: enhanced erase`
+    Unfreeze the drive (if frozen)
+        * The easiest method: Suspend and wake the machine
+        * Alternative: Hot-unplug the SATA data cable and re-plug it
+4. Set a temporary security password
+    ```bash
+    sudo hdparm --user-master u --security-set-pass temp123 /dev/sdX
+    ```
+    This is required before erase. *The password is cleared automatically after the erase completes*
+5. Run the secure erase
+    * If you're running from a live USB, make sure the SSD is **unmounted** (-> `sudo umount /dev/sdX*`) before starting
+    * Do NOT interrupt the process => can leave the drive in a locked state
+        * If it does get locked: Unlock with the same password: `sudo hdparm --user-master u --security-unlock temp123 /dev/sdX`
+    ```bash
+    # Option A — Enhanced Secure Erase (resets all cells including remapped ones)
+    sudo hdparm --user-master u --security-erase-enhanced temp123 /dev/sdX
+    # Option B — Standard Secure Erase (like A but does not reset remapped cells)
+    sudo hdparm --user-master u --security-erase temp123 /dev/sdX
+    ```
+    Typically completes within ~2 minutes (uses hardware-level crypto erase internally)
+
+#### Verify
+    1. Check security state is clean
+    ```bash
+    sudo hdparm -I /dev/sdX | grep -i -E "security|frozen|enabled|locked
+    ```
+    You want to see: `not enabled`, `not locked`, `not frozen` => meaning password was cleared and erase succeeded
+    2. Spot-check the data — read raw sectors:
+    ```bash
+    sudo hexdump -C -n 1048576 /dev/sdX | head -50
+    # Reads the first 1MB of the drive
+    ```
+    After crypto erase you'll likely see either all zeroes (00) or random-looking noise (encrypted data with no valid key) => if you see recognizable patterns (file system signatures, text, etc.) -> erase may have (partially) failed
+    3. Check if any partition table remains
+    ```bash
+    sudo fdisk -l /dev/sdX
+    Should show no valid partitions or an empty disk
+
+#### If the above does not work or if you are paranoid
+If the secure erase does not work (fully) or you are paranoid and want to add an extra layer of security you can  do the following **after** the secure erase:
+
+Do all three in sequence:
+```bash
+# 1. Overwrite all blocks with random data
+sudo dd if=/dev/urandom of=/dev/sda bs=4M status=progress
+# 2. Overwrite again with zeroes (second pass, catches anything urandom missed)
+sudo dd if=/dev/zero of=/dev/sda bs=4M status=progress
+# 3. TRIM all blocks (tells controller to discard everything)
+sudo blkdiscard -f /dev/sda
+# 4. Wipe any remaining partition table / filesystem signatures
+sudo wipefs -a /dev/sda
+```
+-> Then [verify](#verify)
 
 
 ## Filesystem information
