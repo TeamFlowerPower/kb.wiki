@@ -91,21 +91,25 @@ https://wiki.archlinux.org/title/Solid_state_drive#Update_under_Linux
     Typically completes within ~2 minutes (uses hardware-level crypto erase internally)
 
 #### Verify
-    1. Check security state is clean
-    ```bash
-    sudo hdparm -I /dev/sdX | grep -i -E "security|frozen|enabled|locked
-    ```
-    You want to see: `not enabled`, `not locked`, `not frozen` => meaning password was cleared and erase succeeded
-    2. Spot-check the data — read raw sectors:
-    ```bash
-    sudo hexdump -C -n 1048576 /dev/sdX | head -50
-    # Reads the first 1MB of the drive
-    ```
-    After crypto erase you'll likely see either all zeroes (00) or random-looking noise (encrypted data with no valid key) => if you see recognizable patterns (file system signatures, text, etc.) -> erase may have (partially) failed
-    3. Check if any partition table remains
-    ```bash
-    sudo fdisk -l /dev/sdX
-    Should show no valid partitions or an empty disk
+1. Check security state is clean
+```bash
+sudo hdparm -I /dev/sdX | grep -i -E "security|frozen|enabled|locked
+```
+You want to see: `not enabled`, `not locked`, `not frozen` => meaning password was cleared and erase succeeded
+
+2. Spot-check the data — read raw sectors:
+```bash
+sudo hexdump -C -n 1048576 /dev/sdX | head -50
+# Reads the first 1MB of the drive
+```
+
+After crypto erase you'll likely see either all zeroes (`00`) or random-looking noise (encrypted data with no valid key) => if you see recognizable patterns (file system signatures, text, etc.) -> erase may have (partially) failed
+
+3. Check if any partition table remains
+```bash
+sudo fdisk -l /dev/sdX
+```
+Should show no valid partitions or an empty disk
 
 #### If the above does not work or if you are paranoid
 If the secure erase does not work (fully) or you are paranoid and want to add an extra layer of security you can  do the following **after** the secure erase:
