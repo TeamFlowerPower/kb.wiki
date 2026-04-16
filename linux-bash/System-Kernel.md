@@ -70,8 +70,9 @@ https://wiki.archlinux.org/title/Solid_state_drive#Update_under_Linux
     `not frozen` — if it says frozen, see below
     `supported: enhanced erase`
     Unfreeze the drive (if frozen)
-        * The easiest method: Suspend and wake the machine
-        * Alternative: Hot-unplug the SATA data cable and re-plug it
+
+    * The easiest method: Suspend and wake the machine
+    * Alternative: Hot-unplug the SATA data cable and re-plug it
 4. Set a temporary security password
     ```bash
     sudo hdparm --user-master u --security-set-pass temp123 /dev/sdX
