@@ -117,13 +117,13 @@ If the secure erase does not work (fully) or you are paranoid and want to add an
 Do all three in sequence:
 ```bash
 # 1. Overwrite all blocks with random data
-sudo dd if=/dev/urandom of=/dev/sda bs=4M status=progress
+sudo dd if=/dev/urandom of=/dev/sdX bs=4M status=progress
 # 2. Overwrite again with zeroes (second pass, catches anything urandom missed)
-sudo dd if=/dev/zero of=/dev/sda bs=4M status=progress
+sudo dd if=/dev/zero of=/dev/sdX bs=4M status=progress
 # 3. TRIM all blocks (tells controller to discard everything)
-sudo blkdiscard -f /dev/sda
+sudo blkdiscard -f /dev/sdX
 # 4. Wipe any remaining partition table / filesystem signatures
-sudo wipefs -a /dev/sda
+sudo wipefs -a /dev/sdX
 ```
 -> Then [verify](#verify)
 
