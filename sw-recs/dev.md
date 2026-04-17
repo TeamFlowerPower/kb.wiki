@@ -18,14 +18,40 @@
     * `sudo snap install --classic code # or code-insiders`
     * `sudo pacman -S code`
     * Interesting Extensions
-        * Markdown All in One; Id: yzhang.markdown-all-in-one; Fancy Markdown features
-        * Markdown Table; Id: TakumiI.markdowntable; Edit Markdown tables more easily
-        * Paste image; Id: mushan.vscode-paste-image; Paste images directly in Markdown
-        * Gremlins tracker for Visual Studio Code; Id: nhoizey.gremlins; Warns for nasty similar looking characters and else
-        * Image preview; Id: kisstkondoros.vscode-gutter-preview; Images previews on hover
-        * isort; Id: ms-python.isort; Sort Python imports
-        * Excalidraw-cj
-        * Code Spell Checker
+        * Markdown
+            * `Markdown All in One`: Fancy Markdown features
+                * `Id: yzhang.markdown-all-in-one`
+            * `Markdown Table`: Edit Markdown tables more easily
+                * `Id: TakumiI.markdowntable`
+            * `Paste image`: Paste images directly in Markdown
+                * `Id: mushan.vscode-paste-image`
+            * `Markdown Preview Mermaid Support`: Show Mermaid diagrams in Markdown
+                * `Id: bierner.markdown-mermaid`
+            * `Image preview`: Images previews on hover
+                * `Id: kisstkondoros.vscode-gutter-preview`
+        * `Gremlins tracker for Visual Studio Code`: Warns for nasty similar looking characters and else
+            * `Id: nhoizey.gremlins`
+        * `Todo Tree`: List TODO/FIMXE/... comments in a pane
+            * `Id: Gruntfuggly.todo-tree`
+        * Asciiflow2: Draw ASCII diagrams in VSCode
+            * `Id: zenghongtu.vscode-asciiflow2`
+        * AI
+            * `Claude Code for VS Code`: Claude integration in VSCode
+                * `Id: Anthropic.claude-code`
+        * cpp
+            * `CMake Tools`: CMake integration
+                * `Id: ms-vscode.cmake-tools`
+            * `clangd`: clang integration
+                * `Id: llvm-vs-code-extensions.vscode-clangd`
+                * You need a generated `compile_commands.json` -> set either in:
+                    * VS Code `settings.json`
+                        ```json
+                            "cmake.configureArgs": [
+                                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+                            ]
+                        ```
+                    * Env var: `export CMAKE_EXPORT_COMPILE_COMMANDS=ON`
+                    * CMake arg: `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
 * [Notepad++](https://notepad-plus-plus.org/downloads/)
     * [Notepad++ Dracula (dark) theme](https://github.com/dracula/notepad-plus-plus)
 * Sublime Text
