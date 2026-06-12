@@ -18,6 +18,8 @@
     * `sudo snap install --classic code # or code-insiders`
     * `sudo pacman -S code`
     * Interesting Extensions
+        * `Peacock`: Colour your top bar and status bar to identify windows quicker
+            * `Id: johnpapa.vscode-peacock`
         * Markdown
             * `Markdown All in One`: Fancy Markdown features
                 * `Id: yzhang.markdown-all-in-one`
