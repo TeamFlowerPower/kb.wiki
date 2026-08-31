@@ -41,3 +41,42 @@ Finally reload fstab: `sudo mount -av`.
 
 ## Read an `ext4` partition in Windows via wsl
 See here: https://superuser.com/a/1630438/591879
+
+
+## Access and identify ext4 USB Partitions
+Install USB sharing utility via Windows Package Manager:
+```powershell
+winget install usbipd
+```
+
+Query USB bus layout:
+```powershell
+usbipd list
+```
+
+Hardware Attachment (Windows Admin Terminal)
+Decoupled from Windows storage subsystem and bind to the local virtualization server, then attach directly into the active Linux subsystem kernel:
+```powershell
+usbipd bind --busid 2-8
+usbipd attach --wsl --busid 2-8
+```
+
+Inspect in WSL:
+```bash
+lsblk -f
+
+// Optional: mount
+sudo mount -t ext4 /dev/sdb1 /mnt/myusb
+```
+
+### Revert
+```bash
+// Umount if it was mounted
+sudo umount /mnt/myusb
+```
+
+Detached:
+```powershell
+usbipd detach --busid 2-8
+```
+
